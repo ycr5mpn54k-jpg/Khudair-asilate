@@ -20,7 +20,6 @@
       --text-muted: #94a3b8;
       --border-ui: #26354d;
 
-      /* إعدادات الورقة القابلة للتعديل */
       --paper-font: "Cairo", "Tajawal", sans-serif;
       --paper-font-size: 15.5px;
       --paper-line-height: 1.8;
@@ -42,7 +41,6 @@
       color: var(--text-main);
     }
 
-    /* شريط علوي بتوسيط أنيق */
     .topbar {
       position: sticky;
       top: 0;
@@ -58,10 +56,7 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
-    .brand-box {
-      text-align: center;
-      line-height: 1.3;
-    }
+    .brand-box { text-align: center; line-height: 1.3; }
 
     .brand {
       font-weight: 800;
@@ -111,33 +106,17 @@
       border-color: var(--accent);
       transform: translateY(-1px);
     }
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-    .btn-gold {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
-    }
-    .btn-danger {
-      background: #3f1d24;
-      color: #fecdd3;
-      border-color: #7f1d1d;
-    }
-    .btn-sm {
-      padding: 4px 8px;
-      font-size: 11.5px;
-      border-radius: 6px;
-    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-gold { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .btn-danger { background: #3f1d24; color: #fecdd3; border-color: #7f1d1d; }
+    .btn-sm { padding: 4px 8px; font-size: 11.5px; border-radius: 6px; }
 
-    /* تخطيط الصفحة */
     .layout {
       max-width: 1280px;
       margin: 20px auto;
       padding: 0 14px 40px;
       display: grid;
-      grid-template-columns: 420px 1fr;
+      grid-template-columns: 430px 1fr;
       gap: 18px;
       align-items: start;
     }
@@ -146,7 +125,6 @@
       .layout { grid-template-columns: 1fr; }
     }
 
-    /* لوحة التحكم */
     .panel {
       background: var(--panel-bg);
       border: 1px solid var(--border-ui);
@@ -174,12 +152,17 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
+      background: rgba(11, 17, 32, 0.35);
+      border: 1px solid rgba(38, 53, 77, 0.65);
+      border-radius: 9px;
+      padding: 7px;
     }
 
     .field label {
       font-size: 12px;
       color: var(--text-muted);
+      font-weight: 600;
     }
 
     .panel input, .panel select, .panel textarea {
@@ -188,13 +171,13 @@
       color: var(--text-main);
       border: 1px solid var(--border-ui);
       border-radius: 8px;
-      padding: 7px 9px;
-      font-size: 13px;
+      padding: 6px 8px;
+      font-size: 12.5px;
     }
 
     .panel input[type="color"] {
-      padding: 2px 4px;
-      height: 32px;
+      padding: 2px 3px;
+      height: 28px;
       cursor: pointer;
     }
 
@@ -203,24 +186,51 @@
       border-color: var(--accent);
     }
 
+    /* شريط التنسيق المدمج تحت كل فقرة */
     .inline-style-bar {
-      display: grid;
-      grid-template-columns: 1.35fr 0.72fr 0.52fr;
-      gap: 5px;
+      display: flex;
       align-items: center;
-      margin-top: 2px;
+      gap: 4px;
+      margin-top: 4px;
+      flex-wrap: nowrap;
     }
 
-    .inline-style-bar select,
-    .inline-style-bar input[type="number"] {
-      padding: 4px 6px;
+    .inline-style-bar select {
+      flex: 1.4;
+      min-width: 0;
+      padding: 3px 5px;
       font-size: 11px;
+      height: 26px;
+    }
+
+    .inline-style-bar .zoom-btn {
+      width: 24px;
+      height: 26px;
+      padding: 0;
+      border-radius: 6px;
+      border: 1px solid var(--border-ui);
+      background: var(--panel-bg);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .inline-style-bar input[type="number"] {
+      width: 48px;
+      height: 26px;
+      padding: 2px 4px;
+      font-size: 11px;
+      text-align: center;
+      flex-shrink: 0;
     }
 
     .inline-style-bar input[type="color"] {
-      width: 100%;
+      width: 32px;
       height: 26px;
       padding: 1px;
+      flex-shrink: 0;
     }
 
     .committee-head {
@@ -232,9 +242,9 @@
     }
 
     .committee-row {
-      background: rgba(11, 17, 32, 0.45);
+      background: rgba(11, 17, 32, 0.5);
       border: 1px solid var(--border-ui);
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 7px;
       margin-bottom: 7px;
     }
@@ -289,17 +299,8 @@
       color: var(--text-muted);
     }
 
-    .q-style-row input[type="number"] {
-      width: 62px;
-      padding: 4px 6px;
-      font-size: 12px;
-    }
-
-    .q-style-row input[type="color"] {
-      width: 42px;
-      height: 26px;
-      padding: 1px;
-    }
+    .q-style-row input[type="number"] { width: 62px; padding: 4px 6px; font-size: 12px; }
+    .q-style-row input[type="color"] { width: 42px; height: 26px; padding: 1px; }
 
     .para-card {
       background: rgba(11, 17, 32, 0.55);
@@ -319,17 +320,8 @@
       color: var(--text-muted);
     }
 
-    .para-controls input[type="number"] {
-      width: 58px;
-      padding: 3px 5px;
-      font-size: 11.5px;
-    }
-
-    .para-controls input[type="color"] {
-      width: 38px;
-      height: 24px;
-      padding: 1px;
-    }
+    .para-controls input[type="number"] { width: 58px; padding: 3px 5px; font-size: 11.5px; }
+    .para-controls input[type="color"] { width: 38px; height: 24px; padding: 1px; }
 
     .shape-tools {
       display: flex;
@@ -346,7 +338,6 @@
       margin-top: 8px;
     }
 
-    /* معاينة أوراق A4 المتعددة */
     .preview-wrap {
       display: flex;
       flex-direction: column;
@@ -372,10 +363,7 @@
       border-radius: 4px;
     }
 
-    .sheet.landscape {
-      width: 297mm;
-      height: 210mm;
-    }
+    .sheet.landscape { width: 297mm; height: 210mm; }
 
     .sheet.framed {
       border: var(--frame-width) var(--frame-style) var(--frame-color);
@@ -383,10 +371,7 @@
       outline-offset: -4mm;
     }
 
-    .sheet.no-frame {
-      border: none;
-      outline: none;
-    }
+    .sheet.no-frame { border: none; outline: none; }
 
     .exam-header {
       border-bottom: 1.5px solid var(--frame-color);
@@ -401,32 +386,12 @@
       gap: 8px;
     }
 
-    .header-col-right {
-      text-align: center;
-      font-weight: 700;
-    }
-
-    .header-col-right div,
-    .header-col-left div {
-      margin-bottom: 2px;
-    }
-
-    .header-col-left {
-      text-align: right;
-    }
-
-    .header-col-center {
-      text-align: center;
-      font-weight: 800;
-    }
-
-    .exam-title {
-      margin-bottom: 2px;
-    }
-
-    .exam-year {
-      margin-top: 2px;
-    }
+    .header-col-right { text-align: center; font-weight: 700; }
+    .header-col-right div, .header-col-left div { margin-bottom: 2px; }
+    .header-col-left { text-align: right; }
+    .header-col-center { text-align: center; font-weight: 800; }
+    .exam-title { margin-bottom: 2px; }
+    .exam-year { margin-top: 2px; }
 
     .exam-note {
       margin-top: 8px;
@@ -436,28 +401,10 @@
       text-underline-offset: 4px;
     }
 
-    .questions-area {
-      flex: 1;
-      overflow: hidden;
-    }
-
-    .q-item {
-      margin-bottom: 12px;
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-
-    .q-head {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .q-para {
-      margin-bottom: 3px;
-      white-space: pre-wrap;
-    }
+    .questions-area { flex: 1; overflow: hidden; }
+    .q-item { margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
+    .q-head { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; }
+    .q-para { margin-bottom: 3px; white-space: pre-wrap; }
 
     .q-canvas {
       display: block;
@@ -475,12 +422,7 @@
       color: var(--paper-accent);
     }
 
-    .footer-wish {
-      text-align: center;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
+    .footer-wish { text-align: center; font-weight: 800; margin-bottom: 8px; }
     .footer-committee-title {
       text-align: center;
       font-weight: 800;
@@ -497,43 +439,15 @@
       font-weight: 700;
     }
 
-    .footer-teachers span {
-      display: block;
-      margin-top: 2px;
-      font-weight: 800;
-    }
-
-    .page-num {
-      display: block;
-      text-align: center;
-      margin-top: 6px;
-      font-size: 0.8em;
-      color: #475569;
-    }
-
-    #measureBox {
-      position: fixed;
-      left: -99999px;
-      top: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+    .footer-teachers span { display: block; margin-top: 2px; font-weight: 800; }
+    .page-num { display: block; text-align: center; margin-top: 6px; font-size: 0.8em; color: #475569; }
+    #measureBox { position: fixed; left: -99999px; top: 0; visibility: hidden; pointer-events: none; }
 
     @media print {
-      @page {
-        size: A4;
-        margin: 0;
-      }
-      body {
-        background: #fff;
-      }
+      @page { size: A4; margin: 0; }
+      body { background: #fff; }
       .topbar, .panel, #measureBox { display: none !important; }
-      .layout, .preview-wrap {
-        display: block;
-        margin: 0;
-        padding: 0;
-        max-width: none;
-      }
+      .layout, .preview-wrap { display: block; margin: 0; padding: 0; max-width: none; }
       .sheet {
         box-shadow: none;
         width: 210mm;
@@ -542,14 +456,8 @@
         page-break-after: always;
         break-after: page;
       }
-      .sheet.landscape {
-        width: 297mm;
-        height: 210mm;
-      }
-      .sheet:last-child {
-        page-break-after: auto;
-        break-after: auto;
-      }
+      .sheet.landscape { width: 297mm; height: 210mm; }
+      .sheet:last-child { page-break-after: auto; break-after: auto; }
       .q-canvas { border: none; }
     }
   </style>
@@ -571,48 +479,48 @@
 
   <main class="layout">
     <aside class="panel">
-      <h3>بيانات الرأس</h3>
+      <h3>بيانات الرأس (تحت كل فقرة: نوع الخط، تكبير/تصغير، لون)</h3>
       <div class="grid-2">
         <div class="field">
           <label>الجهة الإدارية (يمين)</label>
           <input type="text" id="adminInput" />
-          <div class="inline-style-bar" data-style-key="admin"></div>
+          <div id="style_admin"></div>
         </div>
         <div class="field">
           <label>اسم المدرسة (يمين)</label>
           <input type="text" id="schoolInput" />
-          <div class="inline-style-bar" data-style-key="school"></div>
+          <div id="style_school"></div>
         </div>
         <div class="field">
           <label>الصف (يسار)</label>
           <input type="text" id="gradeInput" />
-          <div class="inline-style-bar" data-style-key="grade"></div>
+          <div id="style_grade"></div>
         </div>
         <div class="field">
           <label>المادة (يسار)</label>
           <input type="text" id="subjectInput" />
-          <div class="inline-style-bar" data-style-key="subject"></div>
+          <div id="style_subject"></div>
         </div>
         <div class="field">
           <label>الزمن (يسار)</label>
           <input type="text" id="durationInput" />
-          <div class="inline-style-bar" data-style-key="duration"></div>
+          <div id="style_duration"></div>
         </div>
         <div class="field">
           <label>العام الدراسي</label>
           <input type="text" id="yearInput" />
-          <div class="inline-style-bar" data-style-key="year"></div>
+          <div id="style_year"></div>
         </div>
       </div>
       <div class="field">
         <label>عنوان الامتحان</label>
         <input type="text" id="examTitleInput" />
-        <div class="inline-style-bar" data-style-key="examTitle"></div>
+        <div id="style_examTitle"></div>
       </div>
       <div class="field">
         <label>الملاحظة</label>
         <input type="text" id="noteInput" />
-        <div class="inline-style-bar" data-style-key="note"></div>
+        <div id="style_note"></div>
       </div>
 
       <h3>الخط، اللون، الإطار، والورقة</h3>
@@ -664,16 +572,16 @@
         </div>
       </div>
 
-      <h3>التذييل</h3>
+      <h3>التذييل (تحت كل فقرة: نوع الخط، تكبير/تصغير، لون)</h3>
       <div class="field">
         <label>عبارة التذييل</label>
         <input type="text" id="footerWishInput" />
-        <div class="inline-style-bar" data-style-key="footerWish"></div>
+        <div id="style_footerWish"></div>
       </div>
       <div class="field">
         <label>عنوان التذييل (اختياري)</label>
         <input type="text" id="committeeTitleInput" placeholder="اللجنة الامتحانية" />
-        <div class="inline-style-bar" data-style-key="committeeTitle"></div>
+        <div id="style_committeeTitle"></div>
       </div>
       <div class="committee-head">
         <span style="font-size:12px;color:var(--text-muted);">أعضاء اللجنة (حتى 4 مدرسين - اختياري)</span>
@@ -708,7 +616,7 @@
   <div id="measureBox"></div>
 
   <script>
-    const STORAGE_KEY = "asilati_khudair_template_v6";
+    const STORAGE_KEY = "asilati_khudair_template_v7";
     const MAX_TEACHERS = 4;
     const SYMBOLS = ["Ω", "μ", "Δ", "λ", "θ", "α", "β", "π", "±", "→", "√", "²", "³", "·", "≈", "≠"];
     const FONT_OPTIONS = [
@@ -781,58 +689,28 @@
             color: item.color || base[key].color
           };
         }
-        return base;
-      }
-      const legacy = parsed?.sectionStyles;
-      if (legacy && typeof legacy === "object") {
-        if (legacy.headerRight) {
-          base.admin = { ...legacy.headerRight };
-          base.school = { ...legacy.headerRight };
-        }
-        if (legacy.headerLeft) {
-          base.grade = { ...legacy.headerLeft };
-          base.subject = { ...legacy.headerLeft };
-          base.duration = { ...legacy.headerLeft };
-        }
-        if (legacy.headerCenter) {
-          base.examTitle = { ...legacy.headerCenter };
-          base.year = { ...legacy.headerCenter };
-        }
-        if (legacy.headerNote) base.note = { ...legacy.headerNote };
-        if (legacy.footerWish) base.footerWish = { ...legacy.footerWish };
-        if (legacy.footerCommittee) base.committeeTitle = { ...legacy.footerCommittee };
       }
       return base;
     }
 
     function normalizeTeachers(parsed) {
       const list = parsed?.teachers;
-      const fallbackStyle = parsed?.sectionStyles?.footerTeachers
-        ? {
-            fontFamily: parsed.sectionStyles.footerTeachers.fontFamily || DEFAULT_TEACHER_STYLE.fontFamily,
-            fontSize: Number(parsed.sectionStyles.footerTeachers.fontSize) || DEFAULT_TEACHER_STYLE.fontSize,
-            color: parsed.sectionStyles.footerTeachers.color || DEFAULT_TEACHER_STYLE.color
-          }
-        : structuredClone(DEFAULT_TEACHER_STYLE);
-
       if (Array.isArray(list)) {
         return list.slice(0, MAX_TEACHERS).map((t) => {
-          if (typeof t === "string") {
-            return { name: t, style: structuredClone(fallbackStyle) };
-          }
+          if (typeof t === "string") return { name: t, style: structuredClone(DEFAULT_TEACHER_STYLE) };
           return {
             name: String(t?.name ?? ""),
             style: {
-              fontFamily: t?.style?.fontFamily || fallbackStyle.fontFamily,
-              fontSize: Number(t?.style?.fontSize) || fallbackStyle.fontSize,
-              color: t?.style?.color || fallbackStyle.color
+              fontFamily: t?.style?.fontFamily || DEFAULT_TEACHER_STYLE.fontFamily,
+              fontSize: Number(t?.style?.fontSize) || DEFAULT_TEACHER_STYLE.fontSize,
+              color: t?.style?.color || DEFAULT_TEACHER_STYLE.color
             }
           };
         });
       }
       return [
-        { name: "", style: structuredClone(fallbackStyle) },
-        { name: "", style: structuredClone(fallbackStyle) }
+        { name: "", style: structuredClone(DEFAULT_TEACHER_STYLE) },
+        { name: "", style: structuredClone(DEFAULT_TEACHER_STYLE) }
       ];
     }
 
@@ -844,11 +722,7 @@
         let paragraphs = Array.isArray(q.paragraphs) ? q.paragraphs : null;
         if (!paragraphs) {
           const lines = String(q.body || "").split("\n");
-          paragraphs = lines.map((text) => ({
-            text,
-            fontSize: qSize,
-            color: qColor
-          }));
+          paragraphs = lines.map((text) => ({ text, fontSize: qSize, color: qColor }));
         }
         return {
           id: q.id || Date.now() + i,
@@ -864,7 +738,10 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("asilati_khudair_template_v5");
+        const raw =
+          localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem("asilati_khudair_template_v6") ||
+          localStorage.getItem("asilati_khudair_template_v5");
         const base = structuredClone(DEFAULT_STATE);
         if (!raw) return base;
         const parsed = JSON.parse(raw);
@@ -907,6 +784,29 @@
       sizeInp.step = 0.5;
       sizeInp.title = "حجم الخط (px)";
       sizeInp.value = styleObj.fontSize;
+
+      const plusBtn = document.createElement("button");
+      plusBtn.type = "button";
+      plusBtn.className = "zoom-btn";
+      plusBtn.title = "تكبير الخط";
+      plusBtn.textContent = "+";
+      plusBtn.addEventListener("click", () => {
+        styleObj.fontSize = Math.min(36, (Number(styleObj.fontSize) || 14) + 1);
+        sizeInp.value = styleObj.fontSize;
+        onChange();
+      });
+
+      const minusBtn = document.createElement("button");
+      minusBtn.type = "button";
+      minusBtn.className = "zoom-btn";
+      minusBtn.title = "تصغير الخط";
+      minusBtn.textContent = "−";
+      minusBtn.addEventListener("click", () => {
+        styleObj.fontSize = Math.max(10, (Number(styleObj.fontSize) || 14) - 1);
+        sizeInp.value = styleObj.fontSize;
+        onChange();
+      });
+
       sizeInp.addEventListener("input", () => {
         styleObj.fontSize = Number(sizeInp.value) || DEFAULT_TEACHER_STYLE.fontSize;
         onChange();
@@ -921,25 +821,22 @@
         onChange();
       });
 
-      bar.append(fontSel, sizeInp, colorInp);
+      bar.append(fontSel, plusBtn, sizeInp, minusBtn, colorInp);
       return bar;
     }
 
     function renderInlineFieldStyles() {
-      document.querySelectorAll(".inline-style-bar[data-style-key]").forEach((holder) => {
-        const key = holder.getAttribute("data-style-key");
-        const styleObj = state.fieldStyles[key];
-        if (!styleObj) return;
-        holder.replaceWith(
-          Object.assign(
-            buildStyleBar(styleObj, () => {
-              saveState();
-              renderPreview();
-            }),
-            { dataset: { styleKey: key } }
-          )
+      for (const key of Object.keys(DEFAULT_FIELD_STYLES)) {
+        const host = document.getElementById(`style_${key}`);
+        if (!host) continue;
+        host.innerHTML = "";
+        host.appendChild(
+          buildStyleBar(state.fieldStyles[key], () => {
+            saveState();
+            renderPreview();
+          })
         );
-      });
+      }
     }
 
     function renderTeachersEditor() {
@@ -981,13 +878,10 @@
         });
 
         top.append(inp, delBtn);
-
-        const styleBar = buildStyleBar(tObj.style, () => {
+        row.append(top, buildStyleBar(tObj.style, () => {
           saveState();
           renderPreview();
-        });
-
-        row.append(top, styleBar);
+        }));
         wrap.appendChild(row);
       });
     }
@@ -1121,10 +1015,7 @@
         renderPreview();
       });
 
-      document.getElementById("printBtn").addEventListener("click", () => {
-        window.print();
-      });
-
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
       document.getElementById("exportDocxBtn").addEventListener("click", exportToDocx);
       document.getElementById("exportPdfBtn").addEventListener("click", exportToPdf);
     }
@@ -1132,9 +1023,7 @@
     function insertIntoActiveParagraph(text) {
       if (!state.questions.length) return;
       const q = state.questions.find((item) => item.id === state.activeQuestionId) || state.questions[0];
-      if (!q.paragraphs.length) {
-        q.paragraphs.push({ text: "", fontSize: q.fontSize, color: q.color });
-      }
+      if (!q.paragraphs.length) q.paragraphs.push({ text: "", fontSize: q.fontSize, color: q.color });
       const pIdx = Math.min(Math.max(0, state.activeParagraphIndex), q.paragraphs.length - 1);
       q.paragraphs[pIdx].text = (q.paragraphs[pIdx].text || "") + text;
       saveState();
@@ -1247,7 +1136,6 @@
           pSizeInp.type = "number";
           pSizeInp.min = 10;
           pSizeInp.max = 36;
-          pSizeInp.title = "حجم خط الفقرة";
           pSizeInp.value = p.fontSize || q.fontSize;
           pSizeInp.addEventListener("input", () => {
             p.fontSize = Number(pSizeInp.value) || q.fontSize;
@@ -1257,7 +1145,6 @@
 
           const pColorInp = document.createElement("input");
           pColorInp.type = "color";
-          pColorInp.title = "لون الفقرة";
           pColorInp.value = p.color || q.color;
           pColorInp.addEventListener("input", () => {
             p.color = pColorInp.value;
@@ -1269,12 +1156,9 @@
           delParaBtn.type = "button";
           delParaBtn.className = "btn btn-danger btn-sm";
           delParaBtn.textContent = "×";
-          delParaBtn.title = "حذف الفقرة";
           delParaBtn.addEventListener("click", () => {
             q.paragraphs.splice(pIdx, 1);
-            if (!q.paragraphs.length) {
-              q.paragraphs.push({ text: "", fontSize: q.fontSize, color: q.color });
-            }
+            if (!q.paragraphs.length) q.paragraphs.push({ text: "", fontSize: q.fontSize, color: q.color });
             state.activeParagraphIndex = 0;
             saveState();
             renderEditor();
@@ -1551,7 +1435,7 @@
           return;
         }
 
-        const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType } = docxLib;
+        const { Document, Packer, Paragraph, TextRun, AlignmentType } = docxLib;
         const titleStyle = state.fieldStyles.examTitle;
         const yearStyle = state.fieldStyles.year;
         const noteStyle = state.fieldStyles.note;
@@ -1723,9 +1607,7 @@
       const prevTitle = document.title;
       document.title = `أسئلتي - ${state.subject || "امتحان"}`;
       window.print();
-      setTimeout(() => {
-        document.title = prevTitle;
-      }, 1000);
+      setTimeout(() => { document.title = prevTitle; }, 1000);
     }
 
     bindInputs();
