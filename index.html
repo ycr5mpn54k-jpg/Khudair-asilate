@@ -6,7 +6,7 @@
   <title>أسئلتي | تطوير : خضير عباس</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Changa:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Lateef:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
   <style>
     :root {
@@ -20,7 +20,7 @@
       --text-muted: #94a3b8;
       --border-ui: #26354d;
 
-      --paper-font: 'Cairo', 'Tajawal', sans-serif;
+      --paper-font: 'Cairo', sans-serif;
       --paper-font-size: 15.5px;
       --paper-line-height: 1.8;
       --paper-text-color: #0f172a;
@@ -30,15 +30,13 @@
       --frame-width: 1.5px;
       --frame-color: #334155;
       --page-size: A4 portrait;
-      --watermark-size: 48%;
-      --watermark-opacity: 0.12;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-family: 'Cairo', sans-serif;
       background: radial-gradient(circle at top, #131d33 0%, var(--bg-app) 58%);
       color: var(--text-main);
     }
@@ -74,9 +72,23 @@
       border: 1px solid rgba(234, 179, 8, 0.35);
     }
 
-    .brand-sub { margin-top: 4px; font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
-    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-    button, select, input[type="text"], input[type="number"], textarea { font-family: inherit; }
+    .brand-sub {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button, select, input[type="text"], input[type="number"], textarea {
+      font-family: inherit;
+    }
 
     .btn {
       border: 1px solid var(--border-ui);
@@ -90,7 +102,10 @@
       transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
-    .btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+    .btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-gold { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
     .btn-danger { background: #3f1d24; color: #fecdd3; border-color: #7f1d1d; }
@@ -106,7 +121,9 @@
       align-items: start;
     }
 
-    @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+    }
 
     .panel {
       background: var(--panel-bg);
@@ -125,7 +142,11 @@
     }
     .panel h3:first-child { margin-top: 0; }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
 
     .field {
       display: flex;
@@ -138,7 +159,11 @@
       padding: 7px;
     }
 
-    .field label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .field label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
 
     .panel input, .panel select, .panel textarea {
       width: 100%;
@@ -150,56 +175,174 @@
       font-size: 12.5px;
     }
 
-    .panel input[type="range"] { padding: 0; accent-color: var(--accent); cursor: pointer; }
-    .panel input[type="color"] { padding: 2px 3px; height: 28px; cursor: pointer; }
-    .panel input:focus, .panel select:focus, .panel textarea:focus { outline: none; border-color: var(--accent); }
+    .panel input[type="color"] {
+      padding: 2px 3px;
+      height: 28px;
+      cursor: pointer;
+    }
 
-    .watermark-controls {
+    .panel input:focus, .panel select:focus, .panel textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .inline-style-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      flex-wrap: nowrap;
+    }
+
+    .inline-style-bar select {
+      flex: 1.4;
+      min-width: 0;
+      padding: 3px 5px;
+      font-size: 11px;
+      height: 26px;
+    }
+
+    .inline-style-bar .zoom-btn {
+      width: 24px;
+      height: 26px;
+      padding: 0;
+      border-radius: 6px;
+      border: 1px solid var(--border-ui);
+      background: var(--panel-bg);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .inline-style-bar input[type="number"] {
+      width: 48px;
+      height: 26px;
+      padding: 2px 4px;
+      font-size: 11px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .inline-style-bar input[type="color"] {
+      width: 32px;
+      height: 26px;
+      padding: 1px;
+      flex-shrink: 0;
+    }
+
+    .committee-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .committee-row {
+      background: rgba(11, 17, 32, 0.5);
+      border: 1px solid var(--border-ui);
+      border-radius: 9px;
+      padding: 7px;
+      margin-bottom: 7px;
+    }
+
+    .committee-row-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .symbols-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .sym-btn {
+      background: var(--card-bg);
+      color: var(--accent);
+      border: 1px solid var(--border-ui);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .q-editor {
+      background: var(--card-bg);
+      border: 1px solid var(--border-ui);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-editor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .q-style-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 9px;
-      background: rgba(11, 17, 32, 0.35);
-      border: 1px solid rgba(38, 53, 77, 0.65);
-      border-radius: 9px;
-      padding: 8px;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
     }
 
-    .inline-style-bar { display: flex; align-items: center; gap: 4px; margin-top: 4px; flex-wrap: nowrap; }
-    .inline-style-bar select { flex: 1.4; min-width: 0; padding: 3px 5px; font-size: 11px; height: 26px; }
-
-    .inline-style-bar .zoom-btn {
-      width: 24px; height: 26px; padding: 0; border-radius: 6px;
-      border: 1px solid var(--border-ui); background: var(--panel-bg);
-      color: var(--accent); font-weight: 800; font-size: 13px; cursor: pointer; flex-shrink: 0;
-    }
-
-    .inline-style-bar input[type="number"] { width: 48px; height: 26px; padding: 2px 4px; font-size: 11px; text-align: center; flex-shrink: 0; }
-    .inline-style-bar input[type="color"] { width: 32px; height: 26px; padding: 1px; flex-shrink: 0; }
-
-    .committee-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .committee-row { background: rgba(11, 17, 32, 0.5); border: 1px solid var(--border-ui); border-radius: 9px; padding: 7px; margin-bottom: 7px; }
-    .committee-row-top { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
-
-    .symbols-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-    .sym-btn { background: var(--card-bg); color: var(--accent); border: 1px solid var(--border-ui); border-radius: 6px; padding: 4px 8px; font-size: 13px; cursor: pointer; }
-
-    .q-editor { background: var(--card-bg); border: 1px solid var(--border-ui); border-radius: 10px; padding: 10px; margin-bottom: 12px; }
-    .q-editor-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
-    .q-style-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 11.5px; color: var(--text-muted); }
     .q-style-row input[type="number"] { width: 62px; padding: 4px 6px; font-size: 12px; }
     .q-style-row input[type="color"] { width: 42px; height: 26px; padding: 1px; }
 
-    .para-card { background: rgba(11, 17, 32, 0.55); border: 1px solid var(--border-ui); border-radius: 8px; padding: 8px; margin-bottom: 7px; }
-    .para-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 5px; font-size: 11px; color: var(--text-muted); }
+    .para-card {
+      background: rgba(11, 17, 32, 0.55);
+      border: 1px solid var(--border-ui);
+      border-radius: 8px;
+      padding: 8px;
+      margin-bottom: 7px;
+    }
+
+    .para-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
     .para-controls input[type="number"] { width: 58px; padding: 3px 5px; font-size: 11.5px; }
     .para-controls input[type="color"] { width: 38px; height: 24px; padding: 1px; }
 
-    .shape-tools { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
-    .questions-footer-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+    .shape-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
 
-    .preview-wrap { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .questions-footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
 
     .sheet {
       width: 210mm;
@@ -220,67 +363,100 @@
     }
 
     .sheet.landscape { width: 297mm; height: 210mm; }
-    .sheet.framed { border: var(--frame-width) var(--frame-style) var(--frame-color); outline: 1px solid rgba(51, 65, 85, 0.35); outline-offset: -4mm; }
+
+    .sheet.framed {
+      border: var(--frame-width) var(--frame-style) var(--frame-color);
+      outline: 1px solid rgba(51, 65, 85, 0.35);
+      outline-offset: -4mm;
+    }
+
     .sheet.no-frame { border: none; outline: none; }
 
-    /* العلامة المائية في منتصف الورقة */
-    .watermark-img {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: var(--watermark-size);
-      max-width: 85%;
-      max-height: 75%;
-      object-fit: contain;
-      opacity: var(--watermark-opacity);
-      pointer-events: none;
-      user-select: none;
-      z-index: 0;
+    .exam-header {
+      border-bottom: 1.5px solid var(--frame-color);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .sheet > *:not(.watermark-img) { position: relative; z-index: 1; }
-
-    .exam-header { padding-bottom: 6px; margin-bottom: 10px; }
     .header-grid {
       display: grid;
-      grid-template-columns: 1.15fr 1.6fr 1.1fr;
+      grid-template-columns: 1fr 1.4fr 1.1fr;
       align-items: start;
       gap: 8px;
-      border-bottom: 1.2px solid var(--frame-color);
-      padding-bottom: 6px;
     }
 
-    .header-col-right { text-align: center; font-weight: 700; padding-top: 2px; }
-    .header-col-right div { margin-bottom: 2px; }
-    .header-col-center { text-align: center; font-weight: 800; padding-top: 2px; }
-    .exam-title { margin-bottom: 4px; }
+    .header-col-right { text-align: center; font-weight: 700; }
+    .header-col-right div, .header-col-left div { margin-bottom: 2px; }
+    .header-col-left { text-align: right; }
+    .header-col-center { text-align: center; font-weight: 800; }
+    .exam-title { margin-bottom: 2px; }
     .exam-year { margin-top: 2px; }
-    .header-col-left { text-align: right; font-weight: 700; }
-    .header-col-left div { margin-bottom: 2px; line-height: 1.55; }
-    .exam-note { margin-top: 8px; text-align: center; font-weight: 800; text-decoration: none; }
+
+    .exam-note {
+      margin-top: 8px;
+      text-align: center;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
 
     .questions-area { flex: 1; overflow: hidden; }
     .q-item { margin-bottom: 8px; break-inside: avoid; page-break-inside: avoid; }
     .q-head { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; }
     .q-para { margin-bottom: 3px; white-space: pre-wrap; }
 
-    .q-canvas { display: block; margin-top: 6px; max-width: 100%; border: 1px dashed #cbd5e1; border-radius: 6px; background: #fff; }
-    .exam-footer { border-top: 1.5px solid var(--frame-color); padding-top: 8px; margin-top: 10px; color: var(--paper-accent); }
-    .footer-top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .q-canvas {
+      display: block;
+      margin-top: 6px;
+      max-width: 100%;
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .exam-footer {
+      border-top: 1.5px solid var(--frame-color);
+      padding-top: 8px;
+      margin-top: 10px;
+      color: var(--paper-accent);
+    }
+
+    .footer-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
     .footer-wish { font-weight: 800; text-align: right; }
     .footer-committee-title { font-weight: 800; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
-    .footer-teachers { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); text-align: center; gap: 10px 16px; font-weight: 700; }
+
+    .footer-teachers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      text-align: center;
+      gap: 10px 16px;
+      font-weight: 700;
+    }
+
     .footer-teachers span { display: block; margin-top: 2px; font-weight: 800; }
     .page-num { display: block; text-align: center; margin-top: 6px; font-size: 0.8em; color: #475569; }
     #measureBox { position: fixed; left: -99999px; top: 0; visibility: hidden; pointer-events: none; }
 
     @media print {
       @page { size: A4; margin: 0; }
-      body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { background: #fff; }
       .topbar, .panel, #measureBox { display: none !important; }
       .layout, .preview-wrap { display: block; margin: 0; padding: 0; max-width: none; }
-      .sheet { box-shadow: none; width: 210mm; height: 297mm; border-radius: 0; page-break-after: always; break-after: page; }
+      .sheet {
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+        border-radius: 0;
+        page-break-after: always;
+        break-after: page;
+      }
       .sheet.landscape { width: 297mm; height: 210mm; }
       .sheet:last-child { page-break-after: auto; break-after: auto; }
       .q-canvas { border: none; }
@@ -294,8 +470,6 @@
       <div class="brand-sub">تطوير : خضير عباس</div>
     </div>
     <div class="actions">
-      <button class="btn" id="logoBtn" type="button">الشعار</button>
-      <input type="file" id="logoInput" accept="image/*" hidden />
       <button class="btn" id="addQuestionBtn" type="button">+ إضافة سؤال</button>
       <button class="btn" id="resetTemplateBtn" type="button">تفريغ المحتوى</button>
       <button class="btn" id="exportDocxBtn" type="button">تصدير DOCX</button>
@@ -318,32 +492,15 @@
       <div class="field"><label>عنوان الامتحان</label><input type="text" id="examTitleInput" /><div id="style_examTitle"></div></div>
       <div class="field"><label>الملاحظة</label><input type="text" id="noteInput" /><div id="style_note"></div></div>
 
-      <h3>الخط، اللون، الإطار، الشعار، والورقة</h3>
-      <div class="watermark-controls">
-        <button class="btn btn-sm" id="removeLogoBtn" type="button" style="display:none;">إزالة الشعار</button>
-        <span id="logoStatus" style="font-size:12px;color:var(--text-muted);">لا يوجد شعار مرفوع</span>
-      </div>
+      <h3>الخط، اللون، الإطار، والورقة</h3>
       <div class="grid-2">
-        <div class="field">
-          <label>حجم الشعار (%): <span id="logoSizeVal">48%</span></label>
-          <input type="range" id="logoSizeRange" min="20" max="85" step="1" value="48" />
-        </div>
-        <div class="field">
-          <label>شفافية الشعار: <span id="logoOpacityVal">12%</span></label>
-          <input type="range" id="logoOpacityRange" min="3" max="40" step="1" value="12" />
-        </div>
         <div class="field">
           <label>نوع الخط الافتراضي</label>
           <select id="fontFamilySelect">
-            <option value="'Cairo', 'Tajawal', sans-serif">Cairo</option>
-            <option value="'Tajawal', sans-serif">Tajawal</option>
-            <option value="'IBM Plex Sans Arabic', sans-serif">IBM Plex Sans Arabic</option>
+            <option value="'Cairo', sans-serif">Cairo</option>
             <option value="'Almarai', sans-serif">Almarai</option>
             <option value="'Amiri', serif">Amiri</option>
-            <option value="'Noto Naskh Arabic', serif">Noto Naskh Arabic</option>
             <option value="'Aref Ruqaa', serif">Aref Ruqaa</option>
-            <option value="'Changa', sans-serif">Changa</option>
-            <option value="'Lateef', serif">Lateef</option>
           </select>
         </div>
         <div class="field"><label>حجم الخط الافتراضي (px)</label><input type="number" id="fontSizeInput" min="12" max="28" /></div>
@@ -407,28 +564,23 @@
     const MAX_TEACHERS = 4;
     const SYMBOLS = ["Ω", "μ", "Δ", "λ", "θ", "α", "β", "π", "±", "→", "√", "²", "³", "·", "≈", "≠"];
     const FONT_OPTIONS = [
-      { label: "Cairo", value: "'Cairo', 'Tajawal', sans-serif" },
-      { label: "Tajawal", value: "'Tajawal', sans-serif" },
-      { label: "IBM Plex Sans Arabic", value: "'IBM Plex Sans Arabic', sans-serif" },
+      { label: "Cairo", value: "'Cairo', sans-serif" },
       { label: "Almarai", value: "'Almarai', sans-serif" },
       { label: "Amiri", value: "'Amiri', serif" },
-      { label: "Noto Naskh Arabic", value: "'Noto Naskh Arabic', serif" },
-      { label: "Aref Ruqaa", value: "'Aref Ruqaa', serif" },
-      { label: "Changa", value: "'Changa', sans-serif" },
-      { label: "Lateef", value: "'Lateef', serif" }
+      { label: "Aref Ruqaa", value: "'Aref Ruqaa', serif" }
     ];
 
-    const DEFAULT_FONT = "'Cairo', 'Tajawal', sans-serif";
+    const DEFAULT_FONT = "'Cairo', sans-serif";
 
     const DEFAULT_FIELD_STYLES = {
-      admin: { fontFamily: DEFAULT_FONT, fontSize: 15, color: "#0f172a" },
-      school: { fontFamily: DEFAULT_FONT, fontSize: 15, color: "#0f172a" },
-      grade: { fontFamily: DEFAULT_FONT, fontSize: 15, color: "#0f172a" },
-      subject: { fontFamily: DEFAULT_FONT, fontSize: 15, color: "#0f172a" },
-      duration: { fontFamily: DEFAULT_FONT, fontSize: 15, color: "#0f172a" },
-      year: { fontFamily: DEFAULT_FONT, fontSize: 16, color: "#0f172a" },
+      admin: { fontFamily: DEFAULT_FONT, fontSize: 14, color: "#0f172a" },
+      school: { fontFamily: DEFAULT_FONT, fontSize: 14, color: "#0f172a" },
+      grade: { fontFamily: DEFAULT_FONT, fontSize: 14, color: "#0f172a" },
+      subject: { fontFamily: DEFAULT_FONT, fontSize: 14, color: "#0f172a" },
+      duration: { fontFamily: DEFAULT_FONT, fontSize: 14, color: "#0f172a" },
+      year: { fontFamily: DEFAULT_FONT, fontSize: 15, color: "#0f172a" },
       examTitle: { fontFamily: DEFAULT_FONT, fontSize: 17, color: "#0f172a" },
-      note: { fontFamily: DEFAULT_FONT, fontSize: 16, color: "#0f172a" },
+      note: { fontFamily: DEFAULT_FONT, fontSize: 15, color: "#0f172a" },
       footerWish: { fontFamily: DEFAULT_FONT, fontSize: 15, color: "#0f172a" },
       committeeTitle: { fontFamily: DEFAULT_FONT, fontSize: 14.5, color: "#0f172a" }
     };
@@ -460,13 +612,14 @@
       frameWidth: 1.5,
       padding: 12,
       orientation: "portrait",
-      logoDataUrl: "",
-      logoSize: 48,
-      logoOpacity: 12,
       activeQuestionId: null,
       activeParagraphIndex: 0,
       questions: []
     };
+
+    function sanitizeFont(f) {
+      return String(f || DEFAULT_FONT).replace(/"/g, "'");
+    }
 
     let state = loadState();
 
@@ -477,7 +630,7 @@
         for (const key of Object.keys(base)) {
           const item = src[key] || {};
           base[key] = {
-            fontFamily: item.fontFamily || base[key].fontFamily,
+            fontFamily: sanitizeFont(item.fontFamily || base[key].fontFamily),
             fontSize: Number(item.fontSize) || base[key].fontSize,
             color: item.color || base[key].color
           };
@@ -494,7 +647,7 @@
           return {
             name: String(t?.name ?? ""),
             style: {
-              fontFamily: t?.style?.fontFamily || DEFAULT_TEACHER_STYLE.fontFamily,
+              fontFamily: sanitizeFont(t?.style?.fontFamily || DEFAULT_TEACHER_STYLE.fontFamily),
               fontSize: Number(t?.style?.fontSize) || DEFAULT_TEACHER_STYLE.fontSize,
               color: t?.style?.color || DEFAULT_TEACHER_STYLE.color
             }
@@ -536,11 +689,10 @@
         if (!raw) return base;
         const parsed = JSON.parse(raw);
         const merged = { ...base, ...parsed };
+        merged.fontFamily = sanitizeFont(merged.fontFamily);
         merged.fieldStyles = normalizeFieldStyles(parsed);
         merged.teachers = normalizeTeachers(parsed);
         merged.questions = normalizeQuestions(parsed.questions);
-        merged.logoSize = Math.min(85, Math.max(20, Number(parsed.logoSize) || 48));
-        merged.logoOpacity = Math.min(40, Math.max(3, Number(parsed.logoOpacity) || 12));
         return merged;
       } catch {
         return structuredClone(DEFAULT_STATE);
@@ -548,22 +700,7 @@
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {
-        const copy = { ...state, logoDataUrl: "" };
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(copy)); } catch {}
-      }
-    }
-
-    function syncLogoUI() {
-      const hasLogo = Boolean(state.logoDataUrl);
-      document.getElementById("removeLogoBtn").style.display = hasLogo ? "inline-block" : "none";
-      document.getElementById("logoStatus").textContent = hasLogo ? "تم رفع الشعار (علامة مائية)" : "لا يوجد شعار مرفوع";
-      document.getElementById("logoSizeRange").value = state.logoSize;
-      document.getElementById("logoOpacityRange").value = state.logoOpacity;
-      document.getElementById("logoSizeVal").textContent = `${state.logoSize}%`;
-      document.getElementById("logoOpacityVal").textContent = `${state.logoOpacity}%`;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
     function buildStyleBar(styleObj, onChange) {
@@ -571,7 +708,7 @@
       const fontSel = document.createElement("select"); fontSel.title = "نوع الخط";
       FONT_OPTIONS.forEach((opt) => {
         const o = document.createElement("option"); o.value = opt.value; o.textContent = opt.label;
-        if (styleObj.fontFamily === opt.value) o.selected = true;
+        if (sanitizeFont(styleObj.fontFamily) === opt.value) o.selected = true;
         fontSel.appendChild(o);
       });
       fontSel.addEventListener("change", () => { styleObj.fontFamily = fontSel.value; onChange(); });
@@ -636,43 +773,6 @@
     }
 
     function bindInputs() {
-      const logoInput = document.getElementById("logoInput");
-      document.getElementById("logoBtn").addEventListener("click", () => logoInput.click());
-      logoInput.addEventListener("change", () => {
-        const file = logoInput.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          state.logoDataUrl = String(reader.result || "");
-          syncLogoUI();
-          saveState();
-          renderPreview();
-        };
-        reader.readAsDataURL(file);
-        logoInput.value = "";
-      });
-
-      document.getElementById("removeLogoBtn").addEventListener("click", () => {
-        state.logoDataUrl = "";
-        syncLogoUI();
-        saveState();
-        renderPreview();
-      });
-
-      document.getElementById("logoSizeRange").addEventListener("input", (e) => {
-        state.logoSize = Number(e.target.value) || 48;
-        syncLogoUI();
-        saveState();
-        renderPreview();
-      });
-
-      document.getElementById("logoOpacityRange").addEventListener("input", (e) => {
-        state.logoOpacity = Number(e.target.value) || 12;
-        syncLogoUI();
-        saveState();
-        renderPreview();
-      });
-
       const map = [
         ["gradeInput", "grade"], ["subjectInput", "subject"], ["durationInput", "duration"],
         ["examTitleInput", "examTitle"], ["yearInput", "year"], ["adminInput", "admin"],
@@ -727,15 +827,13 @@
       document.getElementById("addQuestionBottomBtn").addEventListener("click", addNewQuestion);
 
       document.getElementById("resetTemplateBtn").addEventListener("click", () => {
-        const keptLogo = state.logoDataUrl;
         state = {
           ...structuredClone(DEFAULT_STATE),
-          logoDataUrl: keptLogo,
           fieldStyles: structuredClone(DEFAULT_FIELD_STYLES),
           teachers: structuredClone(DEFAULT_STATE.teachers),
           questions: [], activeQuestionId: null, activeParagraphIndex: 0
         };
-        syncLogoUI(); saveState(); bindInputs(); renderInlineFieldStyles(); renderTeachersEditor(); renderEditor(); renderPreview();
+        saveState(); bindInputs(); renderInlineFieldStyles(); renderTeachersEditor(); renderEditor(); renderPreview();
       });
 
       document.getElementById("printBtn").addEventListener("click", () => window.print());
@@ -833,12 +931,12 @@
 
     function cssStyleFromField(key) {
       const s = state.fieldStyles?.[key] || DEFAULT_FIELD_STYLES[key] || DEFAULT_TEACHER_STYLE;
-      return `font-family:${s.fontFamily};font-size:${s.fontSize}px;color:${s.color};`;
+      return `font-family:${sanitizeFont(s.fontFamily)};font-size:${s.fontSize}px;color:${s.color};`;
     }
 
     function cssStyleFromObj(s) {
       const st = s || DEFAULT_TEACHER_STYLE;
-      return `font-family:${st.fontFamily};font-size:${st.fontSize}px;color:${st.color};`;
+      return `font-family:${sanitizeFont(st.fontFamily)};font-size:${st.fontSize}px;color:${st.color};`;
     }
 
     function buildQuestionElement(q) {
@@ -865,28 +963,18 @@
 
     function createSheetElement(pageIndex, totalPages, includeHeader, includeFooter) {
       const sheet = document.createElement("article"); sheet.className = "sheet";
-      sheet.style.setProperty("--paper-font", state.fontFamily);
+      sheet.style.setProperty("--paper-font", sanitizeFont(state.fontFamily));
       sheet.style.setProperty("--paper-font-size", `${state.fontSize}px`);
       sheet.style.setProperty("--paper-text-color", state.textColor);
       sheet.style.setProperty("--frame-color", state.frameColor);
       sheet.style.setProperty("--frame-width", `${state.frameWidth}px`);
       sheet.style.setProperty("--paper-padding", `${state.padding}mm`);
       sheet.style.setProperty("--page-size", `A4 ${state.orientation}`);
-      sheet.style.setProperty("--watermark-size", `${state.logoSize}%`);
-      sheet.style.setProperty("--watermark-opacity", `${state.logoOpacity / 100}`);
 
       sheet.classList.toggle("landscape", state.orientation === "landscape");
       sheet.classList.toggle("framed", state.frameStyle !== "none");
       sheet.classList.toggle("no-frame", state.frameStyle === "none");
       sheet.style.setProperty("--frame-style", state.frameStyle);
-
-      if (state.logoDataUrl) {
-        const wm = document.createElement("img");
-        wm.src = state.logoDataUrl;
-        wm.alt = "شعار المدرسة";
-        wm.className = "watermark-img";
-        sheet.appendChild(wm);
-      }
 
       const topWrap = document.createElement("div");
       topWrap.style.display = "flex"; topWrap.style.flexDirection = "column"; topWrap.style.flex = "1"; topWrap.style.overflow = "hidden";
@@ -895,9 +983,9 @@
         const header = document.createElement("header"); header.className = "exam-header";
         header.innerHTML = `
           <div class="header-grid">
-            <div class="header-col-right"><div style="${cssStyleFromField("admin")}">${state.admin}</div><div style="${cssStyleFromField("school")}">${state.school}</div></div>
+            <div class="header-col-left"><div style="${cssStyleFromField("admin")}">${state.admin}</div><div style="${cssStyleFromField("school")}">${state.school}</div></div>
             <div class="header-col-center"><div class="exam-title" style="${cssStyleFromField("examTitle")}">${state.examTitle}</div><div class="exam-year" style="${cssStyleFromField("year")}">${state.year}</div></div>
-            <div class="header-col-left"><div style="${cssStyleFromField("grade")}">الصف : ${state.grade}</div><div style="${cssStyleFromField("subject")}">المادة : ${state.subject}</div><div style="${cssStyleFromField("duration")}">الزمن : ${state.duration}</div></div>
+            <div class="header-col-right"><div style="${cssStyleFromField("grade")}"><strong>الصف :</strong> <span>${state.grade}</span></div><div style="${cssStyleFromField("subject")}"><strong>المادة :</strong> <span>${state.subject}</span></div><div style="${cssStyleFromField("duration")}"><strong>الزمن :</strong> <span>${state.duration}</span></div></div>
           </div>
           <div class="exam-note" style="${cssStyleFromField("note")}">${state.note}</div>
         `;
@@ -1002,7 +1090,7 @@
       window.print(); setTimeout(() => { document.title = prevTitle; }, 1000);
     }
 
-    bindInputs(); syncLogoUI(); renderInlineFieldStyles(); renderTeachersEditor(); renderEditor(); renderPreview();
+    bindInputs(); renderInlineFieldStyles(); renderTeachersEditor(); renderEditor(); renderPreview();
     window.addEventListener("resize", renderPreview);
   </script>
 </body>
