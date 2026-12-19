@@ -401,7 +401,7 @@
     }
 
     .questions-area { flex: 1; overflow: hidden; }
-    .q-item { margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
+    .q-item { margin-bottom: 8px; break-inside: avoid; page-break-inside: avoid; }
     .q-head { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; }
     .q-para { margin-bottom: 3px; white-space: pre-wrap; }
 
@@ -421,7 +421,6 @@
       color: var(--paper-accent);
     }
 
-    /* التذييل: عبارة التذييل واللجنة الامتحانية في نفس السطر */
     .footer-top-row {
       display: flex;
       justify-content: space-between;
@@ -430,17 +429,8 @@
       margin-bottom: 8px;
     }
 
-    .footer-wish {
-      font-weight: 800;
-      text-align: right;
-    }
-
-    .footer-committee-title {
-      font-weight: 800;
-      text-align: left;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
+    .footer-wish { font-weight: 800; text-align: right; }
+    .footer-committee-title { font-weight: 800; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
 
     .footer-teachers {
       display: grid;
@@ -492,47 +482,15 @@
     <aside class="panel">
       <h3>بيانات الرأس (تحت كل فقرة: نوع الخط، تكبير/تصغير، لون)</h3>
       <div class="grid-2">
-        <div class="field">
-          <label>الجهة الإدارية (يمين)</label>
-          <input type="text" id="adminInput" />
-          <div id="style_admin"></div>
-        </div>
-        <div class="field">
-          <label>اسم المدرسة (يمين)</label>
-          <input type="text" id="schoolInput" />
-          <div id="style_school"></div>
-        </div>
-        <div class="field">
-          <label>الصف (يسار)</label>
-          <input type="text" id="gradeInput" />
-          <div id="style_grade"></div>
-        </div>
-        <div class="field">
-          <label>المادة (يسار)</label>
-          <input type="text" id="subjectInput" />
-          <div id="style_subject"></div>
-        </div>
-        <div class="field">
-          <label>الزمن (يسار)</label>
-          <input type="text" id="durationInput" />
-          <div id="style_duration"></div>
-        </div>
-        <div class="field">
-          <label>العام الدراسي</label>
-          <input type="text" id="yearInput" />
-          <div id="style_year"></div>
-        </div>
+        <div class="field"><label>الجهة الإدارية (يمين)</label><input type="text" id="adminInput" /><div id="style_admin"></div></div>
+        <div class="field"><label>اسم المدرسة (يمين)</label><input type="text" id="schoolInput" /><div id="style_school"></div></div>
+        <div class="field"><label>الصف (يسار)</label><input type="text" id="gradeInput" /><div id="style_grade"></div></div>
+        <div class="field"><label>المادة (يسار)</label><input type="text" id="subjectInput" /><div id="style_subject"></div></div>
+        <div class="field"><label>الزمن (يسار)</label><input type="text" id="durationInput" /><div id="style_duration"></div></div>
+        <div class="field"><label>العام الدراسي</label><input type="text" id="yearInput" /><div id="style_year"></div></div>
       </div>
-      <div class="field">
-        <label>عنوان الامتحان</label>
-        <input type="text" id="examTitleInput" />
-        <div id="style_examTitle"></div>
-      </div>
-      <div class="field">
-        <label>الملاحظة</label>
-        <input type="text" id="noteInput" />
-        <div id="style_note"></div>
-      </div>
+      <div class="field"><label>عنوان الامتحان</label><input type="text" id="examTitleInput" /><div id="style_examTitle"></div></div>
+      <div class="field"><label>الملاحظة</label><input type="text" id="noteInput" /><div id="style_note"></div></div>
 
       <h3>الخط، اللون، الإطار، والورقة</h3>
       <div class="grid-2">
@@ -550,18 +508,9 @@
             <option value="'Lateef', serif">Lateef</option>
           </select>
         </div>
-        <div class="field">
-          <label>حجم الخط الافتراضي (px)</label>
-          <input type="number" id="fontSizeInput" min="12" max="28" />
-        </div>
-        <div class="field">
-          <label>لون النص الافتراضي</label>
-          <input type="color" id="textColorInput" />
-        </div>
-        <div class="field">
-          <label>لون الإطار</label>
-          <input type="color" id="frameColorInput" />
-        </div>
+        <div class="field"><label>حجم الخط الافتراضي (px)</label><input type="number" id="fontSizeInput" min="12" max="28" /></div>
+        <div class="field"><label>لون النص الافتراضي</label><input type="color" id="textColorInput" /></div>
+        <div class="field"><label>لون الإطار</label><input type="color" id="frameColorInput" /></div>
         <div class="field">
           <label>نمط الإطار</label>
           <select id="frameStyleSelect">
@@ -571,14 +520,8 @@
             <option value="none">بدون إطار</option>
           </select>
         </div>
-        <div class="field">
-          <label>سمك الإطار (px)</label>
-          <input type="number" id="frameWidthInput" min="1" max="8" />
-        </div>
-        <div class="field">
-          <label>هوامش الورقة (mm)</label>
-          <input type="number" id="paddingInput" min="8" max="30" />
-        </div>
+        <div class="field"><label>سمك الإطار (px)</label><input type="number" id="frameWidthInput" min="1" max="8" /></div>
+        <div class="field"><label>هوامش الورقة (mm)</label><input type="number" id="paddingInput" min="8" max="30" /></div>
         <div class="field">
           <label>اتجاه A4</label>
           <select id="orientationSelect">
@@ -589,25 +532,15 @@
       </div>
 
       <h3>التذييل (تحت كل فقرة: نوع الخط، تكبير/تصغير، لون)</h3>
-      <div class="field">
-        <label>عبارة التذييل</label>
-        <input type="text" id="footerWishInput" />
-        <div id="style_footerWish"></div>
-      </div>
-      <div class="field">
-        <label>عنوان التذييل (اختياري)</label>
-        <input type="text" id="committeeTitleInput" placeholder="اللجنة الامتحانية" />
-        <div id="style_committeeTitle"></div>
-      </div>
+      <div class="field"><label>عبارة التذييل</label><input type="text" id="footerWishInput" /><div id="style_footerWish"></div></div>
+      <div class="field"><label>عنوان التذييل (اختياري)</label><input type="text" id="committeeTitleInput" placeholder="اللجنة الامتحانية" /><div id="style_committeeTitle"></div></div>
       <div class="committee-head">
         <span style="font-size:12px;color:var(--text-muted);">أعضاء اللجنة (حتى 4 مدرسين - اختياري)</span>
         <button class="btn btn-sm" id="addTeacherBtn" type="button">+ إضافة مدرس</button>
       </div>
       <div id="teachersEditor"></div>
 
-      <div class="field">
-        <label><input type="checkbox" id="showPageNumCheck" /> إظهار رقم الصفحة</label>
-      </div>
+      <div class="field"><label><input type="checkbox" id="showPageNumCheck" /> إظهار رقم الصفحة</label></div>
 
       <h3>رموز ومعادلات سريعة</h3>
       <div class="symbols-bar" id="symbolsBar"></div>
@@ -662,11 +595,7 @@
       committeeTitle: { fontFamily: DEFAULT_FONT, fontSize: 14.5, color: "#0f172a" }
     };
 
-    const DEFAULT_TEACHER_STYLE = {
-      fontFamily: DEFAULT_FONT,
-      fontSize: 14,
-      color: "#0f172a"
-    };
+    const DEFAULT_TEACHER_STYLE = { fontFamily: DEFAULT_FONT, fontSize: 14, color: "#0f172a" };
 
     const DEFAULT_STATE = {
       grade: "الثالث المتوسط",
@@ -698,10 +627,6 @@
       questions: []
     };
 
-    function sanitizeFont(f) {
-      return String(f || DEFAULT_FONT).replace(/"/g, "'");
-    }
-
     let state = loadState();
 
     function normalizeFieldStyles(parsed) {
@@ -711,7 +636,7 @@
         for (const key of Object.keys(base)) {
           const item = src[key] || {};
           base[key] = {
-            fontFamily: sanitizeFont(item.fontFamily || base[key].fontFamily),
+            fontFamily: item.fontFamily || base[key].fontFamily,
             fontSize: Number(item.fontSize) || base[key].fontSize,
             color: item.color || base[key].color
           };
@@ -728,7 +653,7 @@
           return {
             name: String(t?.name ?? ""),
             style: {
-              fontFamily: sanitizeFont(t?.style?.fontFamily || DEFAULT_TEACHER_STYLE.fontFamily),
+              fontFamily: t?.style?.fontFamily || DEFAULT_TEACHER_STYLE.fontFamily,
               fontSize: Number(t?.style?.fontSize) || DEFAULT_TEACHER_STYLE.fontSize,
               color: t?.style?.color || DEFAULT_TEACHER_STYLE.color
             }
@@ -765,15 +690,11 @@
 
     function loadState() {
       try {
-        const raw =
-          localStorage.getItem(STORAGE_KEY) ||
-          localStorage.getItem("asilati_khudair_template_v6") ||
-          localStorage.getItem("asilati_khudair_template_v5");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("asilati_khudair_template_v6") || localStorage.getItem("asilati_khudair_template_v5");
         const base = structuredClone(DEFAULT_STATE);
         if (!raw) return base;
         const parsed = JSON.parse(raw);
         const merged = { ...base, ...parsed };
-        merged.fontFamily = sanitizeFont(merged.fontFamily);
         merged.fieldStyles = normalizeFieldStyles(parsed);
         merged.teachers = normalizeTeachers(parsed);
         merged.questions = normalizeQuestions(parsed.questions);
@@ -797,57 +718,34 @@
         const o = document.createElement("option");
         o.value = opt.value;
         o.textContent = opt.label;
-        if (sanitizeFont(styleObj.fontFamily) === opt.value) o.selected = true;
+        if (styleObj.fontFamily === opt.value) o.selected = true;
         fontSel.appendChild(o);
       });
-      fontSel.addEventListener("change", () => {
-        styleObj.fontFamily = fontSel.value;
-        onChange();
-      });
+      fontSel.addEventListener("change", () => { styleObj.fontFamily = fontSel.value; onChange(); });
 
       const sizeInp = document.createElement("input");
-      sizeInp.type = "number";
-      sizeInp.min = 10;
-      sizeInp.max = 36;
-      sizeInp.step = 0.5;
-      sizeInp.title = "حجم الخط (px)";
-      sizeInp.value = styleObj.fontSize;
+      sizeInp.type = "number"; sizeInp.min = 10; sizeInp.max = 36; sizeInp.step = 0.5;
+      sizeInp.title = "حجم الخط (px)"; sizeInp.value = styleObj.fontSize;
 
       const plusBtn = document.createElement("button");
-      plusBtn.type = "button";
-      plusBtn.className = "zoom-btn";
-      plusBtn.title = "تكبير الخط";
-      plusBtn.textContent = "+";
+      plusBtn.type = "button"; plusBtn.className = "zoom-btn"; plusBtn.title = "تكبير الخط"; plusBtn.textContent = "+";
       plusBtn.addEventListener("click", () => {
         styleObj.fontSize = Math.min(36, (Number(styleObj.fontSize) || 14) + 1);
-        sizeInp.value = styleObj.fontSize;
-        onChange();
+        sizeInp.value = styleObj.fontSize; onChange();
       });
 
       const minusBtn = document.createElement("button");
-      minusBtn.type = "button";
-      minusBtn.className = "zoom-btn";
-      minusBtn.title = "تصغير الخط";
-      minusBtn.textContent = "−";
+      minusBtn.type = "button"; minusBtn.className = "zoom-btn"; minusBtn.title = "تصغير الخط"; minusBtn.textContent = "−";
       minusBtn.addEventListener("click", () => {
         styleObj.fontSize = Math.max(10, (Number(styleObj.fontSize) || 14) - 1);
-        sizeInp.value = styleObj.fontSize;
-        onChange();
+        sizeInp.value = styleObj.fontSize; onChange();
       });
 
-      sizeInp.addEventListener("input", () => {
-        styleObj.fontSize = Number(sizeInp.value) || DEFAULT_TEACHER_STYLE.fontSize;
-        onChange();
-      });
+      sizeInp.addEventListener("input", () => { styleObj.fontSize = Number(sizeInp.value) || DEFAULT_TEACHER_STYLE.fontSize; onChange(); });
 
       const colorInp = document.createElement("input");
-      colorInp.type = "color";
-      colorInp.title = "لون النص";
-      colorInp.value = styleObj.color;
-      colorInp.addEventListener("input", () => {
-        styleObj.color = colorInp.value;
-        onChange();
-      });
+      colorInp.type = "color"; colorInp.title = "لون النص"; colorInp.value = styleObj.color;
+      colorInp.addEventListener("input", () => { styleObj.color = colorInp.value; onChange(); });
 
       bar.append(fontSel, plusBtn, sizeInp, minusBtn, colorInp);
       return bar;
@@ -858,12 +756,7 @@
         const host = document.getElementById(`style_${key}`);
         if (!host) continue;
         host.innerHTML = "";
-        host.appendChild(
-          buildStyleBar(state.fieldStyles[key], () => {
-            saveState();
-            renderPreview();
-          })
-        );
+        host.appendChild(buildStyleBar(state.fieldStyles[key], () => { saveState(); renderPreview(); }));
       }
     }
 
@@ -877,39 +770,19 @@
 
       state.teachers.forEach((tObj, idx) => {
         if (!tObj.style) tObj.style = structuredClone(DEFAULT_TEACHER_STYLE);
-        const row = document.createElement("div");
-        row.className = "committee-row";
-
-        const top = document.createElement("div");
-        top.className = "committee-row-top";
+        const row = document.createElement("div"); row.className = "committee-row";
+        const top = document.createElement("div"); top.className = "committee-row-top";
 
         const inp = document.createElement("input");
-        inp.type = "text";
-        inp.value = tObj.name || "";
-        inp.placeholder = `مدرس ${idx + 1} (اختياري)`;
-        inp.addEventListener("input", () => {
-          tObj.name = inp.value;
-          saveState();
-          renderPreview();
-        });
+        inp.type = "text"; inp.value = tObj.name || ""; inp.placeholder = `مدرس ${idx + 1} (اختياري)`;
+        inp.addEventListener("input", () => { tObj.name = inp.value; saveState(); renderPreview(); });
 
         const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "btn btn-danger btn-sm";
-        delBtn.textContent = "×";
-        delBtn.title = "حذف المدرس";
-        delBtn.addEventListener("click", () => {
-          state.teachers.splice(idx, 1);
-          saveState();
-          renderTeachersEditor();
-          renderPreview();
-        });
+        delBtn.type = "button"; delBtn.className = "btn btn-danger btn-sm"; delBtn.textContent = "×"; delBtn.title = "حذف المدرس";
+        delBtn.addEventListener("click", () => { state.teachers.splice(idx, 1); saveState(); renderTeachersEditor(); renderPreview(); });
 
         top.append(inp, delBtn);
-        row.append(top, buildStyleBar(tObj.style, () => {
-          saveState();
-          renderPreview();
-        }));
+        row.append(top, buildStyleBar(tObj.style, () => { saveState(); renderPreview(); }));
         wrap.appendChild(row);
       });
     }
@@ -917,101 +790,60 @@
     function addNewQuestion() {
       const nextNum = state.questions.length + 1;
       const newQ = {
-        id: Date.now(),
-        title: `س${nextNum}`,
-        score: 20,
-        fontSize: state.fontSize,
-        color: state.textColor,
-        paragraphs: [{ text: "", fontSize: state.fontSize, color: state.textColor }],
-        shapes: []
+        id: Date.now(), title: `س${nextNum}`, score: 20,
+        fontSize: state.fontSize, color: state.textColor,
+        paragraphs: [{ text: "", fontSize: state.fontSize, color: state.textColor }], shapes: []
       };
       state.questions.push(newQ);
       state.activeQuestionId = newQ.id;
       state.activeParagraphIndex = 0;
-      saveState();
-      renderEditor();
-      renderPreview();
+      saveState(); renderEditor(); renderPreview();
     }
 
     function bindInputs() {
       const map = [
-        ["gradeInput", "grade"],
-        ["subjectInput", "subject"],
-        ["durationInput", "duration"],
-        ["examTitleInput", "examTitle"],
-        ["yearInput", "year"],
-        ["adminInput", "admin"],
-        ["schoolInput", "school"],
-        ["noteInput", "note"],
-        ["footerWishInput", "footerWish"],
-        ["committeeTitleInput", "committeeTitle"],
-        ["fontFamilySelect", "fontFamily"],
-        ["frameStyleSelect", "frameStyle"],
-        ["orientationSelect", "orientation"]
+        ["gradeInput", "grade"], ["subjectInput", "subject"], ["durationInput", "duration"],
+        ["examTitleInput", "examTitle"], ["yearInput", "year"], ["adminInput", "admin"],
+        ["schoolInput", "school"], ["noteInput", "note"], ["footerWishInput", "footerWish"],
+        ["committeeTitleInput", "committeeTitle"], ["fontFamilySelect", "fontFamily"],
+        ["frameStyleSelect", "frameStyle"], ["orientationSelect", "orientation"]
       ];
 
       for (const [id, key] of map) {
         const el = document.getElementById(id);
         el.value = state[key] ?? "";
-        el.addEventListener("input", () => {
-          state[key] = el.value;
-          saveState();
-          renderPreview();
-        });
+        el.addEventListener("input", () => { state[key] = el.value; saveState(); renderPreview(); });
       }
 
       document.getElementById("addTeacherBtn").addEventListener("click", () => {
         if (state.teachers.length >= MAX_TEACHERS) return;
         state.teachers.push({ name: "", style: structuredClone(DEFAULT_TEACHER_STYLE) });
-        saveState();
-        renderTeachersEditor();
-        renderPreview();
+        saveState(); renderTeachersEditor(); renderPreview();
       });
 
-      const numMap = [
-        ["fontSizeInput", "fontSize"],
-        ["frameWidthInput", "frameWidth"],
-        ["paddingInput", "padding"]
-      ];
+      const numMap = [["fontSizeInput", "fontSize"], ["frameWidthInput", "frameWidth"], ["paddingInput", "padding"]];
       for (const [id, key] of numMap) {
         const el = document.getElementById(id);
         el.value = state[key];
-        el.addEventListener("input", () => {
-          state[key] = Number(el.value) || DEFAULT_STATE[key];
-          saveState();
-          renderPreview();
-        });
+        el.addEventListener("input", () => { state[key] = Number(el.value) || DEFAULT_STATE[key]; saveState(); renderPreview(); });
       }
 
-      const colorMap = [
-        ["textColorInput", "textColor"],
-        ["frameColorInput", "frameColor"]
-      ];
+      const colorMap = [["textColorInput", "textColor"], ["frameColorInput", "frameColor"]];
       for (const [id, key] of colorMap) {
         const el = document.getElementById(id);
         el.value = state[key];
-        el.addEventListener("input", () => {
-          state[key] = el.value;
-          saveState();
-          renderPreview();
-        });
+        el.addEventListener("input", () => { state[key] = el.value; saveState(); renderPreview(); });
       }
 
       const pageCheck = document.getElementById("showPageNumCheck");
       pageCheck.checked = Boolean(state.showPageNum);
-      pageCheck.addEventListener("change", () => {
-        state.showPageNum = pageCheck.checked;
-        saveState();
-        renderPreview();
-      });
+      pageCheck.addEventListener("change", () => { state.showPageNum = pageCheck.checked; saveState(); renderPreview(); });
 
       const symBar = document.getElementById("symbolsBar");
       symBar.innerHTML = "";
       SYMBOLS.forEach((sym) => {
         const b = document.createElement("button");
-        b.type = "button";
-        b.className = "sym-btn";
-        b.textContent = sym;
+        b.type = "button"; b.className = "sym-btn"; b.textContent = sym;
         b.addEventListener("click", () => insertIntoActiveParagraph(sym));
         symBar.appendChild(b);
       });
@@ -1031,16 +863,9 @@
           ...structuredClone(DEFAULT_STATE),
           fieldStyles: structuredClone(DEFAULT_FIELD_STYLES),
           teachers: structuredClone(DEFAULT_STATE.teachers),
-          questions: [],
-          activeQuestionId: null,
-          activeParagraphIndex: 0
+          questions: [], activeQuestionId: null, activeParagraphIndex: 0
         };
-        saveState();
-        bindInputs();
-        renderInlineFieldStyles();
-        renderTeachersEditor();
-        renderEditor();
-        renderPreview();
+        saveState(); bindInputs(); renderInlineFieldStyles(); renderTeachersEditor(); renderEditor(); renderPreview();
       });
 
       document.getElementById("printBtn").addEventListener("click", () => window.print());
@@ -1054,9 +879,7 @@
       if (!q.paragraphs.length) q.paragraphs.push({ text: "", fontSize: q.fontSize, color: q.color });
       const pIdx = Math.min(Math.max(0, state.activeParagraphIndex), q.paragraphs.length - 1);
       q.paragraphs[pIdx].text = (q.paragraphs[pIdx].text || "") + text;
-      saveState();
-      renderEditor();
-      renderPreview();
+      saveState(); renderEditor(); renderPreview();
     }
 
     function renderEditor() {
@@ -1069,169 +892,78 @@
       }
 
       state.questions.forEach((q) => {
-        const box = document.createElement("div");
-        box.className = "q-editor";
+        const box = document.createElement("div"); box.className = "q-editor";
         box.style.borderColor = q.id === state.activeQuestionId ? "var(--accent)" : "var(--border-ui)";
 
-        const head = document.createElement("div");
-        head.className = "q-editor-head";
-
-        const titleInp = document.createElement("input");
-        titleInp.type = "text";
-        titleInp.value = q.title;
-        titleInp.style.flex = "1";
+        const head = document.createElement("div"); head.className = "q-editor-head";
+        const titleInp = document.createElement("input"); titleInp.type = "text"; titleInp.value = q.title; titleInp.style.flex = "1";
         titleInp.addEventListener("focus", () => { state.activeQuestionId = q.id; renderEditor(); });
         titleInp.addEventListener("input", () => { q.title = titleInp.value; saveState(); renderPreview(); });
 
-        const scoreInp = document.createElement("input");
-        scoreInp.type = "number";
-        scoreInp.value = q.score;
-        scoreInp.style.width = "68px";
+        const scoreInp = document.createElement("input"); scoreInp.type = "number"; scoreInp.value = q.score; scoreInp.style.width = "68px";
         scoreInp.addEventListener("input", () => { q.score = Number(scoreInp.value) || 0; saveState(); renderPreview(); });
 
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "btn btn-danger btn-sm";
-        delBtn.textContent = "حذف";
+        const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "btn btn-danger btn-sm"; delBtn.textContent = "حذف";
         delBtn.addEventListener("click", () => {
           state.questions = state.questions.filter((item) => item.id !== q.id);
           state.activeQuestionId = state.questions[0] ? state.questions[0].id : null;
           state.activeParagraphIndex = 0;
-          saveState();
-          renderEditor();
-          renderPreview();
+          saveState(); renderEditor(); renderPreview();
         });
 
         head.append(titleInp, scoreInp, delBtn);
 
-        const qStyleRow = document.createElement("div");
-        qStyleRow.className = "q-style-row";
+        const qStyleRow = document.createElement("div"); qStyleRow.className = "q-style-row";
+        const qSizeLbl = document.createElement("span"); qSizeLbl.textContent = "حجم السؤال:";
+        const qSizeInp = document.createElement("input"); qSizeInp.type = "number"; qSizeInp.min = 10; qSizeInp.max = 36; qSizeInp.value = q.fontSize;
+        qSizeInp.addEventListener("input", () => { q.fontSize = Number(qSizeInp.value) || state.fontSize; saveState(); renderPreview(); });
 
-        const qSizeLbl = document.createElement("span");
-        qSizeLbl.textContent = "حجم السؤال:";
-        const qSizeInp = document.createElement("input");
-        qSizeInp.type = "number";
-        qSizeInp.min = 10;
-        qSizeInp.max = 36;
-        qSizeInp.value = q.fontSize;
-        qSizeInp.addEventListener("input", () => {
-          q.fontSize = Number(qSizeInp.value) || state.fontSize;
-          saveState();
-          renderPreview();
-        });
+        const qColorLbl = document.createElement("span"); qColorLbl.textContent = "لون السؤال:";
+        const qColorInp = document.createElement("input"); qColorInp.type = "color"; qColorInp.value = q.color;
+        qColorInp.addEventListener("input", () => { q.color = qColorInp.value; saveState(); renderPreview(); });
 
-        const qColorLbl = document.createElement("span");
-        qColorLbl.textContent = "لون السؤال:";
-        const qColorInp = document.createElement("input");
-        qColorInp.type = "color";
-        qColorInp.value = q.color;
-        qColorInp.addEventListener("input", () => {
-          q.color = qColorInp.value;
-          saveState();
-          renderPreview();
-        });
-
-        const addParaBtn = document.createElement("button");
-        addParaBtn.type = "button";
-        addParaBtn.className = "btn btn-sm";
-        addParaBtn.textContent = "+ فقرة";
+        const addParaBtn = document.createElement("button"); addParaBtn.type = "button"; addParaBtn.className = "btn btn-sm"; addParaBtn.textContent = "+ فقرة";
         addParaBtn.addEventListener("click", () => {
           q.paragraphs.push({ text: "", fontSize: q.fontSize, color: q.color });
-          state.activeQuestionId = q.id;
-          state.activeParagraphIndex = q.paragraphs.length - 1;
-          saveState();
-          renderEditor();
-          renderPreview();
+          state.activeQuestionId = q.id; state.activeParagraphIndex = q.paragraphs.length - 1;
+          saveState(); renderEditor(); renderPreview();
         });
 
         qStyleRow.append(qSizeLbl, qSizeInp, qColorLbl, qColorInp, addParaBtn);
 
         const parasWrap = document.createElement("div");
         q.paragraphs.forEach((p, pIdx) => {
-          const pCard = document.createElement("div");
-          pCard.className = "para-card";
-          if (q.id === state.activeQuestionId && pIdx === state.activeParagraphIndex) {
-            pCard.style.borderColor = "var(--accent)";
-          }
+          const pCard = document.createElement("div"); pCard.className = "para-card";
+          if (q.id === state.activeQuestionId && pIdx === state.activeParagraphIndex) pCard.style.borderColor = "var(--accent)";
 
-          const pCtrl = document.createElement("div");
-          pCtrl.className = "para-controls";
+          const pCtrl = document.createElement("div"); pCtrl.className = "para-controls";
+          const pLabel = document.createElement("span"); pLabel.textContent = `فقرة ${pIdx + 1}`;
+          const pSizeInp = document.createElement("input"); pSizeInp.type = "number"; pSizeInp.min = 10; pSizeInp.max = 36; pSizeInp.value = p.fontSize || q.fontSize;
+          pSizeInp.addEventListener("input", () => { p.fontSize = Number(pSizeInp.value) || q.fontSize; saveState(); renderPreview(); });
 
-          const pLabel = document.createElement("span");
-          pLabel.textContent = `فقرة ${pIdx + 1}`;
+          const pColorInp = document.createElement("input"); pColorInp.type = "color"; pColorInp.value = p.color || q.color;
+          pColorInp.addEventListener("input", () => { p.color = pColorInp.value; saveState(); renderPreview(); });
 
-          const pSizeInp = document.createElement("input");
-          pSizeInp.type = "number";
-          pSizeInp.min = 10;
-          pSizeInp.max = 36;
-          pSizeInp.value = p.fontSize || q.fontSize;
-          pSizeInp.addEventListener("input", () => {
-            p.fontSize = Number(pSizeInp.value) || q.fontSize;
-            saveState();
-            renderPreview();
-          });
-
-          const pColorInp = document.createElement("input");
-          pColorInp.type = "color";
-          pColorInp.value = p.color || q.color;
-          pColorInp.addEventListener("input", () => {
-            p.color = pColorInp.value;
-            saveState();
-            renderPreview();
-          });
-
-          const delParaBtn = document.createElement("button");
-          delParaBtn.type = "button";
-          delParaBtn.className = "btn btn-danger btn-sm";
-          delParaBtn.textContent = "×";
+          const delParaBtn = document.createElement("button"); delParaBtn.type = "button"; delParaBtn.className = "btn btn-danger btn-sm"; delParaBtn.textContent = "×";
           delParaBtn.addEventListener("click", () => {
             q.paragraphs.splice(pIdx, 1);
             if (!q.paragraphs.length) q.paragraphs.push({ text: "", fontSize: q.fontSize, color: q.color });
-            state.activeParagraphIndex = 0;
-            saveState();
-            renderEditor();
-            renderPreview();
+            state.activeParagraphIndex = 0; saveState(); renderEditor(); renderPreview();
           });
 
           pCtrl.append(pLabel, pSizeInp, pColorInp, delParaBtn);
 
-          const pArea = document.createElement("textarea");
-          pArea.rows = 2;
-          pArea.value = p.text;
-          pArea.placeholder = "اكتب نص الفقرة...";
-          pArea.addEventListener("focus", () => {
-            state.activeQuestionId = q.id;
-            state.activeParagraphIndex = pIdx;
-          });
-          pArea.addEventListener("input", () => {
-            p.text = pArea.value;
-            saveState();
-            renderPreview();
-          });
+          const pArea = document.createElement("textarea"); pArea.rows = 2; pArea.value = p.text; pArea.placeholder = "اكتب نص الفقرة...";
+          pArea.addEventListener("focus", () => { state.activeQuestionId = q.id; state.activeParagraphIndex = pIdx; });
+          pArea.addEventListener("input", () => { p.text = pArea.value; saveState(); renderPreview(); });
 
-          pCard.append(pCtrl, pArea);
-          parasWrap.appendChild(pCard);
+          pCard.append(pCtrl, pArea); parasWrap.appendChild(pCard);
         });
 
-        const shapesBar = document.createElement("div");
-        shapesBar.className = "shape-tools";
-        [
-          ["+ دائرة", "circle"],
-          ["+ مستطيل", "rect"],
-          ["+ سهم", "arrow"],
-          ["+ دائرة كهربائية", "circuit"],
-          ["مسح الأشكال", "clear"]
-        ].forEach(([label, type]) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "sym-btn";
-          btn.textContent = label;
-          btn.addEventListener("click", () => {
-            if (type === "clear") q.shapes = [];
-            else q.shapes.push({ type });
-            saveState();
-            renderPreview();
-          });
+        const shapesBar = document.createElement("div"); shapesBar.className = "shape-tools";
+        [["+ دائرة", "circle"], ["+ مستطيل", "rect"], ["+ سهم", "arrow"], ["+ دائرة كهربائية", "circuit"], ["مسح الأشكال", "clear"]].forEach(([label, type]) => {
+          const btn = document.createElement("button"); btn.type = "button"; btn.className = "sym-btn"; btn.textContent = label;
+          btn.addEventListener("click", () => { if (type === "clear") q.shapes = []; else q.shapes.push({ type }); saveState(); renderPreview(); });
           shapesBar.appendChild(btn);
         });
 
@@ -1243,87 +975,63 @@
     function drawShapes(canvas, shapes, color) {
       const ctx = canvas.getContext("2d");
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = color;
-      ctx.fillStyle = color;
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2;
 
       shapes.forEach((s, idx) => {
         const x = 35 + (idx % 3) * 160;
         const y = 25 + Math.floor(idx / 3) * 65;
 
-        if (s.type === "circle") {
-          ctx.beginPath();
-          ctx.arc(x + 30, y + 25, 22, 0, Math.PI * 2);
-          ctx.stroke();
-        } else if (s.type === "rect") {
-          ctx.strokeRect(x, y + 5, 90, 42);
-        } else if (s.type === "arrow") {
-          ctx.beginPath();
-          ctx.moveTo(x, y + 25);
-          ctx.lineTo(x + 95, y + 25);
-          ctx.lineTo(x + 82, y + 16);
-          ctx.moveTo(x + 95, y + 25);
-          ctx.lineTo(x + 82, y + 34);
-          ctx.stroke();
+        if (s.type === "circle") { ctx.beginPath(); ctx.arc(x + 30, y + 25, 22, 0, Math.PI * 2); ctx.stroke(); }
+        else if (s.type === "rect") { ctx.strokeRect(x, y + 5, 90, 42); }
+        else if (s.type === "arrow") {
+          ctx.beginPath(); ctx.moveTo(x, y + 25); ctx.lineTo(x + 95, y + 25); ctx.lineTo(x + 82, y + 16);
+          ctx.moveTo(x + 95, y + 25); ctx.lineTo(x + 82, y + 34); ctx.stroke();
         } else if (s.type === "circuit") {
-          ctx.strokeRect(30, 18, 220, 62);
-          ctx.font = "13px Cairo, sans-serif";
-          ctx.fillText("بطارية", 115, 14);
-          ctx.fillText("مقاومة R", 112, 96);
+          ctx.strokeRect(30, 18, 220, 62); ctx.font = "13px Cairo, sans-serif";
+          ctx.fillText("بطارية", 115, 14); ctx.fillText("مقاومة R", 112, 96);
         }
       });
     }
 
     function cssStyleFromField(key) {
       const s = state.fieldStyles?.[key] || DEFAULT_FIELD_STYLES[key] || DEFAULT_TEACHER_STYLE;
-      return `font-family:${sanitizeFont(s.fontFamily)};font-size:${s.fontSize}px;color:${s.color};`;
+      return `font-family:${s.fontFamily};font-size:${s.fontSize}px;color:${s.color};`;
     }
 
     function cssStyleFromObj(s) {
       const st = s || DEFAULT_TEACHER_STYLE;
-      return `font-family:${sanitizeFont(st.fontFamily)};font-size:${st.fontSize}px;color:${st.color};`;
+      return `font-family:${st.fontFamily};font-size:${st.fontSize}px;color:${st.color};`;
     }
 
     function buildQuestionElement(q) {
-      const item = document.createElement("div");
-      item.className = "q-item";
-
+      const item = document.createElement("div"); item.className = "q-item";
       const qSize = Number(q.fontSize) || Number(state.fontSize) || 15.5;
       const qColor = q.color || state.textColor || "#0f172a";
 
-      const head = document.createElement("div");
-      head.className = "q-head";
-      head.style.fontSize = `${qSize}px`;
-      head.style.color = qColor;
+      const head = document.createElement("div"); head.className = "q-head";
+      head.style.fontSize = `${qSize}px`; head.style.color = qColor;
       head.innerHTML = `<span>${q.title}</span><span>(${q.score} درجة)</span>`;
       item.appendChild(head);
 
       const paras = Array.isArray(q.paragraphs) ? q.paragraphs : [];
       paras.forEach((p) => {
-        const pEl = document.createElement("div");
-        pEl.className = "q-para";
-        pEl.style.fontSize = `${Number(p.fontSize) || qSize}px`;
-        pEl.style.color = p.color || qColor;
+        const pEl = document.createElement("div"); pEl.className = "q-para";
+        pEl.style.fontSize = `${Number(p.fontSize) || qSize}px`; pEl.style.color = p.color || qColor;
         pEl.textContent = p.text || "";
         item.appendChild(pEl);
       });
 
       if (q.shapes && q.shapes.length > 0) {
-        const canvas = document.createElement("canvas");
-        canvas.width = 560;
-        canvas.height = 110;
-        canvas.className = "q-canvas";
+        const canvas = document.createElement("canvas"); canvas.width = 560; canvas.height = 110; canvas.className = "q-canvas";
         drawShapes(canvas, q.shapes, state.frameColor);
         item.appendChild(canvas);
       }
-
       return item;
     }
 
     function createSheetElement(pageIndex, totalPages, includeHeader, includeFooter) {
-      const sheet = document.createElement("article");
-      sheet.className = "sheet";
-      sheet.style.setProperty("--paper-font", sanitizeFont(state.fontFamily));
+      const sheet = document.createElement("article"); sheet.className = "sheet";
+      sheet.style.setProperty("--paper-font", state.fontFamily);
       sheet.style.setProperty("--paper-font-size", `${state.fontSize}px`);
       sheet.style.setProperty("--paper-text-color", state.textColor);
       sheet.style.setProperty("--frame-color", state.frameColor);
@@ -1337,14 +1045,10 @@
       sheet.style.setProperty("--frame-style", state.frameStyle);
 
       const topWrap = document.createElement("div");
-      topWrap.style.display = "flex";
-      topWrap.style.flexDirection = "column";
-      topWrap.style.flex = "1";
-      topWrap.style.overflow = "hidden";
+      topWrap.style.display = "flex"; topWrap.style.flexDirection = "column"; topWrap.style.flex = "1"; topWrap.style.overflow = "hidden";
 
       if (includeHeader) {
-        const header = document.createElement("header");
-        header.className = "exam-header";
+        const header = document.createElement("header"); header.className = "exam-header";
         header.innerHTML = `
           <div class="header-grid">
             <div class="header-col-left">
@@ -1366,14 +1070,11 @@
         topWrap.appendChild(header);
       }
 
-      const qArea = document.createElement("div");
-      qArea.className = "questions-area";
-      topWrap.appendChild(qArea);
-      sheet.appendChild(topWrap);
+      const qArea = document.createElement("div"); qArea.className = "questions-area";
+      topWrap.appendChild(qArea); sheet.appendChild(topWrap);
 
       if (includeFooter) {
-        const footer = document.createElement("footer");
-        footer.className = "exam-footer";
+        const footer = document.createElement("footer"); footer.className = "exam-footer";
         const activeTeachers = (state.teachers || [])
           .slice(0, MAX_TEACHERS)
           .map((t) => ({ name: String(t?.name || "").trim(), style: t?.style || DEFAULT_TEACHER_STYLE }))
@@ -1396,10 +1097,8 @@
         `;
         sheet.appendChild(footer);
       } else if (state.showPageNum) {
-        const num = document.createElement("span");
-        num.className = "page-num";
-        num.textContent = `صفحة ${pageIndex} من ${totalPages}`;
-        sheet.appendChild(num);
+        const num = document.createElement("span"); num.className = "page-num";
+        num.textContent = `صفحة ${pageIndex} من ${totalPages}`; sheet.appendChild(num);
       }
 
       return { sheet, qArea };
@@ -1408,12 +1107,10 @@
     function renderPreview() {
       const container = document.getElementById("pagesContainer");
       const measureBox = document.getElementById("measureBox");
-      container.innerHTML = "";
-      measureBox.innerHTML = "";
+      container.innerHTML = ""; measureBox.innerHTML = "";
 
       const probe = createSheetElement(1, 1, true, true);
-      probe.sheet.style.height = "auto";
-      probe.sheet.style.overflow = "visible";
+      probe.sheet.style.height = "auto"; probe.sheet.style.overflow = "visible";
       measureBox.appendChild(probe.sheet);
 
       const sheetHeight = probe.sheet.getBoundingClientRect().height || 1122;
@@ -1421,9 +1118,11 @@
       const footerEl = probe.sheet.querySelector(".exam-footer");
       const headerHeight = headerEl ? headerEl.getBoundingClientRect().height + 16 : 0;
       const footerHeight = footerEl ? footerEl.getBoundingClientRect().height + 18 : 0;
-      const paddingPx = (Number(state.padding) || 12) * 3.78 * 2;
-      const availableFirstPage = Math.max(240, sheetHeight - paddingPx - headerHeight - footerHeight);
-      const availableNextPage = Math.max(320, sheetHeight - paddingPx - footerHeight);
+
+      const cs = getComputedStyle(probe.sheet);
+      const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+      const availableFirstPage = Math.max(240, sheetHeight - padY - headerHeight - footerHeight + 40);
+      const availableNextPage = Math.max(320, sheetHeight - padY - footerHeight + 40);
 
       const pagesQuestions = [[]];
       let currentHeight = 0;
@@ -1431,7 +1130,7 @@
       state.questions.forEach((q) => {
         const itemEl = buildQuestionElement(q);
         measureBox.appendChild(itemEl);
-        const itemHeight = itemEl.getBoundingClientRect().height + 14;
+        const itemHeight = itemEl.getBoundingClientRect().height + 8;
         measureBox.removeChild(itemEl);
 
         const pageIdx = pagesQuestions.length - 1;
@@ -1460,157 +1159,51 @@
     async function exportToDocx() {
       try {
         const docxLib = window.docx;
-        if (!docxLib) {
-          alert("تعذر تحميل مكتبة DOCX. تأكد من الاتصال بالإنترنت أو استخدم تصدير PDF.");
-          return;
-        }
+        if (!docxLib) { alert("تعذر تحميل مكتبة DOCX. تأكد من الاتصال بالإنترنت أو استخدم تصدير PDF."); return; }
 
         const { Document, Packer, Paragraph, TextRun, AlignmentType } = docxLib;
         const titleStyle = state.fieldStyles.examTitle;
         const yearStyle = state.fieldStyles.year;
         const noteStyle = state.fieldStyles.note;
         const wishStyle = state.fieldStyles.footerWish;
-        const commStyle = state.fieldStyles.committeeTitle;
 
         const children = [
-          new Paragraph({
-            alignment: AlignmentType.CENTER,
-            bidirectional: true,
-            children: [
-              new TextRun({
-                text: state.examTitle,
-                bold: true,
-                size: Math.round((Number(titleStyle.fontSize) || 17) * 1.5),
-                color: String(titleStyle.color || "#0f172a").replace("#", "")
-              })
-            ]
-          }),
-          new Paragraph({
-            alignment: AlignmentType.CENTER,
-            bidirectional: true,
-            children: [
-              new TextRun({
-                text: `${state.year} — ${state.admin} ${state.school}`,
-                size: Math.round((Number(yearStyle.fontSize) || 15) * 1.5),
-                color: String(yearStyle.color || "#0f172a").replace("#", "")
-              })
-            ]
-          }),
-          new Paragraph({
-            bidirectional: true,
-            children: [
-              new TextRun({
-                text: `${state.admin} ${state.school}  |  الصف: ${state.grade}  |  المادة: ${state.subject}  |  الزمن: ${state.duration}`
-              })
-            ]
-          }),
-          new Paragraph({
-            alignment: AlignmentType.CENTER,
-            bidirectional: true,
-            children: [
-              new TextRun({
-                text: state.note,
-                bold: true,
-                size: Math.round((Number(noteStyle.fontSize) || 15) * 1.5),
-                color: String(noteStyle.color || "#0f172a").replace("#", "")
-              })
-            ]
-          })
+          new Paragraph({ alignment: AlignmentType.CENTER, bidirectional: true, children: [new TextRun({ text: state.examTitle, bold: true, size: Math.round((Number(titleStyle.fontSize) || 17) * 1.5), color: String(titleStyle.color || "#0f172a").replace("#", "") })] }),
+          new Paragraph({ alignment: AlignmentType.CENTER, bidirectional: true, children: [new TextRun({ text: `${state.year} — ${state.admin} ${state.school}`, size: Math.round((Number(yearStyle.fontSize) || 15) * 1.5), color: String(yearStyle.color || "#0f172a").replace("#", "") })] }),
+          new Paragraph({ bidirectional: true, children: [new TextRun({ text: `${state.admin} ${state.school}  |  الصف: ${state.grade}  |  المادة: ${state.subject}  |  الزمن: ${state.duration}` })] }),
+          new Paragraph({ alignment: AlignmentType.CENTER, bidirectional: true, children: [new TextRun({ text: state.note, bold: true, size: Math.round((Number(noteStyle.fontSize) || 15) * 1.5), color: String(noteStyle.color || "#0f172a").replace("#", "") })] })
         ];
 
         for (const q of state.questions) {
           const qSizeHalfPt = Math.round((Number(q.fontSize) || state.fontSize) * 1.5);
           const qColorHex = String(q.color || state.textColor).replace("#", "");
-
-          children.push(
-            new Paragraph({
-              bidirectional: true,
-              spacing: { before: 200, after: 80 },
-              children: [
-                new TextRun({
-                  text: `${q.title} (${q.score} درجة)`,
-                  bold: true,
-                  size: qSizeHalfPt,
-                  color: qColorHex
-                })
-              ]
-            })
-          );
+          children.push(new Paragraph({ bidirectional: true, spacing: { before: 200, after: 80 }, children: [new TextRun({ text: `${q.title} (${q.score} درجة)`, bold: true, size: qSizeHalfPt, color: qColorHex })] }));
 
           const paras = Array.isArray(q.paragraphs) ? q.paragraphs : [];
           for (const p of paras) {
             const pSizeHalfPt = Math.round((Number(p.fontSize) || q.fontSize || state.fontSize) * 1.5);
             const pColorHex = String(p.color || q.color || state.textColor).replace("#", "");
-            children.push(
-              new Paragraph({
-                bidirectional: true,
-                children: [
-                  new TextRun({
-                    text: p.text || "",
-                    size: pSizeHalfPt,
-                    color: pColorHex
-                  })
-                ]
-              })
-            );
+            children.push(new Paragraph({ bidirectional: true, children: [new TextRun({ text: p.text || "", size: pSizeHalfPt, color: pColorHex })] }));
           }
         }
 
-        const activeTeachers = (state.teachers || [])
-          .slice(0, MAX_TEACHERS)
-          .map((t) => ({ name: String(t?.name || "").trim(), style: t?.style || DEFAULT_TEACHER_STYLE }))
-          .filter((t) => t.name);
+        const activeTeachers = (state.teachers || []).slice(0, MAX_TEACHERS).map((t) => ({ name: String(t?.name || "").trim(), style: t?.style || DEFAULT_TEACHER_STYLE })).filter((t) => t.name);
         const committeeTitle = String(state.committeeTitle || "").trim();
 
-        children.push(
-          new Paragraph({
-            alignment: AlignmentType.CENTER,
-            bidirectional: true,
-            spacing: { before: 280 },
-            children: [
-              new TextRun({
-                text: committeeTitle ? `${state.footerWish}        |        ${committeeTitle}` : state.footerWish,
-                bold: true,
-                size: Math.round((Number(wishStyle.fontSize) || 15) * 1.5),
-                color: String(wishStyle.color || "#0f172a").replace("#", "")
-              })
-            ]
-          })
-        );
+        children.push(new Paragraph({ alignment: AlignmentType.CENTER, bidirectional: true, spacing: { before: 280 }, children: [new TextRun({ text: committeeTitle ? `${state.footerWish}        |        ${committeeTitle}` : state.footerWish, bold: true, size: Math.round((Number(wishStyle.fontSize) || 15) * 1.5), color: String(wishStyle.color || "#0f172a").replace("#", "") })] }));
         if (activeTeachers.length) {
-          children.push(
-            new Paragraph({
-              alignment: AlignmentType.CENTER,
-              bidirectional: true,
-              children: activeTeachers.map((t, i) =>
-                new TextRun({
-                  text: `${i > 0 ? "   |   " : ""}مدرس المادة: ${t.name}`,
-                  size: Math.round((Number(t.style?.fontSize) || 14) * 1.5),
-                  color: String(t.style?.color || "#0f172a").replace("#", "")
-                })
-              )
-            })
-          );
+          children.push(new Paragraph({ alignment: AlignmentType.CENTER, bidirectional: true, children: activeTeachers.map((t, i) => new TextRun({ text: `${i > 0 ? "   |   " : ""}مدرس المادة: ${t.name}`, size: Math.round((Number(t.style?.fontSize) || 14) * 1.5), color: String(t.style?.color || "#0f172a").replace("#", "") })) }));
         }
 
         const doc = new Document({ sections: [{ children }] });
         const blob = await Packer.toBlob(doc);
-        const file = new File([blob], "Asilati_Exam.docx", {
-          type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-        });
+        const file = new File([blob], "Asilati_Exam.docx", { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
 
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: "أسئلتي" });
-          return;
-        }
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "أسئلتي" }); return; }
 
         const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "Asilati_Exam.docx";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        const a = document.createElement("a"); a.href = url; a.download = "Asilati_Exam.docx";
+        document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 2000);
       } catch {
         alert("لم يكتمل تصدير ملف DOCX على هذا الجهاز. جرّب تصدير PDF أو طباعة A4.");
@@ -1624,11 +1217,7 @@
       setTimeout(() => { document.title = prevTitle; }, 1000);
     }
 
-    bindInputs();
-    renderInlineFieldStyles();
-    renderTeachersEditor();
-    renderEditor();
-    renderPreview();
+    bindInputs(); renderInlineFieldStyles(); renderTeachersEditor(); renderEditor(); renderPreview();
     window.addEventListener("resize", renderPreview);
   </script>
 </body>
