@@ -4,385 +4,833 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>أسئلتي | اعداد خضير عباس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --bg-app: #0b1120;
+      --panel-bg: #111827;
+      --card-bg: #161f33;
       --accent: #eab308;
-      --border: #334155;
+      --accent-text: #111827;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-ui: #273449;
+
+      /* إعدادات الورقة القابلة للتعديل */
+      --paper-font: "Cairo", "Tajawal", sans-serif;
+      --paper-font-size: 16px;
+      --paper-line-height: 1.85;
+      --paper-text-color: #0f172a;
+      --paper-accent: #1e293b;
+      --paper-padding: 16mm;
+      --frame-style: double;
+      --frame-width: 3px;
+      --frame-color: #0f172a;
+      --page-size: A4 portrait;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: "Tahoma", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: var(--paper-font);
+      background: var(--bg-app);
+      color: var(--text-main);
     }
+
+    /* شريط علوي */
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-ui);
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 18px;
-      background: #020617;
-      border-bottom: 1px solid var(--border);
     }
-    .topbar h1 {
-      margin: 0;
+
+    .brand {
+      font-weight: 800;
       font-size: 18px;
       color: var(--accent);
     }
+
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
-    button, select, input, textarea {
+
+    button, select, input[type="text"], input[type="number"], textarea {
       font-family: inherit;
-      font-size: 14px;
     }
-    button {
-      padding: 8px 14px;
+
+    .btn {
+      border: 1px solid var(--border-ui);
+      background: var(--panel-bg);
+      color: var(--text-main);
+      padding: 8px 13px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
       cursor: pointer;
-    }
-    button.primary {
-      background: var(--accent);
-      color: #0f172a;
-      border-color: var(--accent);
       font-weight: 700;
+      font-size: 13px;
     }
+
+    .btn:hover { border-color: var(--accent); }
+    .btn-gold {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .btn-danger {
+      background: #3f1d24;
+      color: #fecdd3;
+      border-color: #7f1d1d;
+    }
+
+    /* تخطيط الصفحة */
     .layout {
+      max-width: 1280px;
+      margin: 18px auto;
+      padding: 0 14px 40px;
       display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 16px;
-      padding: 16px;
+      grid-template-columns: 380px 1fr;
+      gap: 18px;
       align-items: start;
     }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    /* لوحة التحكم */
     .panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-ui);
+      border-radius: 14px;
       padding: 14px;
     }
-    .panel h2 {
-      margin: 0 0 12px;
-      font-size: 15px;
+
+    .panel h3 {
+      margin: 14px 0 8px;
+      font-size: 14px;
       color: var(--accent);
+      border-bottom: 1px solid var(--border-ui);
+      padding-bottom: 5px;
     }
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 8px;
-      margin-bottom: 4px;
-    }
-    input, textarea, select {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #0f172a;
-      color: var(--text);
-    }
-    textarea { min-height: 70px; resize: vertical; }
-    .question-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      margin-top: 10px;
-      background: #0f172a;
-    }
-    .row-flex {
-      display: flex;
+    .panel h3:first-child { margin-top: 0; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      align-items: center;
-      margin-top: 8px;
     }
-    .preview-wrap {
+
+    .field {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 10px;
+      gap: 4px;
+      margin-bottom: 8px;
     }
-    .badge {
-      background: #020617;
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
+
+    .field label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .panel input, .panel select, .panel textarea {
+      width: 100%;
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-ui);
+      border-radius: 8px;
+      padding: 7px 9px;
       font-size: 13px;
-      color: var(--accent);
     }
-    .a4-page {
+
+    .symbols-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .sym-btn {
+      background: var(--card-bg);
+      color: var(--accent);
+      border: 1px solid var(--border-ui);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .q-editor {
+      background: var(--card-bg);
+      border: 1px solid var(--border-ui);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .q-editor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .shape-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    /* ورقة الامتحان A4 */
+    .preview-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .sheet {
       width: 210mm;
       min-height: 297mm;
       background: #ffffff;
-      color: #000000;
-      padding: 12mm;
-      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
-      transform-origin: top center;
+      color: var(--paper-text-color);
+      font-family: var(--paper-font);
+      font-size: var(--paper-font-size);
+      line-height: var(--paper-line-height);
+      padding: var(--paper-padding);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
     }
+
+    .sheet.landscape {
+      width: 297mm;
+      min-height: 210mm;
+    }
+
+    .sheet.framed {
+      outline: var(--frame-width) var(--frame-style) var(--frame-color);
+      outline-offset: -8mm;
+    }
+
+    .sheet.no-frame {
+      outline: none;
+    }
+
     .exam-header {
+      border-bottom: 2px solid var(--frame-color);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .exam-meta {
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 10px;
-      border: 2px solid #000;
-      padding: 10px;
-      margin-bottom: 12px;
-      font-size: 13px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px 14px;
+      font-size: 0.92em;
+      margin-top: 8px;
     }
-    .exam-header .center {
+
+    .exam-title {
       text-align: center;
+      font-weight: 800;
+      font-size: 1.25em;
+      color: var(--paper-accent);
+    }
+
+    .exam-note {
+      margin-top: 8px;
       font-weight: 700;
+      color: var(--paper-accent);
     }
-    .exam-header .left {
-      text-align: left;
-    }
+
     .q-item {
-      margin-bottom: 12px;
-      line-height: 1.7;
+      margin-bottom: 14px;
+      page-break-inside: avoid;
     }
+
     .q-head {
       display: flex;
       justify-content: space-between;
       font-weight: 700;
-      border-bottom: 1px dashed #666;
-      padding-bottom: 3px;
-      margin-bottom: 5px;
+      color: var(--paper-accent);
+      margin-bottom: 4px;
     }
-    .note-box {
-      border: 1px solid #000;
-      padding: 6px 10px;
-      margin-bottom: 12px;
-      font-size: 13px;
-      background: #f8fafc;
+
+    .q-body {
+      white-space: pre-wrap;
     }
-    @media (max-width: 980px) {
-      .layout { grid-template-columns: 1fr; }
-      .a4-page { width: 100%; min-height: auto; }
+
+    .q-canvas {
+      display: block;
+      margin-top: 8px;
+      max-width: 100%;
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+      background: #fff;
     }
-    @page {
-      size: A4 portrait;
-      margin: 10mm;
+
+    .exam-footer {
+      border-top: 1.5px solid var(--frame-color);
+      padding-top: 8px;
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88em;
+      color: var(--paper-accent);
     }
+
+    .page-num::after {
+      content: "صفحة 1";
+    }
+
     @media print {
-      body { background: #fff; }
-      .topbar, .panel, .badge, .zoom-bar { display: none !important; }
-      .layout { display: block; padding: 0; }
-      .a4-page {
+      @page {
+        size: var(--page-size);
+        margin: 8mm;
+      }
+      body {
+        background: #fff;
+      }
+      .topbar, .panel { display: none !important; }
+      .layout, .preview-wrap {
+        display: block;
+        margin: 0;
+        padding: 0;
+        max-width: none;
+      }
+      .sheet {
+        box-shadow: none;
         width: 100%;
         min-height: auto;
-        box-shadow: none;
-        padding: 0;
-        transform: none !important;
+        padding: var(--paper-padding);
       }
+      .q-canvas { border: none; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <h1>أسئلتي | اعداد خضير عباس</h1>
+    <div class="brand">أسئلتي | اعداد خضير عباس</div>
     <div class="actions">
-      <button onclick="addQuestion()">+ إضافة سؤال</button>
-      <button onclick="resetDemo()">استعادة نموذج</button>
-      <button class="primary" onclick="window.print()">طباعة A4</button>
+      <button class="btn" id="addQuestionBtn">+ إضافة سؤال</button>
+      <button class="btn" id="resetTemplateBtn">استعادة نموذج</button>
+      <button class="btn btn-gold" id="printBtn">طباعة A4</button>
     </div>
   </header>
 
   <main class="layout">
-    <section class="panel">
-      <h2>بيانات الترويسة والأسئلة</h2>
-
-      <label>اسم المدرسة</label>
-      <input id="school" value="متوسطة القاهرة للبنين" oninput="render()" />
-
-      <div class="row-flex">
-        <div style="flex:1">
+    <aside class="panel">
+      <h3>بيانات الترويسة</h3>
+      <div class="field">
+        <label>اسم المدرسة</label>
+        <input type="text" id="schoolInput" />
+      </div>
+      <div class="grid-2">
+        <div class="field">
           <label>المادة</label>
-          <input id="subject" value="الفيزياء" oninput="render()" />
+          <input type="text" id="subjectInput" />
         </div>
-        <div style="flex:1">
+        <div class="field">
           <label>الصف</label>
-          <input id="grade" value="الثالث المتوسط" oninput="render()" />
+          <input type="text" id="gradeInput" />
         </div>
-      </div>
-
-      <div class="row-flex">
-        <div style="flex:1">
+        <div class="field">
           <label>العام الدراسي</label>
-          <input id="year" value="2026 - 2027" oninput="render()" />
+          <input type="text" id="yearInput" />
         </div>
-        <div style="flex:1">
+        <div class="field">
           <label>الزمن</label>
-          <input id="duration" value="ساعتان" oninput="render()" />
+          <input type="text" id="durationInput" />
         </div>
-      </div>
-
-      <div class="row-flex">
-        <div style="flex:1">
+        <div class="field">
           <label>المدرس</label>
-          <input id="teacher" value="الأستاذ خضير عباس" oninput="render()" />
+          <input type="text" id="teacherInput" />
         </div>
-        <div style="flex:1">
+        <div class="field">
           <label>التاريخ</label>
-          <input id="date" value="2026/12/19" oninput="render()" />
+          <input type="text" id="dateInput" />
+        </div>
+      </div>
+      <div class="field">
+        <label>ملاحظة عامة</label>
+        <input type="text" id="noteInput" />
+      </div>
+
+      <h3>الخط، اللون، الإطار، والورقة</h3>
+      <div class="grid-2">
+        <div class="field">
+          <label>نوع الخط</label>
+          <select id="fontFamilySelect">
+            <option value='"Cairo", "Tajawal", sans-serif'>Cairo</option>
+            <option value='"Tajawal", sans-serif'>Tajawal</option>
+            <option value='"Amiri", serif'>Amiri</option>
+            <option value='"Noto Naskh Arabic", serif'>Noto Naskh Arabic</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>حجم الخط (px)</label>
+          <input type="number" id="fontSizeInput" min="12" max="26" />
+        </div>
+        <div class="field">
+          <label>لون النص</label>
+          <input type="color" id="textColorInput" />
+        </div>
+        <div class="field">
+          <label>لون الإطار والتمييز</label>
+          <input type="color" id="frameColorInput" />
+        </div>
+        <div class="field">
+          <label>نمط الإطار</label>
+          <select id="frameStyleSelect">
+            <option value="double">وزاري مزدوج</option>
+            <option value="solid">حد متصل</option>
+            <option value="dashed">متقطع</option>
+            <option value="none">بدون إطار</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>سمك الإطار (px)</label>
+          <input type="number" id="frameWidthInput" min="1" max="8" />
+        </div>
+        <div class="field">
+          <label>هوامش الورقة (mm)</label>
+          <input type="number" id="paddingInput" min="8" max="30" />
+        </div>
+        <div class="field">
+          <label>اتجاه A4</label>
+          <select id="orientationSelect">
+            <option value="portrait">عمودي (Portrait)</option>
+            <option value="landscape">أفقي (Landscape)</option>
+          </select>
         </div>
       </div>
 
-      <label>ملاحظة عامة</label>
-      <input id="note" value="أجب عن خمسة أسئلة فقط ولكل سؤال 20 درجة." oninput="render()" />
+      <h3>الرأس والتذييل</h3>
+      <div class="grid-2">
+        <div class="field">
+          <label>تذييل يمين</label>
+          <input type="text" id="footerLeftInput" />
+        </div>
+        <div class="field">
+          <label>تذييل يسار</label>
+          <input type="text" id="footerRightInput" />
+        </div>
+      </div>
+      <div class="field">
+        <label><input type="checkbox" id="showPageNumCheck" /> إظهار رقم الصفحة</label>
+      </div>
 
+      <h3>رموز ومعادلات سريعة</h3>
+      <div class="symbols-bar" id="symbolsBar"></div>
+      <div class="field">
+        <label>صيغة معادلة سريعة (مثال: E = m·c² أو V = I·R)</label>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="formulaInput" placeholder="اكتب معادلة لإضافتها للسؤال المحدد" />
+          <button class="btn" id="insertFormulaBtn" type="button">إدراج</button>
+        </div>
+      </div>
+
+      <h3>الأسئلة والأشكال</h3>
       <div id="questionsEditor"></div>
-    </section>
+    </aside>
 
     <section class="preview-wrap">
-      <div class="badge">حجم الورقة: A4 (210 × 297 مم) — عمودي | المجموع: <span id="totalScore">0</span> درجة</div>
-      <div class="zoom-bar actions">
-        <button onclick="setZoom(0.75)">75%</button>
-        <button onclick="setZoom(0.9)">90%</button>
-        <button onclick="setZoom(1)">100%</button>
-      </div>
-
-      <article class="a4-page" id="paper">
-        <div class="exam-header">
-          <div>
-            <div>المدرسة: <span id="p_school"></span></div>
-            <div>المادة: <span id="p_subject"></span></div>
-            <div>المدرس: <span id="p_teacher"></span></div>
-          </div>
-          <div class="center">
-            <div>جمهورية العراق</div>
-            <div>وزارة التربية</div>
-            <div>العام الدراسي: <span id="p_year"></span></div>
-          </div>
-          <div class="left">
-            <div>الصف: <span id="p_grade"></span></div>
-            <div>الزمن: <span id="p_duration"></span></div>
-            <div>التاريخ: <span id="p_date"></span></div>
-          </div>
+      <article class="sheet framed" id="examSheet">
+        <div>
+          <header class="exam-header">
+            <div class="exam-title" id="outTitle">أسئلة امتحان مادة الفيزياء</div>
+            <div class="exam-meta">
+              <div><strong>المدرسة:</strong> <span id="outSchool"></span></div>
+              <div><strong>الصف:</strong> <span id="outGrade"></span></div>
+              <div><strong>العام الدراسي:</strong> <span id="outYear"></span></div>
+              <div><strong>المدرس:</strong> <span id="outTeacher"></span></div>
+              <div><strong>الزمن:</strong> <span id="outDuration"></span></div>
+              <div><strong>التاريخ:</strong> <span id="outDate"></span></div>
+            </div>
+            <div class="exam-note" id="outNote"></div>
+          </header>
+          <div id="questionsPreview"></div>
         </div>
 
-        <div class="note-box"><strong>ملاحظة:</strong> <span id="p_note"></span></div>
-        <div id="paperQuestions"></div>
+        <footer class="exam-footer">
+          <span id="outFooterLeft"></span>
+          <span class="page-num" id="outPageNum"></span>
+          <span id="outFooterRight"></span>
+        </footer>
       </article>
     </section>
   </main>
 
   <script>
-    const STORAGE_KEY = "asilati_khudair_abbas_v1";
-    let questions = [
-      { title: "السؤال الأول", score: 20, body: "أ) عرّف المجال الكهربائي واذكر وحدته.\nب) املأ الفراغات الآتية: تقاس المقاومة الكهربائية بوحدة ..............." },
-      { title: "السؤال الثاني", score: 20, body: "علل ما يأتي:\n1. لا تتقاطع خطوط القوة الكهربائية.\n2. يُفضّل ربط المصابيح المنزلية على التوازي." }
-    ];
+    const STORAGE_KEY = "asilati_khudair_state_v1";
+    const SYMBOLS = ["Ω", "μ", "Δ", "λ", "θ", "α", "β", "π", "±", "→", "√", "²", "³", "·", "≈", "≠"];
 
-    function save() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        school: school.value,
-        subject: subject.value,
-        grade: grade.value,
-        year: year.value,
-        duration: duration.value,
-        teacher: teacher.value,
-        date: date.value,
-        note: note.value,
-        questions
-      }));
-    }
+    const DEFAULT_STATE = {
+      school: "متوسطة القاهرة للبنين",
+      subject: "الفيزياء",
+      grade: "الثالث المتوسط",
+      year: "2026 - 2027",
+      duration: "ساعتان",
+      teacher: "الأستاذ خضير عباس",
+      date: "2026/12/19",
+      note: "أجب عن خمسة أسئلة فقط ولكل سؤال 20 درجة.",
+      footerLeft: "مع تمنياتنا للطلبة بالنجاح والتوفيق",
+      footerRight: "إعداد: الأستاذ خضير عباس",
+      showPageNum: true,
+      fontFamily: '"Cairo", "Tajawal", sans-serif',
+      fontSize: 16,
+      textColor: "#0f172a",
+      frameColor: "#0f172a",
+      frameStyle: "double",
+      frameWidth: 3,
+      padding: 16,
+      orientation: "portrait",
+      activeQuestionId: 1,
+      questions: [
+        {
+          id: 1,
+          title: "السؤال الأول",
+          score: 20,
+          body: "أ) عرّف المجال الكهربائي واذكر وحدته.\nب) املأ الفراغات الآتية: تقاس المقاومة الكهربائية بوحدة ............",
+          shapes: []
+        },
+        {
+          id: 2,
+          title: "السؤال الثاني",
+          score: 20,
+          body: "علل ما يأتي:\n1. لا تتقاطع خطوط القوة الكهربائية.\n2. يُفضّل ربط المصابيح المنزلية على التوازي.",
+          shapes: []
+        },
+        {
+          id: 3,
+          title: "السؤال الثالث",
+          score: 20,
+          body: "مسألة: مقدار التيار المنساب في موصل يساوي (2 A) خلال زمن (5 s)، احسب كمية الشحنة الكهربائية.",
+          shapes: [{ type: "circuit" }]
+        }
+      ]
+    };
 
-    function load() {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
+    let state = loadState();
+
+    function loadState() {
       try {
-        const d = JSON.parse(raw);
-        school.value = d.school ?? school.value;
-        subject.value = d.subject ?? subject.value;
-        grade.value = d.grade ?? grade.value;
-        year.value = d.year ?? year.value;
-        duration.value = d.duration ?? duration.value;
-        teacher.value = d.teacher ?? teacher.value;
-        date.value = d.date ?? date.value;
-        note.value = d.note ?? note.value;
-        if (Array.isArray(d.questions) && d.questions.length) questions = d.questions;
-      } catch {}
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
     }
 
-    function addQuestion() {
-      questions.push({
-        title: `السؤال ${toArabicOrdinal(questions.length + 1)}`,
-        score: 20,
-        body: ""
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function bindInputs() {
+      const map = [
+        ["schoolInput", "school"],
+        ["subjectInput", "subject"],
+        ["gradeInput", "grade"],
+        ["yearInput", "year"],
+        ["durationInput", "duration"],
+        ["teacherInput", "teacher"],
+        ["dateInput", "date"],
+        ["noteInput", "note"],
+        ["footerLeftInput", "footerLeft"],
+        ["footerRightInput", "footerRight"],
+        ["fontFamilySelect", "fontFamily"],
+        ["frameStyleSelect", "frameStyle"],
+        ["orientationSelect", "orientation"]
+      ];
+
+      for (const [id, key] of map) {
+        const el = document.getElementById(id);
+        el.value = state[key];
+        el.addEventListener("input", () => {
+          state[key] = el.value;
+          saveState();
+          renderPreview();
+        });
+      }
+
+      const numMap = [
+        ["fontSizeInput", "fontSize"],
+        ["frameWidthInput", "frameWidth"],
+        ["paddingInput", "padding"]
+      ];
+      for (const [id, key] of numMap) {
+        const el = document.getElementById(id);
+        el.value = state[key];
+        el.addEventListener("input", () => {
+          state[key] = Number(el.value) || DEFAULT_STATE[key];
+          saveState();
+          renderPreview();
+        });
+      }
+
+      const colorMap = [
+        ["textColorInput", "textColor"],
+        ["frameColorInput", "frameColor"]
+      ];
+      for (const [id, key] of colorMap) {
+        const el = document.getElementById(id);
+        el.value = state[key];
+        el.addEventListener("input", () => {
+          state[key] = el.value;
+          saveState();
+          renderPreview();
+        });
+      }
+
+      const pageCheck = document.getElementById("showPageNumCheck");
+      pageCheck.checked = Boolean(state.showPageNum);
+      pageCheck.addEventListener("change", () => {
+        state.showPageNum = pageCheck.checked;
+        saveState();
+        renderPreview();
       });
-      render();
+
+      const symBar = document.getElementById("symbolsBar");
+      symBar.innerHTML = "";
+      SYMBOLS.forEach((sym) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "sym-btn";
+        b.textContent = sym;
+        b.addEventListener("click", () => insertIntoActiveQuestion(sym));
+        symBar.appendChild(b);
+      });
+
+      document.getElementById("insertFormulaBtn").addEventListener("click", () => {
+        const f = document.getElementById("formulaInput").value.trim();
+        if (!f) return;
+        insertIntoActiveQuestion(` [${f}] `);
+        document.getElementById("formulaInput").value = "";
+      });
+
+      document.getElementById("addQuestionBtn").addEventListener("click", () => {
+        const nextNum = state.questions.length + 1;
+        const newQ = {
+          id: Date.now(),
+          title: `السؤال ${nextNum}`,
+          score: 20,
+          body: "",
+          shapes: []
+        };
+        state.questions.push(newQ);
+        state.activeQuestionId = newQ.id;
+        saveState();
+        renderEditor();
+        renderPreview();
+      });
+
+      document.getElementById("resetTemplateBtn").addEventListener("click", () => {
+        state = structuredClone(DEFAULT_STATE);
+        saveState();
+        bindInputs();
+        renderEditor();
+        renderPreview();
+      });
+
+      document.getElementById("printBtn").addEventListener("click", () => {
+        window.print();
+      });
     }
 
-    function removeQuestion(i) {
-      questions.splice(i, 1);
-      render();
+    function insertIntoActiveQuestion(text) {
+      const q = state.questions.find((item) => item.id === state.activeQuestionId) || state.questions[0];
+      if (!q) return;
+      q.body = (q.body || "") + text;
+      saveState();
+      renderEditor();
+      renderPreview();
     }
 
-    function resetDemo() {
-      localStorage.removeItem(STORAGE_KEY);
-      location.reload();
+    function renderEditor() {
+      const container = document.getElementById("questionsEditor");
+      container.innerHTML = "";
+
+      state.questions.forEach((q) => {
+        const box = document.createElement("div");
+        box.className = "q-editor";
+        box.style.borderColor = q.id === state.activeQuestionId ? "var(--accent)" : "var(--border-ui)";
+
+        const head = document.createElement("div");
+        head.className = "q-editor-head";
+
+        const titleInp = document.createElement("input");
+        titleInp.type = "text";
+        titleInp.value = q.title;
+        titleInp.style.flex = "1";
+        titleInp.addEventListener("focus", () => { state.activeQuestionId = q.id; renderEditor(); });
+        titleInp.addEventListener("input", () => { q.title = titleInp.value; saveState(); renderPreview(); });
+
+        const scoreInp = document.createElement("input");
+        scoreInp.type = "number";
+        scoreInp.value = q.score;
+        scoreInp.style.width = "68px";
+        scoreInp.addEventListener("input", () => { q.score = Number(scoreInp.value) || 0; saveState(); renderPreview(); });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-danger";
+        delBtn.textContent = "حذف";
+        delBtn.addEventListener("click", () => {
+          state.questions = state.questions.filter((item) => item.id !== q.id);
+          if (state.activeQuestionId === q.id && state.questions[0]) {
+            state.activeQuestionId = state.questions[0].id;
+          }
+          saveState();
+          renderEditor();
+          renderPreview();
+        });
+
+        head.append(titleInp, scoreInp, delBtn);
+
+        const bodyArea = document.createElement("textarea");
+        bodyArea.rows = 3;
+        bodyArea.value = q.body;
+        bodyArea.addEventListener("focus", () => { state.activeQuestionId = q.id; });
+        bodyArea.addEventListener("input", () => { q.body = bodyArea.value; saveState(); renderPreview(); });
+
+        const shapesBar = document.createElement("div");
+        shapesBar.className = "shape-tools";
+        [
+          ["+ دائرة", "circle"],
+          ["+ مستطيل", "rect"],
+          ["+ سهم", "arrow"],
+          ["+ دائرة كهربائية", "circuit"],
+          ["مسح الأشكال", "clear"]
+        ].forEach(([label, type]) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sym-btn";
+          btn.textContent = label;
+          btn.addEventListener("click", () => {
+            if (type === "clear") q.shapes = [];
+            else q.shapes.push({ type });
+            saveState();
+            renderPreview();
+          });
+          shapesBar.appendChild(btn);
+        });
+
+        box.append(head, bodyArea, shapesBar);
+        container.appendChild(box);
+      });
     }
 
-    function setZoom(val) {
-      paper.style.transform = `scale(${val})`;
+    function drawShapes(canvas, shapes, color) {
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2;
+
+      shapes.forEach((s, idx) => {
+        const x = 35 + (idx % 3) * 160;
+        const y = 25 + Math.floor(idx / 3) * 65;
+
+        if (s.type === "circle") {
+          ctx.beginPath();
+          ctx.arc(x + 30, y + 25, 22, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (s.type === "rect") {
+          ctx.strokeRect(x, y + 5, 90, 42);
+        } else if (s.type === "arrow") {
+          ctx.beginPath();
+          ctx.moveTo(x, y + 25);
+          ctx.lineTo(x + 95, y + 25);
+          ctx.lineTo(x + 82, y + 16);
+          ctx.moveTo(x + 95, y + 25);
+          ctx.lineTo(x + 82, y + 34);
+          ctx.stroke();
+        } else if (s.type === "circuit") {
+          ctx.strokeRect(30, 18, 220, 62);
+          ctx.font = "13px Cairo, sans-serif";
+          ctx.fillText("بطارية", 115, 14);
+          ctx.fillText("مقاومة R", 112, 96);
+        }
+      });
     }
 
-    function toArabicOrdinal(n) {
-      const map = ["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع"];
-      return map[n - 1] || n;
+    function renderPreview() {
+      const sheet = document.getElementById("examSheet");
+      sheet.style.setProperty("--paper-font", state.fontFamily);
+      sheet.style.setProperty("--paper-font-size", `${state.fontSize}px`);
+      sheet.style.setProperty("--paper-text-color", state.textColor);
+      sheet.style.setProperty("--frame-color", state.frameColor);
+      sheet.style.setProperty("--frame-width", `${state.frameWidth}px`);
+      sheet.style.setProperty("--paper-padding", `${state.padding}mm`);
+      sheet.style.setProperty("--page-size", `A4 ${state.orientation}`);
+
+      sheet.classList.toggle("landscape", state.orientation === "landscape");
+      sheet.classList.toggle("framed", state.frameStyle !== "none");
+      sheet.classList.toggle("no-frame", state.frameStyle === "none");
+      sheet.style.setProperty("--frame-style", state.frameStyle);
+
+      document.getElementById("outTitle").textContent = `أسئلة امتحان مادة ${state.subject}`;
+      document.getElementById("outSchool").textContent = state.school;
+      document.getElementById("outGrade").textContent = state.grade;
+      document.getElementById("outYear").textContent = state.year;
+      document.getElementById("outTeacher").textContent = state.teacher;
+      document.getElementById("outDuration").textContent = state.duration;
+      document.getElementById("outDate").textContent = state.date;
+      document.getElementById("outNote").textContent = state.note;
+
+      document.getElementById("outFooterLeft").textContent = state.footerLeft;
+      document.getElementById("outFooterRight").textContent = state.footerRight;
+      document.getElementById("outPageNum").style.display = state.showPageNum ? "inline" : "none";
+
+      const list = document.getElementById("questionsPreview");
+      list.innerHTML = "";
+
+      state.questions.forEach((q) => {
+        const item = document.createElement("div");
+        item.className = "q-item";
+
+        const head = document.createElement("div");
+        head.className = "q-head";
+        head.innerHTML = `<span>${q.title}</span><span>(${q.score} درجة)</span>`;
+
+        const body = document.createElement("div");
+        body.className = "q-body";
+        body.textContent = q.body;
+
+        item.append(head, body);
+
+        if (q.shapes && q.shapes.length > 0) {
+          const canvas = document.createElement("canvas");
+          canvas.width = 560;
+          canvas.height = 110;
+          canvas.className = "q-canvas";
+          drawShapes(canvas, q.shapes, state.frameColor);
+          item.appendChild(canvas);
+        }
+
+        list.appendChild(item);
+      });
     }
 
-    function escapeHtml(str) {
-      return (str || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
-
-    function render() {
-      p_school.textContent = school.value;
-      p_subject.textContent = subject.value;
-      p_grade.textContent = grade.value;
-      p_year.textContent = year.value;
-      p_duration.textContent = duration.value;
-      p_teacher.textContent = teacher.value;
-      p_date.textContent = date.value;
-      p_note.textContent = note.value;
-
-      questionsEditor.innerHTML = questions.map((q, i) => `
-        <div class="question-card">
-          <div class="row-flex">
-            <input value="${escapeHtml(q.title)}" oninput="questions[${i}].title=this.value;render()" placeholder="عنوان السؤال" />
-            <input type="number" style="width:90px" value="${q.score}" oninput="questions[${i}].score=+this.value||0;render()" />
-            <button onclick="removeQuestion(${i})">حذف</button>
-          </div>
-          <textarea oninput="questions[${i}].body=this.value;render()" placeholder="نص السؤال والفروع...">${escapeHtml(q.body)}</textarea>
-        </div>
-      `).join("");
-
-      const total = questions.reduce((sum, q) => sum + (+q.score || 0), 0);
-      totalScore.textContent = total;
-
-      paperQuestions.innerHTML = questions.map(q => `
-        <div class="q-item">
-          <div class="q-head">
-            <span>${escapeHtml(q.title)}</span>
-            <span>(${q.score} درجة)</span>
-          </div>
-          <div>${escapeHtml(q.body).replace(/\n/g, "<br>")}</div>
-        </div>
-      `).join("");
-
-      save();
-    }
-
-    load();
-    render();
+    bindInputs();
+    renderEditor();
+    renderPreview();
   </script>
 </body>
 </html>
