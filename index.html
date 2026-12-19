@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أسئلتي | اعداد خضير عباس</title>
+  <title>أسئلتي | تطوير : خضير عباس</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-app: #0b1120;
+      --bg-app: #090e1a;
       --panel-bg: #111827;
-      --card-bg: #161f33;
+      --card-bg: #162033;
       --accent: #eab308;
+      --accent-soft: rgba(234, 179, 8, 0.14);
       --accent-text: #111827;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --border-ui: #273449;
+      --border-ui: #26354d;
 
       /* إعدادات الورقة القابلة للتعديل */
       --paper-font: "Cairo", "Tajawal", sans-serif;
@@ -36,35 +37,56 @@
     body {
       margin: 0;
       font-family: var(--paper-font);
-      background: var(--bg-app);
+      background: radial-gradient(circle at top, #131d33 0%, var(--bg-app) 58%);
       color: var(--text-main);
     }
 
-    /* شريط علوي */
+    /* شريط علوي بتوسيط أنيق */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(11, 17, 32, 0.95);
-      backdrop-filter: blur(8px);
+      background: rgba(9, 14, 26, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-ui);
-      padding: 12px 16px;
+      padding: 14px 18px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-box {
+      text-align: center;
+      line-height: 1.3;
     }
 
     .brand {
       font-weight: 800;
-      font-size: 18px;
+      font-size: 24px;
+      letter-spacing: 0.3px;
       color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 2px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+    }
+
+    .brand-sub {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 8px;
     }
 
@@ -77,13 +99,17 @@
       background: var(--panel-bg);
       color: var(--text-main);
       padding: 8px 13px;
-      border-radius: 8px;
+      border-radius: 9px;
       cursor: pointer;
       font-weight: 700;
       font-size: 13px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
-    .btn:hover { border-color: var(--accent); }
+    .btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
     .btn-gold {
       background: var(--accent);
       color: var(--accent-text);
@@ -98,7 +124,7 @@
     /* تخطيط الصفحة */
     .layout {
       max-width: 1280px;
-      margin: 18px auto;
+      margin: 20px auto;
       padding: 0 14px 40px;
       display: grid;
       grid-template-columns: 380px 1fr;
@@ -114,8 +140,9 @@
     .panel {
       background: var(--panel-bg);
       border: 1px solid var(--border-ui);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.28);
     }
 
     .panel h3 {
@@ -153,6 +180,11 @@
       border-radius: 8px;
       padding: 7px 9px;
       font-size: 13px;
+    }
+
+    .panel input:focus, .panel select:focus, .panel textarea:focus {
+      outline: none;
+      border-color: var(--accent);
     }
 
     .symbols-bar {
@@ -210,11 +242,12 @@
       font-size: var(--paper-font-size);
       line-height: var(--paper-line-height);
       padding: var(--paper-padding);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
+      border-radius: 4px;
     }
 
     .sheet.landscape {
@@ -300,7 +333,7 @@
 
     @media print {
       @page {
-        size: var(--page-size);
+        size: A4;
         margin: 8mm;
       }
       body {
@@ -318,6 +351,7 @@
         width: 100%;
         min-height: auto;
         padding: var(--paper-padding);
+        border-radius: 0;
       }
       .q-canvas { border: none; }
     }
@@ -325,11 +359,15 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">أسئلتي | اعداد خضير عباس</div>
+    <div class="brand-box">
+      <div class="brand">أسئلتي</div>
+      <div class="brand-sub">تطوير : خضير عباس</div>
+    </div>
     <div class="actions">
       <button class="btn" id="addQuestionBtn" type="button">+ إضافة سؤال</button>
       <button class="btn" id="resetTemplateBtn" type="button">استعادة نموذج</button>
       <button class="btn" id="exportWordBtn" type="button">تصدير Word</button>
+      <button class="btn" id="exportRtfBtn" type="button">تصدير RTF</button>
       <button class="btn" id="exportPdfBtn" type="button">تصدير PDF</button>
       <button class="btn btn-gold" id="printBtn" type="button">طباعة A4</button>
     </div>
@@ -479,7 +517,7 @@
   </main>
 
   <script>
-    const STORAGE_KEY = "asilati_khudair_state_v1";
+    const STORAGE_KEY = "asilati_khudair_state_v2";
     const SYMBOLS = ["Ω", "μ", "Δ", "λ", "θ", "α", "β", "π", "±", "→", "√", "²", "³", "·", "≈", "≠"];
 
     const DEFAULT_STATE = {
@@ -492,7 +530,7 @@
       date: "2026/12/19",
       note: "أجب عن خمسة أسئلة فقط ولكل سؤال 20 درجة.",
       footerLeft: "مع تمنياتنا للطلبة بالنجاح والتوفيق",
-      footerRight: "إعداد: الأستاذ خضير عباس",
+      footerRight: "تطوير : خضير عباس",
       showPageNum: true,
       fontFamily: '"Cairo", "Tajawal", sans-serif',
       fontSize: 16,
@@ -655,6 +693,7 @@
       });
 
       document.getElementById("exportWordBtn").addEventListener("click", exportToWord);
+      document.getElementById("exportRtfBtn").addEventListener("click", exportToRtf);
       document.getElementById("exportPdfBtn").addEventListener("click", exportToPdf);
     }
 
@@ -833,7 +872,24 @@
       });
     }
 
+    function escapeRtf(text) {
+      return String(text || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/\{/g, "\\{")
+        .replace(/\}/g, "\\}")
+        .split("")
+        .map((ch) => {
+          const code = ch.charCodeAt(0);
+          return code > 127 ? `\\u${code}?` : ch;
+        })
+        .join("");
+    }
+
     function buildWordHtml() {
+      const cleanFont = String(state.fontFamily || "Cairo, Arial, sans-serif")
+        .replace(/["']/g, "")
+        .trim();
+
       const sheetClone = document.getElementById("examSheet").cloneNode(true);
       const origCanvases = document.querySelectorAll("#examSheet .q-canvas");
       const clonedCanvases = sheetClone.querySelectorAll(".q-canvas");
@@ -842,73 +898,83 @@
         if (!clonedCanvases[i]) return;
         const img = document.createElement("img");
         img.src = srcCanvas.toDataURL("image/png");
-        img.style.maxWidth = "100%";
+        img.width = 480;
+        img.style.width = "100%";
+        img.style.maxWidth = "480px";
         img.style.height = "auto";
         clonedCanvases[i].replaceWith(img);
       });
 
-      return `
-        <html xmlns:o="urn:schemas-microsoft-com:office:office"
-              xmlns:w="urn:schemas-microsoft-com:office:word"
-              xmlns="http://www.w3.org/TR/REC-html40">
-        <head>
-          <meta charset="utf-8" />
-          <title>${document.title}</title>
-          <style>
-            body {
-              direction: rtl;
-              font-family: ${state.fontFamily};
-              font-size: ${state.fontSize}px;
-              color: ${state.textColor};
-              margin: 18px;
-            }
-            .exam-header {
-              border-bottom: 2px solid ${state.frameColor};
-              padding-bottom: 8px;
-              margin-bottom: 14px;
-            }
-            .exam-title {
-              text-align: center;
-              font-weight: bold;
-              font-size: 18pt;
-              margin-bottom: 8px;
-            }
-            .exam-meta div { margin-bottom: 4px; }
-            .q-item { margin-bottom: 14px; }
-            .q-head { font-weight: bold; margin-bottom: 4px; }
-            .q-body { white-space: pre-wrap; }
-            .exam-footer {
-              border-top: 1px solid ${state.frameColor};
-              padding-top: 8px;
-              margin-top: 18px;
-              font-size: 10pt;
-            }
-          </style>
-        </head>
-        <body>${sheetClone.innerHTML}</body>
-        </html>
-      `;
+      return `<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { direction: rtl; text-align: right; font-family: ${cleanFont}; font-size: ${state.fontSize}px; color: ${state.textColor}; }
+  .exam-header { border-bottom: 2px solid ${state.frameColor}; margin-bottom: 12px; padding-bottom: 8px; }
+  .exam-title { text-align: center; font-size: 20px; font-weight: bold; margin-bottom: 8px; }
+  .exam-meta div { margin: 3px 0; }
+  .q-item { margin-bottom: 14px; }
+  .q-head { font-weight: bold; margin-bottom: 4px; }
+  .q-body { white-space: pre-wrap; }
+  .exam-footer { border-top: 1px solid ${state.frameColor}; margin-top: 16px; padding-top: 8px; font-size: 13px; }
+</style>
+</head>
+<body>${sheetClone.innerHTML}</body>
+</html>`;
     }
 
     function exportToWord() {
-      const html = buildWordHtml();
-      const blob = new Blob(["\ufeff", html], {
-        type: "application/msword;charset=utf-8"
-      });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      const safeName = `${state.subject || "اسئلة"}_${state.grade || ""}`.replace(/\s+/g, "_");
-      a.href = url;
-      a.download = `${safeName}.doc`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      try {
+        const html = buildWordHtml();
+        const blob = new Blob(["\ufeff", html], { type: "application/octet-stream" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Asilati_Exam.doc";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      } catch {
+        alert("تعذر إنشاء ملف Word على هذا المتصفح.");
+      }
+    }
+
+    function exportToRtf() {
+      try {
+        const lines = [
+          `{\\rtf1\\ansi\\ansicpg1256\\deff0\\rtlpar`,
+          `\\pard\\qc\\b ${escapeRtf(`أسئلة امتحان مادة ${state.subject}`)}\\b0\\par`,
+          `\\pard\\qr ${escapeRtf(`المدرسة: ${state.school} | الصف: ${state.grade} | الزمن: ${state.duration}`)}\\par`,
+          `\\pard\\qr ${escapeRtf(state.note)}\\par\\par`,
+          ...state.questions.flatMap((q) => [
+            `\\pard\\qr\\b ${escapeRtf(`${q.title} (${q.score} درجة)`)}\\b0\\par`,
+            ...String(q.body || "")
+              .split("\n")
+              .map((ln) => `\\pard\\qr ${escapeRtf(ln)}\\par`),
+            `\\par`
+          ]),
+          `\\pard\\qr ${escapeRtf(`${state.footerRight} - ${state.footerLeft}`)}\\par}`
+        ];
+
+        const blob = new Blob([lines.join("\n")], { type: "application/rtf" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Asilati_Exam.rtf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      } catch {
+        alert("تعذر إنشاء ملف RTF على هذا المتصفح.");
+      }
     }
 
     function exportToPdf() {
       const prevTitle = document.title;
-      document.title = `${state.subject || "اسئلة"} - ${state.grade || ""}`;
+      document.title = `أسئلتي - ${state.subject || "امتحان"}`;
       window.print();
       setTimeout(() => {
         document.title = prevTitle;
