@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
   <style>
     :root {
       --bg-app: #090e1a;
@@ -366,8 +367,7 @@
     <div class="actions">
       <button class="btn" id="addQuestionBtn" type="button">+ إضافة سؤال</button>
       <button class="btn" id="resetTemplateBtn" type="button">استعادة نموذج</button>
-      <button class="btn" id="exportWordBtn" type="button">تصدير Word</button>
-      <button class="btn" id="exportRtfBtn" type="button">تصدير RTF</button>
+      <button class="btn" id="exportDocxBtn" type="button">تصدير DOCX</button>
       <button class="btn" id="exportPdfBtn" type="button">تصدير PDF</button>
       <button class="btn btn-gold" id="printBtn" type="button">طباعة A4</button>
     </div>
@@ -692,8 +692,7 @@
         window.print();
       });
 
-      document.getElementById("exportWordBtn").addEventListener("click", exportToWord);
-      document.getElementById("exportRtfBtn").addEventListener("click", exportToRtf);
+      document.getElementById("exportDocxBtn").addEventListener("click", exportToDocx);
       document.getElementById("exportPdfBtn").addEventListener("click", exportToPdf);
     }
 
@@ -872,103 +871,107 @@
       });
     }
 
-    function escapeRtf(text) {
-      return String(text || "")
-        .replace(/\\/g, "\\\\")
-        .replace(/\{/g, "\\{")
-        .replace(/\}/g, "\\}")
-        .split("")
-        .map((ch) => {
-          const code = ch.charCodeAt(0);
-          return code > 127 ? `\\u${code}?` : ch;
-        })
-        .join("");
-    }
-
-    function buildWordHtml() {
-      const cleanFont = String(state.fontFamily || "Cairo, Arial, sans-serif")
-        .replace(/["']/g, "")
-        .trim();
-
-      const sheetClone = document.getElementById("examSheet").cloneNode(true);
-      const origCanvases = document.querySelectorAll("#examSheet .q-canvas");
-      const clonedCanvases = sheetClone.querySelectorAll(".q-canvas");
-
-      origCanvases.forEach((srcCanvas, i) => {
-        if (!clonedCanvases[i]) return;
-        const img = document.createElement("img");
-        img.src = srcCanvas.toDataURL("image/png");
-        img.width = 480;
-        img.style.width = "100%";
-        img.style.maxWidth = "480px";
-        img.style.height = "auto";
-        clonedCanvases[i].replaceWith(img);
-      });
-
-      return `<!DOCTYPE html>
-<html dir="rtl" lang="ar">
-<head>
-<meta charset="UTF-8">
-<style>
-  body { direction: rtl; text-align: right; font-family: ${cleanFont}; font-size: ${state.fontSize}px; color: ${state.textColor}; }
-  .exam-header { border-bottom: 2px solid ${state.frameColor}; margin-bottom: 12px; padding-bottom: 8px; }
-  .exam-title { text-align: center; font-size: 20px; font-weight: bold; margin-bottom: 8px; }
-  .exam-meta div { margin: 3px 0; }
-  .q-item { margin-bottom: 14px; }
-  .q-head { font-weight: bold; margin-bottom: 4px; }
-  .q-body { white-space: pre-wrap; }
-  .exam-footer { border-top: 1px solid ${state.frameColor}; margin-top: 16px; padding-top: 8px; font-size: 13px; }
-</style>
-</head>
-<body>${sheetClone.innerHTML}</body>
-</html>`;
-    }
-
-    function exportToWord() {
+    async function exportToDocx() {
       try {
-        const html = buildWordHtml();
-        const blob = new Blob(["\ufeff", html], { type: "application/octet-stream" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "Asilati_Exam.doc";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-      } catch {
-        alert("تعذر إنشاء ملف Word على هذا المتصفح.");
-      }
-    }
+        const docxLib = window.docx;
+        if (!docxLib) {
+          alert("تعذر تحميل مكتبة DOCX. تأكد من الاتصال بالإنترنت أو استخدم تصدير PDF.");
+          return;
+        }
 
-    function exportToRtf() {
-      try {
-        const lines = [
-          `{\\rtf1\\ansi\\ansicpg1256\\deff0\\rtlpar`,
-          `\\pard\\qc\\b ${escapeRtf(`أسئلة امتحان مادة ${state.subject}`)}\\b0\\par`,
-          `\\pard\\qr ${escapeRtf(`المدرسة: ${state.school} | الصف: ${state.grade} | الزمن: ${state.duration}`)}\\par`,
-          `\\pard\\qr ${escapeRtf(state.note)}\\par\\par`,
-          ...state.questions.flatMap((q) => [
-            `\\pard\\qr\\b ${escapeRtf(`${q.title} (${q.score} درجة)`)}\\b0\\par`,
-            ...String(q.body || "")
-              .split("\n")
-              .map((ln) => `\\pard\\qr ${escapeRtf(ln)}\\par`),
-            `\\par`
-          ]),
-          `\\pard\\qr ${escapeRtf(`${state.footerRight} - ${state.footerLeft}`)}\\par}`
+        const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType } = docxLib;
+
+        const children = [
+          new Paragraph({
+            text: `أسئلة امتحان مادة ${state.subject}`,
+            heading: HeadingLevel.HEADING_1,
+            alignment: AlignmentType.CENTER,
+            bidirectional: true
+          }),
+          new Paragraph({
+            bidirectional: true,
+            children: [
+              new TextRun({ text: `المدرسة: ${state.school}  |  الصف: ${state.grade}  |  العام الدراسي: ${state.year}` })
+            ]
+          }),
+          new Paragraph({
+            bidirectional: true,
+            children: [
+              new TextRun({ text: `المدرس: ${state.teacher}  |  الزمن: ${state.duration}  |  التاريخ: ${state.date}` })
+            ]
+          }),
+          new Paragraph({
+            bidirectional: true,
+            children: [new TextRun({ text: `ملاحظة: ${state.note}`, bold: true })]
+          })
         ];
 
-        const blob = new Blob([lines.join("\n")], { type: "application/rtf" });
+        for (const q of state.questions) {
+          children.push(
+            new Paragraph({
+              bidirectional: true,
+              spacing: { before: 200, after: 80 },
+              children: [new TextRun({ text: `${q.title} (${q.score} درجة)`, bold: true })]
+            })
+          );
+
+          const lines = String(q.body || "").split("\n");
+          for (const line of lines) {
+            children.push(
+              new Paragraph({
+                bidirectional: true,
+                children: [new TextRun({ text: line })]
+              })
+            );
+          }
+
+          if (q.shapes && q.shapes.length) {
+            children.push(
+              new Paragraph({
+                bidirectional: true,
+                children: [
+                  new TextRun({
+                    text: `[مخطط/شكل مرفق (${q.shapes.length}) — يُنصح بنسخة PDF للرسم الكامل]`,
+                    italics: true
+                  })
+                ]
+              })
+            );
+          }
+        }
+
+        children.push(
+          new Paragraph({
+            bidirectional: true,
+            spacing: { before: 240 },
+            children: [new TextRun({ text: `${state.footerRight} — ${state.footerLeft}` })]
+          })
+        );
+
+        const doc = new Document({
+          sections: [{ children }]
+        });
+
+        const blob = await Packer.toBlob(doc);
+        const file = new File([blob], "Asilati_Exam.docx", {
+          type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: "أسئلتي" });
+          return;
+        }
+
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "Asilati_Exam.rtf";
+        a.download = "Asilati_Exam.docx";
         document.body.appendChild(a);
         a.click();
         a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
       } catch {
-        alert("تعذر إنشاء ملف RTF على هذا المتصفح.");
+        alert("لم يكتمل تصدير ملف DOCX على هذا الجهاز. جرّب تصدير PDF أو طباعة A4.");
       }
     }
 
