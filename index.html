@@ -20,7 +20,7 @@
       --text-muted: #94a3b8;
       --border-ui: #26354d;
 
-      --paper-font: "Cairo", "Tajawal", sans-serif;
+      --paper-font: 'Cairo', 'Tajawal', sans-serif;
       --paper-font-size: 15.5px;
       --paper-line-height: 1.8;
       --paper-text-color: #0f172a;
@@ -36,7 +36,7 @@
 
     body {
       margin: 0;
-      font-family: var(--paper-font);
+      font-family: 'Cairo', 'Tajawal', sans-serif;
       background: radial-gradient(circle at top, #131d33 0%, var(--bg-app) 58%);
       color: var(--text-main);
     }
@@ -186,7 +186,6 @@
       border-color: var(--accent);
     }
 
-    /* شريط التنسيق المدمج تحت كل فقرة */
     .inline-style-bar {
       display: flex;
       align-items: center;
@@ -422,11 +421,23 @@
       color: var(--paper-accent);
     }
 
-    .footer-wish { text-align: center; font-weight: 800; margin-bottom: 8px; }
-    .footer-committee-title {
-      text-align: center;
+    /* التذييل: عبارة التذييل واللجنة الامتحانية في نفس السطر */
+    .footer-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .footer-wish {
       font-weight: 800;
-      margin-bottom: 6px;
+      text-align: right;
+    }
+
+    .footer-committee-title {
+      font-weight: 800;
+      text-align: left;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
@@ -528,15 +539,15 @@
         <div class="field">
           <label>نوع الخط الافتراضي</label>
           <select id="fontFamilySelect">
-            <option value='"Cairo", "Tajawal", sans-serif'>Cairo</option>
-            <option value='"Tajawal", sans-serif'>Tajawal</option>
-            <option value='"IBM Plex Sans Arabic", sans-serif'>IBM Plex Sans Arabic</option>
-            <option value='"Almarai", sans-serif'>Almarai</option>
-            <option value='"Amiri", serif'>Amiri</option>
-            <option value='"Noto Naskh Arabic", serif'>Noto Naskh Arabic</option>
-            <option value='"Aref Ruqaa", serif'>Aref Ruqaa</option>
-            <option value='"Changa", sans-serif'>Changa</option>
-            <option value='"Lateef", serif'>Lateef</option>
+            <option value="'Cairo', 'Tajawal', sans-serif">Cairo</option>
+            <option value="'Tajawal', sans-serif">Tajawal</option>
+            <option value="'IBM Plex Sans Arabic', sans-serif">IBM Plex Sans Arabic</option>
+            <option value="'Almarai', sans-serif">Almarai</option>
+            <option value="'Amiri', serif">Amiri</option>
+            <option value="'Noto Naskh Arabic', serif">Noto Naskh Arabic</option>
+            <option value="'Aref Ruqaa', serif">Aref Ruqaa</option>
+            <option value="'Changa', sans-serif">Changa</option>
+            <option value="'Lateef', serif">Lateef</option>
           </select>
         </div>
         <div class="field">
@@ -625,32 +636,34 @@
     const MAX_TEACHERS = 4;
     const SYMBOLS = ["Ω", "μ", "Δ", "λ", "θ", "α", "β", "π", "±", "→", "√", "²", "³", "·", "≈", "≠"];
     const FONT_OPTIONS = [
-      { label: "Cairo", value: '"Cairo", "Tajawal", sans-serif' },
-      { label: "Tajawal", value: '"Tajawal", sans-serif' },
-      { label: "IBM Plex Sans Arabic", value: '"IBM Plex Sans Arabic", sans-serif' },
-      { label: "Almarai", value: '"Almarai", sans-serif' },
-      { label: "Amiri", value: '"Amiri", serif' },
-      { label: "Noto Naskh Arabic", value: '"Noto Naskh Arabic", serif' },
-      { label: "Aref Ruqaa", value: '"Aref Ruqaa", serif' },
-      { label: "Changa", value: '"Changa", sans-serif' },
-      { label: "Lateef", value: '"Lateef", serif' }
+      { label: "Cairo", value: "'Cairo', 'Tajawal', sans-serif" },
+      { label: "Tajawal", value: "'Tajawal', sans-serif" },
+      { label: "IBM Plex Sans Arabic", value: "'IBM Plex Sans Arabic', sans-serif" },
+      { label: "Almarai", value: "'Almarai', sans-serif" },
+      { label: "Amiri", value: "'Amiri', serif" },
+      { label: "Noto Naskh Arabic", value: "'Noto Naskh Arabic', serif" },
+      { label: "Aref Ruqaa", value: "'Aref Ruqaa', serif" },
+      { label: "Changa", value: "'Changa', sans-serif" },
+      { label: "Lateef", value: "'Lateef', serif" }
     ];
 
+    const DEFAULT_FONT = "'Cairo', 'Tajawal', sans-serif";
+
     const DEFAULT_FIELD_STYLES = {
-      admin: { fontFamily: '"Cairo", "Tajawal", sans-serif', fontSize: 14, color: "#0f172a" },
-      school: { fontFamily: '"Cairo", "Tajawal", sans-serif', fontSize: 14, color: "#0f172a" },
-      grade: { fontFamily: '"Cairo", "Tajawal", sans-serif', fontSize: 14, color: "#0f172a" },
-      subject: { fontFamily: '"Cairo", "Tajawal", sans-serif', fontSize: 14, color: "#0f172a" },
-      duration: { fontFamily: '"Cairo", "Tajawal", sans-serif', fontSize: 14, color: "#0f172a" },
-      year: { fontFamily: '"Cairo", "Tajawal", sans-serif', fontSize: 15, color: "#0f172a" },
-      examTitle: { fontFamily: '"Cairo", "Tajawal", sans-serif', fontSize: 17, color: "#0f172a" },
-      note: { fontFamily: '"Cairo", "Tajawal", sans-serif', fontSize: 15, color: "#0f172a" },
-      footerWish: { fontFamily: '"Cairo", "Tajawal", sans-serif', fontSize: 15, color: "#0f172a" },
-      committeeTitle: { fontFamily: '"Cairo", "Tajawal", sans-serif', fontSize: 14.5, color: "#0f172a" }
+      admin: { fontFamily: DEFAULT_FONT, fontSize: 14, color: "#0f172a" },
+      school: { fontFamily: DEFAULT_FONT, fontSize: 14, color: "#0f172a" },
+      grade: { fontFamily: DEFAULT_FONT, fontSize: 14, color: "#0f172a" },
+      subject: { fontFamily: DEFAULT_FONT, fontSize: 14, color: "#0f172a" },
+      duration: { fontFamily: DEFAULT_FONT, fontSize: 14, color: "#0f172a" },
+      year: { fontFamily: DEFAULT_FONT, fontSize: 15, color: "#0f172a" },
+      examTitle: { fontFamily: DEFAULT_FONT, fontSize: 17, color: "#0f172a" },
+      note: { fontFamily: DEFAULT_FONT, fontSize: 15, color: "#0f172a" },
+      footerWish: { fontFamily: DEFAULT_FONT, fontSize: 15, color: "#0f172a" },
+      committeeTitle: { fontFamily: DEFAULT_FONT, fontSize: 14.5, color: "#0f172a" }
     };
 
     const DEFAULT_TEACHER_STYLE = {
-      fontFamily: '"Cairo", "Tajawal", sans-serif',
+      fontFamily: DEFAULT_FONT,
       fontSize: 14,
       color: "#0f172a"
     };
@@ -672,7 +685,7 @@
         { name: "", style: structuredClone(DEFAULT_TEACHER_STYLE) }
       ],
       showPageNum: false,
-      fontFamily: '"Cairo", "Tajawal", sans-serif',
+      fontFamily: DEFAULT_FONT,
       fontSize: 15.5,
       textColor: "#0f172a",
       frameColor: "#334155",
@@ -685,6 +698,10 @@
       questions: []
     };
 
+    function sanitizeFont(f) {
+      return String(f || DEFAULT_FONT).replace(/"/g, "'");
+    }
+
     let state = loadState();
 
     function normalizeFieldStyles(parsed) {
@@ -694,7 +711,7 @@
         for (const key of Object.keys(base)) {
           const item = src[key] || {};
           base[key] = {
-            fontFamily: item.fontFamily || base[key].fontFamily,
+            fontFamily: sanitizeFont(item.fontFamily || base[key].fontFamily),
             fontSize: Number(item.fontSize) || base[key].fontSize,
             color: item.color || base[key].color
           };
@@ -711,7 +728,7 @@
           return {
             name: String(t?.name ?? ""),
             style: {
-              fontFamily: t?.style?.fontFamily || DEFAULT_TEACHER_STYLE.fontFamily,
+              fontFamily: sanitizeFont(t?.style?.fontFamily || DEFAULT_TEACHER_STYLE.fontFamily),
               fontSize: Number(t?.style?.fontSize) || DEFAULT_TEACHER_STYLE.fontSize,
               color: t?.style?.color || DEFAULT_TEACHER_STYLE.color
             }
@@ -756,6 +773,7 @@
         if (!raw) return base;
         const parsed = JSON.parse(raw);
         const merged = { ...base, ...parsed };
+        merged.fontFamily = sanitizeFont(merged.fontFamily);
         merged.fieldStyles = normalizeFieldStyles(parsed);
         merged.teachers = normalizeTeachers(parsed);
         merged.questions = normalizeQuestions(parsed.questions);
@@ -779,7 +797,7 @@
         const o = document.createElement("option");
         o.value = opt.value;
         o.textContent = opt.label;
-        if (styleObj.fontFamily === opt.value) o.selected = true;
+        if (sanitizeFont(styleObj.fontFamily) === opt.value) o.selected = true;
         fontSel.appendChild(o);
       });
       fontSel.addEventListener("change", () => {
@@ -1258,12 +1276,12 @@
 
     function cssStyleFromField(key) {
       const s = state.fieldStyles?.[key] || DEFAULT_FIELD_STYLES[key] || DEFAULT_TEACHER_STYLE;
-      return `font-family:${s.fontFamily};font-size:${s.fontSize}px;color:${s.color};`;
+      return `font-family:${sanitizeFont(s.fontFamily)};font-size:${s.fontSize}px;color:${s.color};`;
     }
 
     function cssStyleFromObj(s) {
       const st = s || DEFAULT_TEACHER_STYLE;
-      return `font-family:${st.fontFamily};font-size:${st.fontSize}px;color:${st.color};`;
+      return `font-family:${sanitizeFont(st.fontFamily)};font-size:${st.fontSize}px;color:${st.color};`;
     }
 
     function buildQuestionElement(q) {
@@ -1305,7 +1323,7 @@
     function createSheetElement(pageIndex, totalPages, includeHeader, includeFooter) {
       const sheet = document.createElement("article");
       sheet.className = "sheet";
-      sheet.style.setProperty("--paper-font", state.fontFamily);
+      sheet.style.setProperty("--paper-font", sanitizeFont(state.fontFamily));
       sheet.style.setProperty("--paper-font-size", `${state.fontSize}px`);
       sheet.style.setProperty("--paper-text-color", state.textColor);
       sheet.style.setProperty("--frame-color", state.frameColor);
@@ -1363,14 +1381,16 @@
         const committeeTitle = String(state.committeeTitle || "").trim();
         const titleHtml = committeeTitle
           ? `<div class="footer-committee-title" style="${cssStyleFromField("committeeTitle")}">${committeeTitle}</div>`
-          : "";
+          : `<div></div>`;
         const teachersHtml = activeTeachers.length
           ? `<div class="footer-teachers">${activeTeachers.map((t) => `<div style="${cssStyleFromObj(t.style)}">مدرس المادة<span>${t.name}</span></div>`).join("")}</div>`
           : "";
 
         footer.innerHTML = `
-          <div class="footer-wish" style="${cssStyleFromField("footerWish")}">${state.footerWish}</div>
-          ${titleHtml}
+          <div class="footer-top-row">
+            <div class="footer-wish" style="${cssStyleFromField("footerWish")}">${state.footerWish}</div>
+            ${titleHtml}
+          </div>
           ${teachersHtml}
           ${state.showPageNum ? `<span class="page-num">صفحة ${pageIndex} من ${totalPages}</span>` : ""}
         `;
@@ -1549,7 +1569,7 @@
             spacing: { before: 280 },
             children: [
               new TextRun({
-                text: state.footerWish,
+                text: committeeTitle ? `${state.footerWish}        |        ${committeeTitle}` : state.footerWish,
                 bold: true,
                 size: Math.round((Number(wishStyle.fontSize) || 15) * 1.5),
                 color: String(wishStyle.color || "#0f172a").replace("#", "")
@@ -1557,22 +1577,6 @@
             ]
           })
         );
-        if (committeeTitle) {
-          children.push(
-            new Paragraph({
-              alignment: AlignmentType.CENTER,
-              bidirectional: true,
-              children: [
-                new TextRun({
-                  text: committeeTitle,
-                  bold: true,
-                  size: Math.round((Number(commStyle.fontSize) || 14.5) * 1.5),
-                  color: String(commStyle.color || "#0f172a").replace("#", "")
-                })
-              ]
-            })
-          );
-        }
         if (activeTeachers.length) {
           children.push(
             new Paragraph({
