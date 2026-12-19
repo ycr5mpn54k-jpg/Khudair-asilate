@@ -107,9 +107,13 @@
       transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       border-color: var(--accent);
       transform: translateY(-1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
     .btn-gold {
       background: var(--accent);
@@ -121,6 +125,11 @@
       color: #fecdd3;
       border-color: #7f1d1d;
     }
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
 
     /* تخطيط الصفحة */
     .layout {
@@ -128,7 +137,7 @@
       margin: 20px auto;
       padding: 0 14px 40px;
       display: grid;
-      grid-template-columns: 380px 1fr;
+      grid-template-columns: 410px 1fr;
       gap: 18px;
       align-items: start;
     }
@@ -183,9 +192,30 @@
       font-size: 13px;
     }
 
+    .panel input[type="color"] {
+      padding: 2px 4px;
+      height: 32px;
+      cursor: pointer;
+    }
+
     .panel input:focus, .panel select:focus, .panel textarea:focus {
       outline: none;
       border-color: var(--accent);
+    }
+
+    .committee-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .committee-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
     }
 
     .symbols-bar {
@@ -210,15 +240,67 @@
       border: 1px solid var(--border-ui);
       border-radius: 10px;
       padding: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .q-editor-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .q-style-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .q-style-row input[type="number"] {
+      width: 62px;
+      padding: 4px 6px;
+      font-size: 12px;
+    }
+
+    .q-style-row input[type="color"] {
+      width: 42px;
+      height: 26px;
+      padding: 1px;
+    }
+
+    .para-card {
+      background: rgba(11, 17, 32, 0.55);
+      border: 1px solid var(--border-ui);
+      border-radius: 8px;
+      padding: 8px;
+      margin-bottom: 7px;
+    }
+
+    .para-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .para-controls input[type="number"] {
+      width: 58px;
+      padding: 3px 5px;
+      font-size: 11.5px;
+    }
+
+    .para-controls input[type="color"] {
+      width: 38px;
+      height: 24px;
+      padding: 1px;
     }
 
     .shape-tools {
@@ -228,15 +310,18 @@
       margin-top: 6px;
     }
 
-    /* ورقة الامتحان A4 المطابقة للنموذج */
+    /* معاينة أوراق A4 المتعددة */
     .preview-wrap {
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
     }
 
     .sheet {
       width: 210mm;
-      min-height: 297mm;
+      height: 297mm;
+      overflow: hidden;
       background: #ffffff;
       color: var(--paper-text-color);
       font-family: var(--paper-font);
@@ -253,7 +338,7 @@
 
     .sheet.landscape {
       width: 297mm;
-      min-height: 210mm;
+      height: 210mm;
     }
 
     .sheet.framed {
@@ -270,15 +355,20 @@
     .exam-header {
       border-bottom: 1.5px solid var(--frame-color);
       padding-bottom: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .header-grid {
       display: grid;
-      grid-template-columns: 1.1fr 1.4fr 1fr;
+      grid-template-columns: 1fr 1.4fr 1.1fr;
       align-items: start;
       gap: 8px;
       font-size: 0.9em;
+    }
+
+    .header-col-right {
+      text-align: center;
+      font-weight: 700;
     }
 
     .header-col-right div,
@@ -287,8 +377,7 @@
     }
 
     .header-col-left {
-      text-align: center;
-      font-weight: 700;
+      text-align: right;
     }
 
     .header-col-center {
@@ -318,11 +407,12 @@
 
     .questions-area {
       flex: 1;
-      min-height: 185mm;
+      overflow: hidden;
     }
 
     .q-item {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      break-inside: avoid;
       page-break-inside: avoid;
     }
 
@@ -330,17 +420,17 @@
       display: flex;
       justify-content: space-between;
       font-weight: 700;
-      color: var(--paper-accent);
       margin-bottom: 4px;
     }
 
-    .q-body {
+    .q-para {
+      margin-bottom: 3px;
       white-space: pre-wrap;
     }
 
     .q-canvas {
       display: block;
-      margin-top: 8px;
+      margin-top: 6px;
       max-width: 100%;
       border: 1px dashed #cbd5e1;
       border-radius: 6px;
@@ -349,8 +439,8 @@
 
     .exam-footer {
       border-top: 1.5px solid var(--frame-color);
-      padding-top: 10px;
-      margin-top: 14px;
+      padding-top: 8px;
+      margin-top: 10px;
       color: var(--paper-accent);
       font-size: 0.92em;
     }
@@ -358,14 +448,22 @@
     .footer-wish {
       text-align: center;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+    }
+
+    .footer-committee-title {
+      text-align: center;
+      font-weight: 800;
+      margin-bottom: 6px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .footer-teachers {
-      display: flex;
-      justify-content: space-around;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       text-align: center;
-      gap: 16px;
+      gap: 10px 16px;
       font-weight: 700;
     }
 
@@ -383,19 +481,23 @@
       color: #475569;
     }
 
-    .page-num::after {
-      content: "صفحة 1";
+    #measureBox {
+      position: fixed;
+      left: -99999px;
+      top: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
 
     @media print {
       @page {
         size: A4;
-        margin: 8mm;
+        margin: 0;
       }
       body {
         background: #fff;
       }
-      .topbar, .panel { display: none !important; }
+      .topbar, .panel, #measureBox { display: none !important; }
       .layout, .preview-wrap {
         display: block;
         margin: 0;
@@ -404,10 +506,19 @@
       }
       .sheet {
         box-shadow: none;
-        width: 100%;
-        min-height: auto;
-        padding: var(--paper-padding);
+        width: 210mm;
+        height: 297mm;
         border-radius: 0;
+        page-break-after: always;
+        break-after: page;
+      }
+      .sheet.landscape {
+        width: 297mm;
+        height: 210mm;
+      }
+      .sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
       }
       .q-canvas { border: none; }
     }
@@ -433,28 +544,28 @@
       <h3>بيانات الرأس</h3>
       <div class="grid-2">
         <div class="field">
-          <label>الصف</label>
+          <label>الجهة الإدارية (يمين)</label>
+          <input type="text" id="adminInput" />
+        </div>
+        <div class="field">
+          <label>اسم المدرسة (يمين)</label>
+          <input type="text" id="schoolInput" />
+        </div>
+        <div class="field">
+          <label>الصف (يسار)</label>
           <input type="text" id="gradeInput" />
         </div>
         <div class="field">
-          <label>المادة</label>
+          <label>المادة (يسار)</label>
           <input type="text" id="subjectInput" />
         </div>
         <div class="field">
-          <label>الزمن</label>
+          <label>الزمن (يسار)</label>
           <input type="text" id="durationInput" />
         </div>
         <div class="field">
           <label>العام الدراسي</label>
           <input type="text" id="yearInput" />
-        </div>
-        <div class="field">
-          <label>الجهة الإدارية</label>
-          <input type="text" id="adminInput" />
-        </div>
-        <div class="field">
-          <label>اسم المدرسة</label>
-          <input type="text" id="schoolInput" />
         </div>
       </div>
       <div class="field">
@@ -478,11 +589,11 @@
           </select>
         </div>
         <div class="field">
-          <label>حجم الخط (px)</label>
-          <input type="number" id="fontSizeInput" min="12" max="26" />
+          <label>حجم الخط الافتراضي (px)</label>
+          <input type="number" id="fontSizeInput" min="12" max="28" />
         </div>
         <div class="field">
-          <label>لون النص</label>
+          <label>لون النص الافتراضي</label>
           <input type="color" id="textColorInput" />
         </div>
         <div class="field">
@@ -520,16 +631,15 @@
         <label>عبارة التذييل</label>
         <input type="text" id="footerWishInput" />
       </div>
-      <div class="grid-2">
-        <div class="field">
-          <label>مدرس المادة (يمين)</label>
-          <input type="text" id="teacherRightInput" />
-        </div>
-        <div class="field">
-          <label>مدرس المادة (يسار)</label>
-          <input type="text" id="teacherLeftInput" />
-        </div>
+      <div class="field">
+        <label>عنوان التذييل (اختياري)</label>
+        <input type="text" id="committeeTitleInput" placeholder="اللجنة الامتحانية" />
       </div>
+      <div class="committee-head">
+        <span style="font-size:12px;color:var(--text-muted);">أعضاء اللجنة (حتى 4 مدرسين - اختياري)</span>
+        <button class="btn btn-sm" id="addTeacherBtn" type="button">+ إضافة مدرس</button>
+      </div>
+      <div id="teachersEditor"></div>
       <div class="field">
         <label><input type="checkbox" id="showPageNumCheck" /> إظهار رقم الصفحة</label>
       </div>
@@ -544,49 +654,18 @@
         </div>
       </div>
 
-      <h3>الأسئلة والأشكال</h3>
+      <h3>الأسئلة والفقرات (حجم ولون مستقل لكل سؤال وفقرة)</h3>
       <div id="questionsEditor"></div>
     </aside>
 
-    <section class="preview-wrap">
-      <article class="sheet framed" id="examSheet">
-        <div>
-          <header class="exam-header">
-            <div class="header-grid">
-              <div class="header-col-right">
-                <div><strong>الصف :</strong> <span id="outGrade"></span></div>
-                <div><strong>المادة :</strong> <span id="outSubject"></span></div>
-                <div><strong>الزمن :</strong> <span id="outDuration"></span></div>
-              </div>
-              <div class="header-col-center">
-                <div class="exam-title" id="outExamTitle"></div>
-                <div class="exam-year" id="outYear"></div>
-              </div>
-              <div class="header-col-left">
-                <div id="outAdmin"></div>
-                <div id="outSchool"></div>
-              </div>
-            </div>
-            <div class="exam-note" id="outNote"></div>
-          </header>
-
-          <div class="questions-area" id="questionsPreview"></div>
-        </div>
-
-        <footer class="exam-footer">
-          <div class="footer-wish" id="outFooterWish"></div>
-          <div class="footer-teachers">
-            <div>مدرس المادة<span id="outTeacherRight"></span></div>
-            <div>مدرس المادة<span id="outTeacherLeft"></span></div>
-          </div>
-          <span class="page-num" id="outPageNum"></span>
-        </footer>
-      </article>
-    </section>
+    <section class="preview-wrap" id="pagesContainer"></section>
   </main>
 
+  <div id="measureBox"></div>
+
   <script>
-    const STORAGE_KEY = "asilati_khudair_template_v1";
+    const STORAGE_KEY = "asilati_khudair_template_v4";
+    const MAX_TEACHERS = 4;
     const SYMBOLS = ["Ω", "μ", "Δ", "λ", "θ", "α", "β", "π", "±", "→", "√", "²", "³", "·", "≈", "≠"];
 
     const DEFAULT_STATE = {
@@ -599,8 +678,8 @@
       school: "متوسطة القاهرة للبنين",
       note: "ملاحظة الاجابة عن خمسة اسئلة فقط ( لكل سؤال 20 درجة )",
       footerWish: "امنياتنا لكم بالنجاح والموفقية",
-      teacherRight: "الأستاذ: خضير عباس",
-      teacherLeft: "الأستاذ: عمر سعود",
+      committeeTitle: "اللجنة الامتحانية",
+      teachers: ["", ""],
       showPageNum: false,
       fontFamily: '"Cairo", "Tajawal", sans-serif',
       fontSize: 15.5,
@@ -611,16 +690,58 @@
       padding: 12,
       orientation: "portrait",
       activeQuestionId: null,
+      activeParagraphIndex: 0,
       questions: []
     };
 
     let state = loadState();
 
+    function normalizeTeachers(list, parsed) {
+      if (Array.isArray(list)) {
+        return list.slice(0, MAX_TEACHERS).map((t) => String(t ?? ""));
+      }
+      const legacy = [parsed?.teacherRight, parsed?.teacherLeft]
+        .map((t) => String(t ?? "").trim())
+        .filter(Boolean);
+      return legacy.length ? legacy.slice(0, MAX_TEACHERS) : ["", ""];
+    }
+
+    function normalizeQuestions(list) {
+      if (!Array.isArray(list)) return [];
+      return list.map((q, i) => {
+        const qSize = Number(q.fontSize) || Number(state.fontSize) || 15.5;
+        const qColor = q.color || state.textColor || "#0f172a";
+        let paragraphs = Array.isArray(q.paragraphs) ? q.paragraphs : null;
+        if (!paragraphs) {
+          const lines = String(q.body || "").split("\n");
+          paragraphs = lines.map((text) => ({
+            text,
+            fontSize: qSize,
+            color: qColor
+          }));
+        }
+        return {
+          id: q.id || Date.now() + i,
+          title: q.title || `س${i + 1}`,
+          score: Number(q.score) ?? 20,
+          fontSize: qSize,
+          color: qColor,
+          paragraphs,
+          shapes: Array.isArray(q.shapes) ? q.shapes : []
+        };
+      });
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_STATE);
-        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+        const base = structuredClone(DEFAULT_STATE);
+        if (!raw) return base;
+        const parsed = JSON.parse(raw);
+        const merged = { ...base, ...parsed };
+        merged.teachers = normalizeTeachers(parsed.teachers, parsed);
+        merged.questions = normalizeQuestions(parsed.questions);
+        return merged;
       } catch {
         return structuredClone(DEFAULT_STATE);
       }
@@ -628,6 +749,45 @@
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function renderTeachersEditor() {
+      const wrap = document.getElementById("teachersEditor");
+      const addBtn = document.getElementById("addTeacherBtn");
+      wrap.innerHTML = "";
+
+      if (!Array.isArray(state.teachers)) state.teachers = [];
+      addBtn.disabled = state.teachers.length >= MAX_TEACHERS;
+
+      state.teachers.forEach((name, idx) => {
+        const row = document.createElement("div");
+        row.className = "committee-row";
+
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.value = name;
+        inp.placeholder = `مدرس ${idx + 1} (اختياري)`;
+        inp.addEventListener("input", () => {
+          state.teachers[idx] = inp.value;
+          saveState();
+          renderPreview();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-danger btn-sm";
+        delBtn.textContent = "×";
+        delBtn.title = "حذف المدرس";
+        delBtn.addEventListener("click", () => {
+          state.teachers.splice(idx, 1);
+          saveState();
+          renderTeachersEditor();
+          renderPreview();
+        });
+
+        row.append(inp, delBtn);
+        wrap.appendChild(row);
+      });
     }
 
     function bindInputs() {
@@ -641,8 +801,7 @@
         ["schoolInput", "school"],
         ["noteInput", "note"],
         ["footerWishInput", "footerWish"],
-        ["teacherRightInput", "teacherRight"],
-        ["teacherLeftInput", "teacherLeft"],
+        ["committeeTitleInput", "committeeTitle"],
         ["fontFamilySelect", "fontFamily"],
         ["frameStyleSelect", "frameStyle"],
         ["orientationSelect", "orientation"]
@@ -650,13 +809,21 @@
 
       for (const [id, key] of map) {
         const el = document.getElementById(id);
-        el.value = state[key];
+        el.value = state[key] ?? "";
         el.addEventListener("input", () => {
           state[key] = el.value;
           saveState();
           renderPreview();
         });
       }
+
+      document.getElementById("addTeacherBtn").addEventListener("click", () => {
+        if (state.teachers.length >= MAX_TEACHERS) return;
+        state.teachers.push("");
+        saveState();
+        renderTeachersEditor();
+        renderPreview();
+      });
 
       const numMap = [
         ["fontSizeInput", "fontSize"],
@@ -702,14 +869,14 @@
         b.type = "button";
         b.className = "sym-btn";
         b.textContent = sym;
-        b.addEventListener("click", () => insertIntoActiveQuestion(sym));
+        b.addEventListener("click", () => insertIntoActiveParagraph(sym));
         symBar.appendChild(b);
       });
 
       document.getElementById("insertFormulaBtn").addEventListener("click", () => {
         const f = document.getElementById("formulaInput").value.trim();
         if (!f) return;
-        insertIntoActiveQuestion(` [${f}] `);
+        insertIntoActiveParagraph(` [${f}] `);
         document.getElementById("formulaInput").value = "";
       });
 
@@ -719,11 +886,14 @@
           id: Date.now(),
           title: `س${nextNum}`,
           score: 20,
-          body: "",
+          fontSize: state.fontSize,
+          color: state.textColor,
+          paragraphs: [{ text: "", fontSize: state.fontSize, color: state.textColor }],
           shapes: []
         };
         state.questions.push(newQ);
         state.activeQuestionId = newQ.id;
+        state.activeParagraphIndex = 0;
         saveState();
         renderEditor();
         renderPreview();
@@ -732,11 +902,14 @@
       document.getElementById("resetTemplateBtn").addEventListener("click", () => {
         state = {
           ...structuredClone(DEFAULT_STATE),
+          teachers: [...DEFAULT_STATE.teachers],
           questions: [],
-          activeQuestionId: null
+          activeQuestionId: null,
+          activeParagraphIndex: 0
         };
         saveState();
         bindInputs();
+        renderTeachersEditor();
         renderEditor();
         renderPreview();
       });
@@ -749,10 +922,14 @@
       document.getElementById("exportPdfBtn").addEventListener("click", exportToPdf);
     }
 
-    function insertIntoActiveQuestion(text) {
+    function insertIntoActiveParagraph(text) {
       if (!state.questions.length) return;
       const q = state.questions.find((item) => item.id === state.activeQuestionId) || state.questions[0];
-      q.body = (q.body || "") + text;
+      if (!q.paragraphs.length) {
+        q.paragraphs.push({ text: "", fontSize: q.fontSize, color: q.color });
+      }
+      const pIdx = Math.min(Math.max(0, state.activeParagraphIndex), q.paragraphs.length - 1);
+      q.paragraphs[pIdx].text = (q.paragraphs[pIdx].text || "") + text;
       saveState();
       renderEditor();
       renderPreview();
@@ -790,11 +967,12 @@
 
         const delBtn = document.createElement("button");
         delBtn.type = "button";
-        delBtn.className = "btn btn-danger";
+        delBtn.className = "btn btn-danger btn-sm";
         delBtn.textContent = "حذف";
         delBtn.addEventListener("click", () => {
           state.questions = state.questions.filter((item) => item.id !== q.id);
           state.activeQuestionId = state.questions[0] ? state.questions[0].id : null;
+          state.activeParagraphIndex = 0;
           saveState();
           renderEditor();
           renderPreview();
@@ -802,11 +980,119 @@
 
         head.append(titleInp, scoreInp, delBtn);
 
-        const bodyArea = document.createElement("textarea");
-        bodyArea.rows = 3;
-        bodyArea.value = q.body;
-        bodyArea.addEventListener("focus", () => { state.activeQuestionId = q.id; });
-        bodyArea.addEventListener("input", () => { q.body = bodyArea.value; saveState(); renderPreview(); });
+        const qStyleRow = document.createElement("div");
+        qStyleRow.className = "q-style-row";
+
+        const qSizeLbl = document.createElement("span");
+        qSizeLbl.textContent = "حجم السؤال:";
+        const qSizeInp = document.createElement("input");
+        qSizeInp.type = "number";
+        qSizeInp.min = 10;
+        qSizeInp.max = 36;
+        qSizeInp.value = q.fontSize;
+        qSizeInp.addEventListener("input", () => {
+          q.fontSize = Number(qSizeInp.value) || state.fontSize;
+          saveState();
+          renderPreview();
+        });
+
+        const qColorLbl = document.createElement("span");
+        qColorLbl.textContent = "لون السؤال:";
+        const qColorInp = document.createElement("input");
+        qColorInp.type = "color";
+        qColorInp.value = q.color;
+        qColorInp.addEventListener("input", () => {
+          q.color = qColorInp.value;
+          saveState();
+          renderPreview();
+        });
+
+        const addParaBtn = document.createElement("button");
+        addParaBtn.type = "button";
+        addParaBtn.className = "btn btn-sm";
+        addParaBtn.textContent = "+ فقرة";
+        addParaBtn.addEventListener("click", () => {
+          q.paragraphs.push({ text: "", fontSize: q.fontSize, color: q.color });
+          state.activeQuestionId = q.id;
+          state.activeParagraphIndex = q.paragraphs.length - 1;
+          saveState();
+          renderEditor();
+          renderPreview();
+        });
+
+        qStyleRow.append(qSizeLbl, qSizeInp, qColorLbl, qColorInp, addParaBtn);
+
+        const parasWrap = document.createElement("div");
+        q.paragraphs.forEach((p, pIdx) => {
+          const pCard = document.createElement("div");
+          pCard.className = "para-card";
+          if (q.id === state.activeQuestionId && pIdx === state.activeParagraphIndex) {
+            pCard.style.borderColor = "var(--accent)";
+          }
+
+          const pCtrl = document.createElement("div");
+          pCtrl.className = "para-controls";
+
+          const pLabel = document.createElement("span");
+          pLabel.textContent = `فقرة ${pIdx + 1}`;
+
+          const pSizeInp = document.createElement("input");
+          pSizeInp.type = "number";
+          pSizeInp.min = 10;
+          pSizeInp.max = 36;
+          pSizeInp.title = "حجم خط الفقرة";
+          pSizeInp.value = p.fontSize || q.fontSize;
+          pSizeInp.addEventListener("input", () => {
+            p.fontSize = Number(pSizeInp.value) || q.fontSize;
+            saveState();
+            renderPreview();
+          });
+
+          const pColorInp = document.createElement("input");
+          pColorInp.type = "color";
+          pColorInp.title = "لون الفقرة";
+          pColorInp.value = p.color || q.color;
+          pColorInp.addEventListener("input", () => {
+            p.color = pColorInp.value;
+            saveState();
+            renderPreview();
+          });
+
+          const delParaBtn = document.createElement("button");
+          delParaBtn.type = "button";
+          delParaBtn.className = "btn btn-danger btn-sm";
+          delParaBtn.textContent = "×";
+          delParaBtn.title = "حذف الفقرة";
+          delParaBtn.addEventListener("click", () => {
+            q.paragraphs.splice(pIdx, 1);
+            if (!q.paragraphs.length) {
+              q.paragraphs.push({ text: "", fontSize: q.fontSize, color: q.color });
+            }
+            state.activeParagraphIndex = 0;
+            saveState();
+            renderEditor();
+            renderPreview();
+          });
+
+          pCtrl.append(pLabel, pSizeInp, pColorInp, delParaBtn);
+
+          const pArea = document.createElement("textarea");
+          pArea.rows = 2;
+          pArea.value = p.text;
+          pArea.placeholder = "اكتب نص الفقرة...";
+          pArea.addEventListener("focus", () => {
+            state.activeQuestionId = q.id;
+            state.activeParagraphIndex = pIdx;
+          });
+          pArea.addEventListener("input", () => {
+            p.text = pArea.value;
+            saveState();
+            renderPreview();
+          });
+
+          pCard.append(pCtrl, pArea);
+          parasWrap.appendChild(pCard);
+        });
 
         const shapesBar = document.createElement("div");
         shapesBar.className = "shape-tools";
@@ -830,7 +1116,7 @@
           shapesBar.appendChild(btn);
         });
 
-        box.append(head, bodyArea, shapesBar);
+        box.append(head, qStyleRow, parasWrap, shapesBar);
         container.appendChild(box);
       });
     }
@@ -869,8 +1155,45 @@
       });
     }
 
-    function renderPreview() {
-      const sheet = document.getElementById("examSheet");
+    function buildQuestionElement(q) {
+      const item = document.createElement("div");
+      item.className = "q-item";
+
+      const qSize = Number(q.fontSize) || Number(state.fontSize) || 15.5;
+      const qColor = q.color || state.textColor || "#0f172a";
+
+      const head = document.createElement("div");
+      head.className = "q-head";
+      head.style.fontSize = `${qSize}px`;
+      head.style.color = qColor;
+      head.innerHTML = `<span>${q.title}</span><span>(${q.score} درجة)</span>`;
+      item.appendChild(head);
+
+      const paras = Array.isArray(q.paragraphs) ? q.paragraphs : [];
+      paras.forEach((p) => {
+        const pEl = document.createElement("div");
+        pEl.className = "q-para";
+        pEl.style.fontSize = `${Number(p.fontSize) || qSize}px`;
+        pEl.style.color = p.color || qColor;
+        pEl.textContent = p.text || "";
+        item.appendChild(pEl);
+      });
+
+      if (q.shapes && q.shapes.length > 0) {
+        const canvas = document.createElement("canvas");
+        canvas.width = 560;
+        canvas.height = 110;
+        canvas.className = "q-canvas";
+        drawShapes(canvas, q.shapes, state.frameColor);
+        item.appendChild(canvas);
+      }
+
+      return item;
+    }
+
+    function createSheetElement(pageIndex, totalPages, includeHeader, includeFooter) {
+      const sheet = document.createElement("article");
+      sheet.className = "sheet";
       sheet.style.setProperty("--paper-font", state.fontFamily);
       sheet.style.setProperty("--paper-font-size", `${state.fontSize}px`);
       sheet.style.setProperty("--paper-text-color", state.textColor);
@@ -884,47 +1207,122 @@
       sheet.classList.toggle("no-frame", state.frameStyle === "none");
       sheet.style.setProperty("--frame-style", state.frameStyle);
 
-      document.getElementById("outGrade").textContent = state.grade;
-      document.getElementById("outSubject").textContent = state.subject;
-      document.getElementById("outDuration").textContent = state.duration;
-      document.getElementById("outExamTitle").textContent = state.examTitle;
-      document.getElementById("outYear").textContent = state.year;
-      document.getElementById("outAdmin").textContent = state.admin;
-      document.getElementById("outSchool").textContent = state.school;
-      document.getElementById("outNote").textContent = state.note;
+      const topWrap = document.createElement("div");
+      topWrap.style.display = "flex";
+      topWrap.style.flexDirection = "column";
+      topWrap.style.flex = "1";
+      topWrap.style.overflow = "hidden";
 
-      document.getElementById("outFooterWish").textContent = state.footerWish;
-      document.getElementById("outTeacherRight").textContent = state.teacherRight;
-      document.getElementById("outTeacherLeft").textContent = state.teacherLeft;
-      document.getElementById("outPageNum").style.display = state.showPageNum ? "block" : "none";
+      if (includeHeader) {
+        const header = document.createElement("header");
+        header.className = "exam-header";
+        header.innerHTML = `
+          <div class="header-grid">
+            <div class="header-col-left">
+              <div>${state.admin}</div>
+              <div>${state.school}</div>
+            </div>
+            <div class="header-col-center">
+              <div class="exam-title">${state.examTitle}</div>
+              <div class="exam-year">${state.year}</div>
+            </div>
+            <div class="header-col-right">
+              <div><strong>الصف :</strong> <span>${state.grade}</span></div>
+              <div><strong>المادة :</strong> <span>${state.subject}</span></div>
+              <div><strong>الزمن :</strong> <span>${state.duration}</span></div>
+            </div>
+          </div>
+          <div class="exam-note">${state.note}</div>
+        `;
+        topWrap.appendChild(header);
+      }
 
-      const list = document.getElementById("questionsPreview");
-      list.innerHTML = "";
+      const qArea = document.createElement("div");
+      qArea.className = "questions-area";
+      topWrap.appendChild(qArea);
+      sheet.appendChild(topWrap);
+
+      if (includeFooter) {
+        const footer = document.createElement("footer");
+        footer.className = "exam-footer";
+        const activeTeachers = (state.teachers || [])
+          .slice(0, MAX_TEACHERS)
+          .map((t) => String(t || "").trim())
+          .filter(Boolean);
+        const committeeTitle = String(state.committeeTitle || "").trim();
+        const titleHtml = committeeTitle
+          ? `<div class="footer-committee-title">${committeeTitle}</div>`
+          : "";
+        const teachersHtml = activeTeachers.length
+          ? `<div class="footer-teachers">${activeTeachers.map((t) => `<div>مدرس المادة<span>${t}</span></div>`).join("")}</div>`
+          : "";
+
+        footer.innerHTML = `
+          <div class="footer-wish">${state.footerWish}</div>
+          ${titleHtml}
+          ${teachersHtml}
+          ${state.showPageNum ? `<span class="page-num">صفحة ${pageIndex} من ${totalPages}</span>` : ""}
+        `;
+        sheet.appendChild(footer);
+      } else if (state.showPageNum) {
+        const num = document.createElement("span");
+        num.className = "page-num";
+        num.textContent = `صفحة ${pageIndex} من ${totalPages}`;
+        sheet.appendChild(num);
+      }
+
+      return { sheet, qArea };
+    }
+
+    function renderPreview() {
+      const container = document.getElementById("pagesContainer");
+      const measureBox = document.getElementById("measureBox");
+      container.innerHTML = "";
+      measureBox.innerHTML = "";
+
+      const probe = createSheetElement(1, 1, true, true);
+      probe.sheet.style.height = "auto";
+      probe.sheet.style.overflow = "visible";
+      measureBox.appendChild(probe.sheet);
+
+      const sheetHeight = probe.sheet.getBoundingClientRect().height || 1122;
+      const headerEl = probe.sheet.querySelector(".exam-header");
+      const footerEl = probe.sheet.querySelector(".exam-footer");
+      const headerHeight = headerEl ? headerEl.getBoundingClientRect().height + 16 : 0;
+      const footerHeight = footerEl ? footerEl.getBoundingClientRect().height + 18 : 0;
+      const paddingPx = (Number(state.padding) || 12) * 3.78 * 2;
+      const availableFirstPage = Math.max(240, sheetHeight - paddingPx - headerHeight - footerHeight);
+      const availableNextPage = Math.max(320, sheetHeight - paddingPx - footerHeight);
+
+      const pagesQuestions = [[]];
+      let currentHeight = 0;
 
       state.questions.forEach((q) => {
-        const item = document.createElement("div");
-        item.className = "q-item";
+        const itemEl = buildQuestionElement(q);
+        measureBox.appendChild(itemEl);
+        const itemHeight = itemEl.getBoundingClientRect().height + 14;
+        measureBox.removeChild(itemEl);
 
-        const head = document.createElement("div");
-        head.className = "q-head";
-        head.innerHTML = `<span>${q.title}</span><span>(${q.score} درجة)</span>`;
+        const pageIdx = pagesQuestions.length - 1;
+        const limit = pageIdx === 0 ? availableFirstPage : availableNextPage;
 
-        const body = document.createElement("div");
-        body.className = "q-body";
-        body.textContent = q.body;
-
-        item.append(head, body);
-
-        if (q.shapes && q.shapes.length > 0) {
-          const canvas = document.createElement("canvas");
-          canvas.width = 560;
-          canvas.height = 110;
-          canvas.className = "q-canvas";
-          drawShapes(canvas, q.shapes, state.frameColor);
-          item.appendChild(canvas);
+        if (pagesQuestions[pageIdx].length > 0 && currentHeight + itemHeight > limit) {
+          pagesQuestions.push([q]);
+          currentHeight = itemHeight;
+        } else {
+          pagesQuestions[pageIdx].push(q);
+          currentHeight += itemHeight;
         }
+      });
 
-        list.appendChild(item);
+      const totalPages = pagesQuestions.length;
+
+      pagesQuestions.forEach((qs, idx) => {
+        const isFirst = idx === 0;
+        const isLast = idx === totalPages - 1;
+        const { sheet, qArea } = createSheetElement(idx + 1, totalPages, isFirst, isLast);
+        qs.forEach((q) => qArea.appendChild(buildQuestionElement(q)));
+        container.appendChild(sheet);
       });
     }
 
@@ -953,7 +1351,7 @@
           new Paragraph({
             bidirectional: true,
             children: [
-              new TextRun({ text: `الصف: ${state.grade}  |  المادة: ${state.subject}  |  الزمن: ${state.duration}` })
+              new TextRun({ text: `${state.admin} ${state.school}  |  الصف: ${state.grade}  |  المادة: ${state.subject}  |  الزمن: ${state.duration}` })
             ]
           }),
           new Paragraph({
@@ -964,24 +1362,48 @@
         ];
 
         for (const q of state.questions) {
+          const qSizeHalfPt = Math.round((Number(q.fontSize) || state.fontSize) * 1.5);
+          const qColorHex = String(q.color || state.textColor).replace("#", "");
+
           children.push(
             new Paragraph({
               bidirectional: true,
               spacing: { before: 200, after: 80 },
-              children: [new TextRun({ text: `${q.title} (${q.score} درجة)`, bold: true })]
+              children: [
+                new TextRun({
+                  text: `${q.title} (${q.score} درجة)`,
+                  bold: true,
+                  size: qSizeHalfPt,
+                  color: qColorHex
+                })
+              ]
             })
           );
 
-          const lines = String(q.body || "").split("\n");
-          for (const line of lines) {
+          const paras = Array.isArray(q.paragraphs) ? q.paragraphs : [];
+          for (const p of paras) {
+            const pSizeHalfPt = Math.round((Number(p.fontSize) || q.fontSize || state.fontSize) * 1.5);
+            const pColorHex = String(p.color || q.color || state.textColor).replace("#", "");
             children.push(
               new Paragraph({
                 bidirectional: true,
-                children: [new TextRun({ text: line })]
+                children: [
+                  new TextRun({
+                    text: p.text || "",
+                    size: pSizeHalfPt,
+                    color: pColorHex
+                  })
+                ]
               })
             );
           }
         }
+
+        const activeTeachers = (state.teachers || [])
+          .slice(0, MAX_TEACHERS)
+          .map((t) => String(t || "").trim())
+          .filter(Boolean);
+        const committeeTitle = String(state.committeeTitle || "").trim();
 
         children.push(
           new Paragraph({
@@ -989,12 +1411,30 @@
             bidirectional: true,
             spacing: { before: 280 },
             children: [new TextRun({ text: state.footerWish, bold: true })]
-          }),
-          new Paragraph({
-            bidirectional: true,
-            children: [new TextRun({ text: `مدرس المادة: ${state.teacherRight}   |   مدرس المادة: ${state.teacherLeft}` })]
           })
         );
+        if (committeeTitle) {
+          children.push(
+            new Paragraph({
+              alignment: AlignmentType.CENTER,
+              bidirectional: true,
+              children: [new TextRun({ text: committeeTitle, bold: true })]
+            })
+          );
+        }
+        if (activeTeachers.length) {
+          children.push(
+            new Paragraph({
+              alignment: AlignmentType.CENTER,
+              bidirectional: true,
+              children: [
+                new TextRun({
+                  text: activeTeachers.map((t) => `مدرس المادة: ${t}`).join("   |   ")
+                })
+              ]
+            })
+          );
+        }
 
         const doc = new Document({ sections: [{ children }] });
         const blob = await Packer.toBlob(doc);
@@ -1030,8 +1470,10 @@
     }
 
     bindInputs();
+    renderTeachersEditor();
     renderEditor();
     renderPreview();
+    window.addEventListener("resize", renderPreview);
   </script>
 </body>
 </html>
