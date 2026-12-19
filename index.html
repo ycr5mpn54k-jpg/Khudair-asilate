@@ -137,7 +137,7 @@
       margin: 20px auto;
       padding: 0 14px 40px;
       display: grid;
-      grid-template-columns: 410px 1fr;
+      grid-template-columns: 420px 1fr;
       gap: 18px;
       align-items: start;
     }
@@ -201,6 +201,40 @@
     .panel input:focus, .panel select:focus, .panel textarea:focus {
       outline: none;
       border-color: var(--accent);
+    }
+
+    .section-style-box {
+      background: rgba(11, 17, 32, 0.55);
+      border: 1px solid var(--border-ui);
+      border-radius: 10px;
+      padding: 9px;
+      margin-bottom: 10px;
+    }
+
+    .section-style-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .style-controls-3 {
+      display: grid;
+      grid-template-columns: 1.4fr 0.7fr 0.55fr;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .style-controls-3 select,
+    .style-controls-3 input[type="number"] {
+      padding: 5px 6px;
+      font-size: 11.5px;
+    }
+
+    .style-controls-3 input[type="color"] {
+      width: 100%;
+      height: 28px;
+      padding: 1px;
     }
 
     .committee-head {
@@ -363,7 +397,6 @@
       grid-template-columns: 1fr 1.4fr 1.1fr;
       align-items: start;
       gap: 8px;
-      font-size: 0.9em;
     }
 
     .header-col-right {
@@ -386,21 +419,17 @@
     }
 
     .exam-title {
-      font-size: 1.08em;
-      color: var(--paper-accent);
       margin-bottom: 2px;
     }
 
     .exam-year {
-      font-size: 0.95em;
-      color: var(--paper-accent);
+      margin-top: 2px;
     }
 
     .exam-note {
       margin-top: 8px;
       text-align: center;
       font-weight: 800;
-      color: var(--paper-accent);
       text-decoration: underline;
       text-underline-offset: 4px;
     }
@@ -442,7 +471,6 @@
       padding-top: 8px;
       margin-top: 10px;
       color: var(--paper-accent);
-      font-size: 0.92em;
     }
 
     .footer-wish {
@@ -577,10 +605,13 @@
         <input type="text" id="noteInput" />
       </div>
 
+      <h3>تنسيق فقرات الرأس (نوع، حجم، لون)</h3>
+      <div id="headerStylesEditor"></div>
+
       <h3>الخط، اللون، الإطار، والورقة</h3>
       <div class="grid-2">
         <div class="field">
-          <label>نوع الخط</label>
+          <label>نوع الخط الافتراضي</label>
           <select id="fontFamilySelect">
             <option value='"Cairo", "Tajawal", sans-serif'>Cairo</option>
             <option value='"Tajawal", sans-serif'>Tajawal</option>
@@ -640,6 +671,10 @@
         <button class="btn btn-sm" id="addTeacherBtn" type="button">+ إضافة مدرس</button>
       </div>
       <div id="teachersEditor"></div>
+
+      <h3>تنسيق فقرات التذييل (نوع، حجم، لون)</h3>
+      <div id="footerStylesEditor"></div>
+
       <div class="field">
         <label><input type="checkbox" id="showPageNumCheck" /> إظهار رقم الصفحة</label>
       </div>
@@ -664,9 +699,35 @@
   <div id="measureBox"></div>
 
   <script>
-    const STORAGE_KEY = "asilati_khudair_template_v4";
+    const STORAGE_KEY = "asilati_khudair_template_v5";
     const MAX_TEACHERS = 4;
     const SYMBOLS = ["Ω", "μ", "Δ", "λ", "θ", "α", "β", "π", "±", "→", "√", "²", "³", "·", "≈", "≠"];
+    const FONT_OPTIONS = [
+      { label: "Cairo", value: '"Cairo", "Tajawal", sans-serif' },
+      { label: "Tajawal", value: '"Tajawal", sans-serif' },
+      { label: "Amiri", value: '"Amiri", serif' },
+      { label: "Noto Naskh Arabic", value: '"Noto Naskh Arabic", serif' }
+    ];
+
+    const DEFAULT_SECTION_STYLES = {
+      headerRight: { fontFamily: '"Cairo", "Tajawal", sans-serif', fontSize: 14, color: "#0f172a" },
+      headerCenter: { fontFamily: '"Cairo", "Tajawal", sans-serif', fontSize: 16.5, color: "#0f172a" },
+      headerLeft: { fontFamily: '"Cairo", "Tajawal", sans-serif', fontSize: 14, color: "#0f172a" },
+      headerNote: { fontFamily: '"Cairo", "Tajawal", sans-serif', fontSize: 15, color: "#0f172a" },
+      footerWish: { fontFamily: '"Cairo", "Tajawal", sans-serif', fontSize: 15, color: "#0f172a" },
+      footerCommittee: { fontFamily: '"Cairo", "Tajawal", sans-serif', fontSize: 14.5, color: "#0f172a" },
+      footerTeachers: { fontFamily: '"Cairo", "Tajawal", sans-serif', fontSize: 14, color: "#0f172a" }
+    };
+
+    const SECTION_META = [
+      { key: "headerRight", group: "header", label: "عمود اليمين (الإدارة والمدرسة)" },
+      { key: "headerCenter", group: "header", label: "الوسط (عنوان الامتحان والعام الدراسي)" },
+      { key: "headerLeft", group: "header", label: "عمود اليسار (الصف، المادة، الزمن)" },
+      { key: "headerNote", group: "header", label: "الملاحظة" },
+      { key: "footerWish", group: "footer", label: "عبارة التذييل" },
+      { key: "footerCommittee", group: "footer", label: "عنوان اللجنة الامتحانية" },
+      { key: "footerTeachers", group: "footer", label: "أسماء المدرسين" }
+    ];
 
     const DEFAULT_STATE = {
       grade: "الثالث المتوسط",
@@ -680,6 +741,7 @@
       footerWish: "امنياتنا لكم بالنجاح والموفقية",
       committeeTitle: "اللجنة الامتحانية",
       teachers: ["", ""],
+      sectionStyles: structuredClone(DEFAULT_SECTION_STYLES),
       showPageNum: false,
       fontFamily: '"Cairo", "Tajawal", sans-serif',
       fontSize: 15.5,
@@ -695,6 +757,20 @@
     };
 
     let state = loadState();
+
+    function normalizeSectionStyles(styles) {
+      const base = structuredClone(DEFAULT_SECTION_STYLES);
+      if (!styles || typeof styles !== "object") return base;
+      for (const key of Object.keys(base)) {
+        const item = styles[key] || {};
+        base[key] = {
+          fontFamily: item.fontFamily || base[key].fontFamily,
+          fontSize: Number(item.fontSize) || base[key].fontSize,
+          color: item.color || base[key].color
+        };
+      }
+      return base;
+    }
 
     function normalizeTeachers(list, parsed) {
       if (Array.isArray(list)) {
@@ -739,6 +815,7 @@
         if (!raw) return base;
         const parsed = JSON.parse(raw);
         const merged = { ...base, ...parsed };
+        merged.sectionStyles = normalizeSectionStyles(parsed.sectionStyles);
         merged.teachers = normalizeTeachers(parsed.teachers, parsed);
         merged.questions = normalizeQuestions(parsed.questions);
         return merged;
@@ -749,6 +826,65 @@
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function renderSectionStylesEditor(group, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+
+      SECTION_META.filter((m) => m.group === group).forEach((meta) => {
+        const st = state.sectionStyles[meta.key];
+        const box = document.createElement("div");
+        box.className = "section-style-box";
+
+        const title = document.createElement("div");
+        title.className = "section-style-title";
+        title.textContent = meta.label;
+
+        const row = document.createElement("div");
+        row.className = "style-controls-3";
+
+        const fontSel = document.createElement("select");
+        FONT_OPTIONS.forEach((opt) => {
+          const o = document.createElement("option");
+          o.value = opt.value;
+          o.textContent = opt.label;
+          if (st.fontFamily === opt.value) o.selected = true;
+          fontSel.appendChild(o);
+        });
+        fontSel.addEventListener("change", () => {
+          st.fontFamily = fontSel.value;
+          saveState();
+          renderPreview();
+        });
+
+        const sizeInp = document.createElement("input");
+        sizeInp.type = "number";
+        sizeInp.min = 10;
+        sizeInp.max = 36;
+        sizeInp.step = 0.5;
+        sizeInp.title = "حجم الخط (px)";
+        sizeInp.value = st.fontSize;
+        sizeInp.addEventListener("input", () => {
+          st.fontSize = Number(sizeInp.value) || DEFAULT_SECTION_STYLES[meta.key].fontSize;
+          saveState();
+          renderPreview();
+        });
+
+        const colorInp = document.createElement("input");
+        colorInp.type = "color";
+        colorInp.title = "لون النص";
+        colorInp.value = st.color;
+        colorInp.addEventListener("input", () => {
+          st.color = colorInp.value;
+          saveState();
+          renderPreview();
+        });
+
+        row.append(fontSel, sizeInp, colorInp);
+        box.append(title, row);
+        container.appendChild(box);
+      });
     }
 
     function renderTeachersEditor() {
@@ -902,6 +1038,7 @@
       document.getElementById("resetTemplateBtn").addEventListener("click", () => {
         state = {
           ...structuredClone(DEFAULT_STATE),
+          sectionStyles: structuredClone(DEFAULT_SECTION_STYLES),
           teachers: [...DEFAULT_STATE.teachers],
           questions: [],
           activeQuestionId: null,
@@ -909,6 +1046,8 @@
         };
         saveState();
         bindInputs();
+        renderSectionStylesEditor("header", "headerStylesEditor");
+        renderSectionStylesEditor("footer", "footerStylesEditor");
         renderTeachersEditor();
         renderEditor();
         renderPreview();
@@ -1155,6 +1294,11 @@
       });
     }
 
+    function cssStyleFromSection(key) {
+      const s = state.sectionStyles?.[key] || DEFAULT_SECTION_STYLES[key];
+      return `font-family:${s.fontFamily};font-size:${s.fontSize}px;color:${s.color};`;
+    }
+
     function buildQuestionElement(q) {
       const item = document.createElement("div");
       item.className = "q-item";
@@ -1218,21 +1362,21 @@
         header.className = "exam-header";
         header.innerHTML = `
           <div class="header-grid">
-            <div class="header-col-left">
+            <div class="header-col-left" style="${cssStyleFromSection("headerRight")}">
               <div>${state.admin}</div>
               <div>${state.school}</div>
             </div>
-            <div class="header-col-center">
+            <div class="header-col-center" style="${cssStyleFromSection("headerCenter")}">
               <div class="exam-title">${state.examTitle}</div>
               <div class="exam-year">${state.year}</div>
             </div>
-            <div class="header-col-right">
+            <div class="header-col-right" style="${cssStyleFromSection("headerLeft")}">
               <div><strong>الصف :</strong> <span>${state.grade}</span></div>
               <div><strong>المادة :</strong> <span>${state.subject}</span></div>
               <div><strong>الزمن :</strong> <span>${state.duration}</span></div>
             </div>
           </div>
-          <div class="exam-note">${state.note}</div>
+          <div class="exam-note" style="${cssStyleFromSection("headerNote")}">${state.note}</div>
         `;
         topWrap.appendChild(header);
       }
@@ -1251,14 +1395,14 @@
           .filter(Boolean);
         const committeeTitle = String(state.committeeTitle || "").trim();
         const titleHtml = committeeTitle
-          ? `<div class="footer-committee-title">${committeeTitle}</div>`
+          ? `<div class="footer-committee-title" style="${cssStyleFromSection("footerCommittee")}">${committeeTitle}</div>`
           : "";
         const teachersHtml = activeTeachers.length
-          ? `<div class="footer-teachers">${activeTeachers.map((t) => `<div>مدرس المادة<span>${t}</span></div>`).join("")}</div>`
+          ? `<div class="footer-teachers" style="${cssStyleFromSection("footerTeachers")}">${activeTeachers.map((t) => `<div>مدرس المادة<span>${t}</span></div>`).join("")}</div>`
           : "";
 
         footer.innerHTML = `
-          <div class="footer-wish">${state.footerWish}</div>
+          <div class="footer-wish" style="${cssStyleFromSection("footerWish")}">${state.footerWish}</div>
           ${titleHtml}
           ${teachersHtml}
           ${state.showPageNum ? `<span class="page-num">صفحة ${pageIndex} من ${totalPages}</span>` : ""}
@@ -1335,6 +1479,11 @@
         }
 
         const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType } = docxLib;
+        const centerStyle = state.sectionStyles.headerCenter;
+        const noteStyle = state.sectionStyles.headerNote;
+        const wishStyle = state.sectionStyles.footerWish;
+        const commStyle = state.sectionStyles.footerCommittee;
+        const teachStyle = state.sectionStyles.footerTeachers;
 
         const children = [
           new Paragraph({
@@ -1346,18 +1495,33 @@
           new Paragraph({
             alignment: AlignmentType.CENTER,
             bidirectional: true,
-            children: [new TextRun({ text: `${state.year} — ${state.admin} ${state.school}` })]
+            children: [
+              new TextRun({
+                text: `${state.year} — ${state.admin} ${state.school}`,
+                size: Math.round((Number(centerStyle.fontSize) || 16) * 1.5),
+                color: String(centerStyle.color || "#0f172a").replace("#", "")
+              })
+            ]
           }),
           new Paragraph({
             bidirectional: true,
             children: [
-              new TextRun({ text: `${state.admin} ${state.school}  |  الصف: ${state.grade}  |  المادة: ${state.subject}  |  الزمن: ${state.duration}` })
+              new TextRun({
+                text: `${state.admin} ${state.school}  |  الصف: ${state.grade}  |  المادة: ${state.subject}  |  الزمن: ${state.duration}`
+              })
             ]
           }),
           new Paragraph({
             alignment: AlignmentType.CENTER,
             bidirectional: true,
-            children: [new TextRun({ text: state.note, bold: true })]
+            children: [
+              new TextRun({
+                text: state.note,
+                bold: true,
+                size: Math.round((Number(noteStyle.fontSize) || 15) * 1.5),
+                color: String(noteStyle.color || "#0f172a").replace("#", "")
+              })
+            ]
           })
         ];
 
@@ -1410,7 +1574,14 @@
             alignment: AlignmentType.CENTER,
             bidirectional: true,
             spacing: { before: 280 },
-            children: [new TextRun({ text: state.footerWish, bold: true })]
+            children: [
+              new TextRun({
+                text: state.footerWish,
+                bold: true,
+                size: Math.round((Number(wishStyle.fontSize) || 15) * 1.5),
+                color: String(wishStyle.color || "#0f172a").replace("#", "")
+              })
+            ]
           })
         );
         if (committeeTitle) {
@@ -1418,7 +1589,14 @@
             new Paragraph({
               alignment: AlignmentType.CENTER,
               bidirectional: true,
-              children: [new TextRun({ text: committeeTitle, bold: true })]
+              children: [
+                new TextRun({
+                  text: committeeTitle,
+                  bold: true,
+                  size: Math.round((Number(commStyle.fontSize) || 14.5) * 1.5),
+                  color: String(commStyle.color || "#0f172a").replace("#", "")
+                })
+              ]
             })
           );
         }
@@ -1429,7 +1607,9 @@
               bidirectional: true,
               children: [
                 new TextRun({
-                  text: activeTeachers.map((t) => `مدرس المادة: ${t}`).join("   |   ")
+                  text: activeTeachers.map((t) => `مدرس المادة: ${t}`).join("   |   "),
+                  size: Math.round((Number(teachStyle.fontSize) || 14) * 1.5),
+                  color: String(teachStyle.color || "#0f172a").replace("#", "")
                 })
               ]
             })
@@ -1470,6 +1650,8 @@
     }
 
     bindInputs();
+    renderSectionStylesEditor("header", "headerStylesEditor");
+    renderSectionStylesEditor("footer", "footerStylesEditor");
     renderTeachersEditor();
     renderEditor();
     renderPreview();
