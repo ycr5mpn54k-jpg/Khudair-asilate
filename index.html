@@ -22,14 +22,14 @@
 
       /* إعدادات الورقة القابلة للتعديل */
       --paper-font: "Cairo", "Tajawal", sans-serif;
-      --paper-font-size: 16px;
-      --paper-line-height: 1.85;
+      --paper-font-size: 15.5px;
+      --paper-line-height: 1.8;
       --paper-text-color: #0f172a;
-      --paper-accent: #1e293b;
-      --paper-padding: 16mm;
-      --frame-style: double;
-      --frame-width: 3px;
-      --frame-color: #0f172a;
+      --paper-accent: #0f172a;
+      --paper-padding: 12mm;
+      --frame-style: solid;
+      --frame-width: 1.5px;
+      --frame-color: #334155;
       --page-size: A4 portrait;
     }
 
@@ -228,7 +228,7 @@
       margin-top: 6px;
     }
 
-    /* ورقة الامتحان A4 */
+    /* ورقة الامتحان A4 المطابقة للنموذج */
     .preview-wrap {
       display: flex;
       justify-content: center;
@@ -257,39 +257,68 @@
     }
 
     .sheet.framed {
-      outline: var(--frame-width) var(--frame-style) var(--frame-color);
-      outline-offset: -8mm;
+      border: var(--frame-width) var(--frame-style) var(--frame-color);
+      outline: 1px solid rgba(51, 65, 85, 0.35);
+      outline-offset: -4mm;
     }
 
     .sheet.no-frame {
+      border: none;
       outline: none;
     }
 
     .exam-header {
-      border-bottom: 2px solid var(--frame-color);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
+      border-bottom: 1.5px solid var(--frame-color);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
     }
 
-    .exam-meta {
+    .header-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px 14px;
-      font-size: 0.92em;
-      margin-top: 8px;
+      grid-template-columns: 1.1fr 1.4fr 1fr;
+      align-items: start;
+      gap: 8px;
+      font-size: 0.9em;
+    }
+
+    .header-col-right div,
+    .header-col-left div {
+      margin-bottom: 2px;
+    }
+
+    .header-col-left {
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .header-col-center {
+      text-align: center;
+      font-weight: 800;
     }
 
     .exam-title {
-      text-align: center;
-      font-weight: 800;
-      font-size: 1.25em;
+      font-size: 1.08em;
+      color: var(--paper-accent);
+      margin-bottom: 2px;
+    }
+
+    .exam-year {
+      font-size: 0.95em;
       color: var(--paper-accent);
     }
 
     .exam-note {
       margin-top: 8px;
-      font-weight: 700;
+      text-align: center;
+      font-weight: 800;
       color: var(--paper-accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .questions-area {
+      flex: 1;
+      min-height: 185mm;
     }
 
     .q-item {
@@ -320,12 +349,38 @@
 
     .exam-footer {
       border-top: 1.5px solid var(--frame-color);
-      padding-top: 8px;
-      margin-top: 16px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88em;
+      padding-top: 10px;
+      margin-top: 14px;
       color: var(--paper-accent);
+      font-size: 0.92em;
+    }
+
+    .footer-wish {
+      text-align: center;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .footer-teachers {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      gap: 16px;
+      font-weight: 700;
+    }
+
+    .footer-teachers span {
+      display: block;
+      margin-top: 2px;
+      font-weight: 800;
+    }
+
+    .page-num {
+      display: block;
+      text-align: center;
+      margin-top: 6px;
+      font-size: 0.8em;
+      color: #475569;
     }
 
     .page-num::after {
@@ -366,7 +421,7 @@
     </div>
     <div class="actions">
       <button class="btn" id="addQuestionBtn" type="button">+ إضافة سؤال</button>
-      <button class="btn" id="resetTemplateBtn" type="button">استعادة نموذج</button>
+      <button class="btn" id="resetTemplateBtn" type="button">تفريغ المحتوى</button>
       <button class="btn" id="exportDocxBtn" type="button">تصدير DOCX</button>
       <button class="btn" id="exportPdfBtn" type="button">تصدير PDF</button>
       <button class="btn btn-gold" id="printBtn" type="button">طباعة A4</button>
@@ -375,39 +430,39 @@
 
   <main class="layout">
     <aside class="panel">
-      <h3>بيانات الترويسة</h3>
-      <div class="field">
-        <label>اسم المدرسة</label>
-        <input type="text" id="schoolInput" />
-      </div>
+      <h3>بيانات الرأس</h3>
       <div class="grid-2">
-        <div class="field">
-          <label>المادة</label>
-          <input type="text" id="subjectInput" />
-        </div>
         <div class="field">
           <label>الصف</label>
           <input type="text" id="gradeInput" />
         </div>
         <div class="field">
-          <label>العام الدراسي</label>
-          <input type="text" id="yearInput" />
+          <label>المادة</label>
+          <input type="text" id="subjectInput" />
         </div>
         <div class="field">
           <label>الزمن</label>
           <input type="text" id="durationInput" />
         </div>
         <div class="field">
-          <label>المدرس</label>
-          <input type="text" id="teacherInput" />
+          <label>العام الدراسي</label>
+          <input type="text" id="yearInput" />
         </div>
         <div class="field">
-          <label>التاريخ</label>
-          <input type="text" id="dateInput" />
+          <label>الجهة الإدارية</label>
+          <input type="text" id="adminInput" />
+        </div>
+        <div class="field">
+          <label>اسم المدرسة</label>
+          <input type="text" id="schoolInput" />
         </div>
       </div>
       <div class="field">
-        <label>ملاحظة عامة</label>
+        <label>عنوان الامتحان</label>
+        <input type="text" id="examTitleInput" />
+      </div>
+      <div class="field">
+        <label>الملاحظة</label>
         <input type="text" id="noteInput" />
       </div>
 
@@ -431,14 +486,14 @@
           <input type="color" id="textColorInput" />
         </div>
         <div class="field">
-          <label>لون الإطار والتمييز</label>
+          <label>لون الإطار</label>
           <input type="color" id="frameColorInput" />
         </div>
         <div class="field">
           <label>نمط الإطار</label>
           <select id="frameStyleSelect">
+            <option value="solid">متصل (مثل النموذج)</option>
             <option value="double">وزاري مزدوج</option>
-            <option value="solid">حد متصل</option>
             <option value="dashed">متقطع</option>
             <option value="none">بدون إطار</option>
           </select>
@@ -460,15 +515,19 @@
         </div>
       </div>
 
-      <h3>الرأس والتذييل</h3>
+      <h3>التذييل</h3>
+      <div class="field">
+        <label>عبارة التذييل</label>
+        <input type="text" id="footerWishInput" />
+      </div>
       <div class="grid-2">
         <div class="field">
-          <label>تذييل يمين</label>
-          <input type="text" id="footerLeftInput" />
+          <label>مدرس المادة (يمين)</label>
+          <input type="text" id="teacherRightInput" />
         </div>
         <div class="field">
-          <label>تذييل يسار</label>
-          <input type="text" id="footerRightInput" />
+          <label>مدرس المادة (يسار)</label>
+          <input type="text" id="teacherLeftInput" />
         </div>
       </div>
       <div class="field">
@@ -478,9 +537,9 @@
       <h3>رموز ومعادلات سريعة</h3>
       <div class="symbols-bar" id="symbolsBar"></div>
       <div class="field">
-        <label>صيغة معادلة سريعة (مثال: E = m·c² أو V = I·R)</label>
+        <label>صيغة معادلة سريعة</label>
         <div style="display:flex; gap:6px;">
-          <input type="text" id="formulaInput" placeholder="اكتب معادلة لإضافتها للسؤال المحدد" />
+          <input type="text" id="formulaInput" placeholder="مثال: E = m·c²" />
           <button class="btn" id="insertFormulaBtn" type="button">إدراج</button>
         </div>
       </div>
@@ -493,77 +552,66 @@
       <article class="sheet framed" id="examSheet">
         <div>
           <header class="exam-header">
-            <div class="exam-title" id="outTitle">أسئلة امتحان مادة الفيزياء</div>
-            <div class="exam-meta">
-              <div><strong>المدرسة:</strong> <span id="outSchool"></span></div>
-              <div><strong>الصف:</strong> <span id="outGrade"></span></div>
-              <div><strong>العام الدراسي:</strong> <span id="outYear"></span></div>
-              <div><strong>المدرس:</strong> <span id="outTeacher"></span></div>
-              <div><strong>الزمن:</strong> <span id="outDuration"></span></div>
-              <div><strong>التاريخ:</strong> <span id="outDate"></span></div>
+            <div class="header-grid">
+              <div class="header-col-right">
+                <div><strong>الصف :</strong> <span id="outGrade"></span></div>
+                <div><strong>المادة :</strong> <span id="outSubject"></span></div>
+                <div><strong>الزمن :</strong> <span id="outDuration"></span></div>
+              </div>
+              <div class="header-col-center">
+                <div class="exam-title" id="outExamTitle"></div>
+                <div class="exam-year" id="outYear"></div>
+              </div>
+              <div class="header-col-left">
+                <div id="outAdmin"></div>
+                <div id="outSchool"></div>
+              </div>
             </div>
             <div class="exam-note" id="outNote"></div>
           </header>
-          <div id="questionsPreview"></div>
+
+          <div class="questions-area" id="questionsPreview"></div>
         </div>
 
         <footer class="exam-footer">
-          <span id="outFooterLeft"></span>
+          <div class="footer-wish" id="outFooterWish"></div>
+          <div class="footer-teachers">
+            <div>مدرس المادة<span id="outTeacherRight"></span></div>
+            <div>مدرس المادة<span id="outTeacherLeft"></span></div>
+          </div>
           <span class="page-num" id="outPageNum"></span>
-          <span id="outFooterRight"></span>
         </footer>
       </article>
     </section>
   </main>
 
   <script>
-    const STORAGE_KEY = "asilati_khudair_state_v2";
+    const STORAGE_KEY = "asilati_khudair_template_v1";
     const SYMBOLS = ["Ω", "μ", "Δ", "λ", "θ", "α", "β", "π", "±", "→", "√", "²", "³", "·", "≈", "≠"];
 
     const DEFAULT_STATE = {
-      school: "متوسطة القاهرة للبنين",
-      subject: "الفيزياء",
       grade: "الثالث المتوسط",
-      year: "2026 - 2027",
-      duration: "ساعتان",
-      teacher: "الأستاذ خضير عباس",
-      date: "2026/12/19",
-      note: "أجب عن خمسة أسئلة فقط ولكل سؤال 20 درجة.",
-      footerLeft: "مع تمنياتنا للطلبة بالنجاح والتوفيق",
-      footerRight: "تطوير : خضير عباس",
-      showPageNum: true,
+      subject: "الفيزياء",
+      duration: "ساعة ونصف",
+      examTitle: "اسئلة امتحانات نصف السنة الدور الأول",
+      year: "للعام الدراسي ( 2025 - 2026 )",
+      admin: "إدارة",
+      school: "متوسطة القاهرة للبنين",
+      note: "ملاحظة الاجابة عن خمسة اسئلة فقط ( لكل سؤال 20 درجة )",
+      footerWish: "امنياتنا لكم بالنجاح والموفقية",
+      teacherRight: "الأستاذ: خضير عباس",
+      teacherLeft: "الأستاذ: عمر سعود",
+      showPageNum: false,
       fontFamily: '"Cairo", "Tajawal", sans-serif',
-      fontSize: 16,
+      fontSize: 15.5,
       textColor: "#0f172a",
-      frameColor: "#0f172a",
-      frameStyle: "double",
-      frameWidth: 3,
-      padding: 16,
+      frameColor: "#334155",
+      frameStyle: "solid",
+      frameWidth: 1.5,
+      padding: 12,
       orientation: "portrait",
-      activeQuestionId: 1,
-      questions: [
-        {
-          id: 1,
-          title: "السؤال الأول",
-          score: 20,
-          body: "أ) عرّف المجال الكهربائي واذكر وحدته.\nب) املأ الفراغات الآتية: تقاس المقاومة الكهربائية بوحدة ............",
-          shapes: []
-        },
-        {
-          id: 2,
-          title: "السؤال الثاني",
-          score: 20,
-          body: "علل ما يأتي:\n1. لا تتقاطع خطوط القوة الكهربائية.\n2. يُفضّل ربط المصابيح المنزلية على التوازي.",
-          shapes: []
-        },
-        {
-          id: 3,
-          title: "السؤال الثالث",
-          score: 20,
-          body: "مسألة: مقدار التيار المنساب في موصل يساوي (2 A) خلال زمن (5 s)، احسب كمية الشحنة الكهربائية.",
-          shapes: [{ type: "circuit" }]
-        }
-      ]
+      activeQuestionId: null,
+      questions: []
     };
 
     let state = loadState();
@@ -584,16 +632,17 @@
 
     function bindInputs() {
       const map = [
-        ["schoolInput", "school"],
-        ["subjectInput", "subject"],
         ["gradeInput", "grade"],
-        ["yearInput", "year"],
+        ["subjectInput", "subject"],
         ["durationInput", "duration"],
-        ["teacherInput", "teacher"],
-        ["dateInput", "date"],
+        ["examTitleInput", "examTitle"],
+        ["yearInput", "year"],
+        ["adminInput", "admin"],
+        ["schoolInput", "school"],
         ["noteInput", "note"],
-        ["footerLeftInput", "footerLeft"],
-        ["footerRightInput", "footerRight"],
+        ["footerWishInput", "footerWish"],
+        ["teacherRightInput", "teacherRight"],
+        ["teacherLeftInput", "teacherLeft"],
         ["fontFamilySelect", "fontFamily"],
         ["frameStyleSelect", "frameStyle"],
         ["orientationSelect", "orientation"]
@@ -668,7 +717,7 @@
         const nextNum = state.questions.length + 1;
         const newQ = {
           id: Date.now(),
-          title: `السؤال ${nextNum}`,
+          title: `س${nextNum}`,
           score: 20,
           body: "",
           shapes: []
@@ -681,7 +730,11 @@
       });
 
       document.getElementById("resetTemplateBtn").addEventListener("click", () => {
-        state = structuredClone(DEFAULT_STATE);
+        state = {
+          ...structuredClone(DEFAULT_STATE),
+          questions: [],
+          activeQuestionId: null
+        };
         saveState();
         bindInputs();
         renderEditor();
@@ -697,8 +750,8 @@
     }
 
     function insertIntoActiveQuestion(text) {
+      if (!state.questions.length) return;
       const q = state.questions.find((item) => item.id === state.activeQuestionId) || state.questions[0];
-      if (!q) return;
       q.body = (q.body || "") + text;
       saveState();
       renderEditor();
@@ -708,6 +761,11 @@
     function renderEditor() {
       const container = document.getElementById("questionsEditor");
       container.innerHTML = "";
+
+      if (!state.questions.length) {
+        container.innerHTML = '<div style="color:var(--text-muted);font-size:12.5px;">المحتوى فارغ حالياً. اضغط «+ إضافة سؤال» للبدء.</div>';
+        return;
+      }
 
       state.questions.forEach((q) => {
         const box = document.createElement("div");
@@ -736,9 +794,7 @@
         delBtn.textContent = "حذف";
         delBtn.addEventListener("click", () => {
           state.questions = state.questions.filter((item) => item.id !== q.id);
-          if (state.activeQuestionId === q.id && state.questions[0]) {
-            state.activeQuestionId = state.questions[0].id;
-          }
+          state.activeQuestionId = state.questions[0] ? state.questions[0].id : null;
           saveState();
           renderEditor();
           renderPreview();
@@ -828,18 +884,19 @@
       sheet.classList.toggle("no-frame", state.frameStyle === "none");
       sheet.style.setProperty("--frame-style", state.frameStyle);
 
-      document.getElementById("outTitle").textContent = `أسئلة امتحان مادة ${state.subject}`;
-      document.getElementById("outSchool").textContent = state.school;
       document.getElementById("outGrade").textContent = state.grade;
-      document.getElementById("outYear").textContent = state.year;
-      document.getElementById("outTeacher").textContent = state.teacher;
+      document.getElementById("outSubject").textContent = state.subject;
       document.getElementById("outDuration").textContent = state.duration;
-      document.getElementById("outDate").textContent = state.date;
+      document.getElementById("outExamTitle").textContent = state.examTitle;
+      document.getElementById("outYear").textContent = state.year;
+      document.getElementById("outAdmin").textContent = state.admin;
+      document.getElementById("outSchool").textContent = state.school;
       document.getElementById("outNote").textContent = state.note;
 
-      document.getElementById("outFooterLeft").textContent = state.footerLeft;
-      document.getElementById("outFooterRight").textContent = state.footerRight;
-      document.getElementById("outPageNum").style.display = state.showPageNum ? "inline" : "none";
+      document.getElementById("outFooterWish").textContent = state.footerWish;
+      document.getElementById("outTeacherRight").textContent = state.teacherRight;
+      document.getElementById("outTeacherLeft").textContent = state.teacherLeft;
+      document.getElementById("outPageNum").style.display = state.showPageNum ? "block" : "none";
 
       const list = document.getElementById("questionsPreview");
       list.innerHTML = "";
@@ -883,26 +940,26 @@
 
         const children = [
           new Paragraph({
-            text: `أسئلة امتحان مادة ${state.subject}`,
+            text: state.examTitle,
             heading: HeadingLevel.HEADING_1,
             alignment: AlignmentType.CENTER,
             bidirectional: true
           }),
           new Paragraph({
+            alignment: AlignmentType.CENTER,
             bidirectional: true,
-            children: [
-              new TextRun({ text: `المدرسة: ${state.school}  |  الصف: ${state.grade}  |  العام الدراسي: ${state.year}` })
-            ]
+            children: [new TextRun({ text: `${state.year} — ${state.admin} ${state.school}` })]
           }),
           new Paragraph({
             bidirectional: true,
             children: [
-              new TextRun({ text: `المدرس: ${state.teacher}  |  الزمن: ${state.duration}  |  التاريخ: ${state.date}` })
+              new TextRun({ text: `الصف: ${state.grade}  |  المادة: ${state.subject}  |  الزمن: ${state.duration}` })
             ]
           }),
           new Paragraph({
+            alignment: AlignmentType.CENTER,
             bidirectional: true,
-            children: [new TextRun({ text: `ملاحظة: ${state.note}`, bold: true })]
+            children: [new TextRun({ text: state.note, bold: true })]
           })
         ];
 
@@ -924,34 +981,22 @@
               })
             );
           }
-
-          if (q.shapes && q.shapes.length) {
-            children.push(
-              new Paragraph({
-                bidirectional: true,
-                children: [
-                  new TextRun({
-                    text: `[مخطط/شكل مرفق (${q.shapes.length}) — يُنصح بنسخة PDF للرسم الكامل]`,
-                    italics: true
-                  })
-                ]
-              })
-            );
-          }
         }
 
         children.push(
           new Paragraph({
+            alignment: AlignmentType.CENTER,
             bidirectional: true,
-            spacing: { before: 240 },
-            children: [new TextRun({ text: `${state.footerRight} — ${state.footerLeft}` })]
+            spacing: { before: 280 },
+            children: [new TextRun({ text: state.footerWish, bold: true })]
+          }),
+          new Paragraph({
+            bidirectional: true,
+            children: [new TextRun({ text: `مدرس المادة: ${state.teacherRight}   |   مدرس المادة: ${state.teacherLeft}` })]
           })
         );
 
-        const doc = new Document({
-          sections: [{ children }]
-        });
-
+        const doc = new Document({ sections: [{ children }] });
         const blob = await Packer.toBlob(doc);
         const file = new File([blob], "Asilati_Exam.docx", {
           type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
