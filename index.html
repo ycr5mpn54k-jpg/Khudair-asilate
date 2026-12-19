@@ -327,9 +327,11 @@
   <header class="topbar">
     <div class="brand">أسئلتي | اعداد خضير عباس</div>
     <div class="actions">
-      <button class="btn" id="addQuestionBtn">+ إضافة سؤال</button>
-      <button class="btn" id="resetTemplateBtn">استعادة نموذج</button>
-      <button class="btn btn-gold" id="printBtn">طباعة A4</button>
+      <button class="btn" id="addQuestionBtn" type="button">+ إضافة سؤال</button>
+      <button class="btn" id="resetTemplateBtn" type="button">استعادة نموذج</button>
+      <button class="btn" id="exportWordBtn" type="button">تصدير Word</button>
+      <button class="btn" id="exportPdfBtn" type="button">تصدير PDF</button>
+      <button class="btn btn-gold" id="printBtn" type="button">طباعة A4</button>
     </div>
   </header>
 
@@ -651,6 +653,9 @@
       document.getElementById("printBtn").addEventListener("click", () => {
         window.print();
       });
+
+      document.getElementById("exportWordBtn").addEventListener("click", exportToWord);
+      document.getElementById("exportPdfBtn").addEventListener("click", exportToPdf);
     }
 
     function insertIntoActiveQuestion(text) {
@@ -826,6 +831,88 @@
 
         list.appendChild(item);
       });
+    }
+
+    function buildWordHtml() {
+      const sheetClone = document.getElementById("examSheet").cloneNode(true);
+      const origCanvases = document.querySelectorAll("#examSheet .q-canvas");
+      const clonedCanvases = sheetClone.querySelectorAll(".q-canvas");
+
+      origCanvases.forEach((srcCanvas, i) => {
+        if (!clonedCanvases[i]) return;
+        const img = document.createElement("img");
+        img.src = srcCanvas.toDataURL("image/png");
+        img.style.maxWidth = "100%";
+        img.style.height = "auto";
+        clonedCanvases[i].replaceWith(img);
+      });
+
+      return `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <title>${document.title}</title>
+          <style>
+            body {
+              direction: rtl;
+              font-family: ${state.fontFamily};
+              font-size: ${state.fontSize}px;
+              color: ${state.textColor};
+              margin: 18px;
+            }
+            .exam-header {
+              border-bottom: 2px solid ${state.frameColor};
+              padding-bottom: 8px;
+              margin-bottom: 14px;
+            }
+            .exam-title {
+              text-align: center;
+              font-weight: bold;
+              font-size: 18pt;
+              margin-bottom: 8px;
+            }
+            .exam-meta div { margin-bottom: 4px; }
+            .q-item { margin-bottom: 14px; }
+            .q-head { font-weight: bold; margin-bottom: 4px; }
+            .q-body { white-space: pre-wrap; }
+            .exam-footer {
+              border-top: 1px solid ${state.frameColor};
+              padding-top: 8px;
+              margin-top: 18px;
+              font-size: 10pt;
+            }
+          </style>
+        </head>
+        <body>${sheetClone.innerHTML}</body>
+        </html>
+      `;
+    }
+
+    function exportToWord() {
+      const html = buildWordHtml();
+      const blob = new Blob(["\ufeff", html], {
+        type: "application/msword;charset=utf-8"
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeName = `${state.subject || "اسئلة"}_${state.grade || ""}`.replace(/\s+/g, "_");
+      a.href = url;
+      a.download = `${safeName}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportToPdf() {
+      const prevTitle = document.title;
+      document.title = `${state.subject || "اسئلة"} - ${state.grade || ""}`;
+      window.print();
+      setTimeout(() => {
+        document.title = prevTitle;
+      }, 1000);
     }
 
     bindInputs();
