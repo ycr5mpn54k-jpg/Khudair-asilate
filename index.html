@@ -372,32 +372,47 @@
 
     .sheet.no-frame { border: none; outline: none; }
 
+    /* رأس الصفحة مطابق للصورة: يمين (الإدارة والمدرسة)، وسط (العنوان والعام)، يسار (الصف/المادة/الزمن) + خط سفلي متصل + ملاحظة */
     .exam-header {
-      border-bottom: 1.5px solid var(--frame-color);
-      padding-bottom: 8px;
+      padding-bottom: 6px;
       margin-bottom: 10px;
     }
 
     .header-grid {
       display: grid;
-      grid-template-columns: 1fr 1.4fr 1.1fr;
+      grid-template-columns: 1.15fr 1.6fr 1.1fr;
       align-items: start;
       gap: 8px;
+      border-bottom: 1.2px solid var(--frame-color);
+      padding-bottom: 6px;
     }
 
-    .header-col-right { text-align: center; font-weight: 700; }
-    .header-col-right div, .header-col-left div { margin-bottom: 2px; }
-    .header-col-left { text-align: right; }
-    .header-col-center { text-align: center; font-weight: 800; }
-    .exam-title { margin-bottom: 2px; }
+    .header-col-right {
+      text-align: center;
+      font-weight: 700;
+      padding-top: 2px;
+    }
+    .header-col-right div { margin-bottom: 2px; }
+
+    .header-col-center {
+      text-align: center;
+      font-weight: 800;
+      padding-top: 2px;
+    }
+    .exam-title { margin-bottom: 4px; }
     .exam-year { margin-top: 2px; }
+
+    .header-col-left {
+      text-align: right;
+      font-weight: 700;
+    }
+    .header-col-left div { margin-bottom: 2px; line-height: 1.55; }
 
     .exam-note {
       margin-top: 8px;
       text-align: center;
       font-weight: 800;
-      text-decoration: underline;
-      text-underline-offset: 4px;
+      text-decoration: none;
     }
 
     .questions-area { flex: 1; overflow: hidden; }
@@ -583,14 +598,14 @@
     const DEFAULT_FONT = "'Cairo', 'Tajawal', sans-serif";
 
     const DEFAULT_FIELD_STYLES = {
-      admin: { fontFamily: DEFAULT_FONT, fontSize: 14, color: "#0f172a" },
-      school: { fontFamily: DEFAULT_FONT, fontSize: 14, color: "#0f172a" },
-      grade: { fontFamily: DEFAULT_FONT, fontSize: 14, color: "#0f172a" },
-      subject: { fontFamily: DEFAULT_FONT, fontSize: 14, color: "#0f172a" },
-      duration: { fontFamily: DEFAULT_FONT, fontSize: 14, color: "#0f172a" },
-      year: { fontFamily: DEFAULT_FONT, fontSize: 15, color: "#0f172a" },
+      admin: { fontFamily: DEFAULT_FONT, fontSize: 15, color: "#0f172a" },
+      school: { fontFamily: DEFAULT_FONT, fontSize: 15, color: "#0f172a" },
+      grade: { fontFamily: DEFAULT_FONT, fontSize: 15, color: "#0f172a" },
+      subject: { fontFamily: DEFAULT_FONT, fontSize: 15, color: "#0f172a" },
+      duration: { fontFamily: DEFAULT_FONT, fontSize: 15, color: "#0f172a" },
+      year: { fontFamily: DEFAULT_FONT, fontSize: 16, color: "#0f172a" },
       examTitle: { fontFamily: DEFAULT_FONT, fontSize: 17, color: "#0f172a" },
-      note: { fontFamily: DEFAULT_FONT, fontSize: 15, color: "#0f172a" },
+      note: { fontFamily: DEFAULT_FONT, fontSize: 16, color: "#0f172a" },
       footerWish: { fontFamily: DEFAULT_FONT, fontSize: 15, color: "#0f172a" },
       committeeTitle: { fontFamily: DEFAULT_FONT, fontSize: 14.5, color: "#0f172a" }
     };
@@ -1051,7 +1066,7 @@
         const header = document.createElement("header"); header.className = "exam-header";
         header.innerHTML = `
           <div class="header-grid">
-            <div class="header-col-left">
+            <div class="header-col-right">
               <div style="${cssStyleFromField("admin")}">${state.admin}</div>
               <div style="${cssStyleFromField("school")}">${state.school}</div>
             </div>
@@ -1059,10 +1074,10 @@
               <div class="exam-title" style="${cssStyleFromField("examTitle")}">${state.examTitle}</div>
               <div class="exam-year" style="${cssStyleFromField("year")}">${state.year}</div>
             </div>
-            <div class="header-col-right">
-              <div style="${cssStyleFromField("grade")}"><strong>الصف :</strong> <span>${state.grade}</span></div>
-              <div style="${cssStyleFromField("subject")}"><strong>المادة :</strong> <span>${state.subject}</span></div>
-              <div style="${cssStyleFromField("duration")}"><strong>الزمن :</strong> <span>${state.duration}</span></div>
+            <div class="header-col-left">
+              <div style="${cssStyleFromField("grade")}">الصف : ${state.grade}</div>
+              <div style="${cssStyleFromField("subject")}">المادة : ${state.subject}</div>
+              <div style="${cssStyleFromField("duration")}">الزمن : ${state.duration}</div>
             </div>
           </div>
           <div class="exam-note" style="${cssStyleFromField("note")}">${state.note}</div>
