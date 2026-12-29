@@ -502,13 +502,12 @@
     }
 
     @media print {
-      @page { size: A4; margin: 4mm; }
+      @page { size: A4; margin: 0; }
       html, body {
         background: #fff !important;
         margin: 0 !important;
         padding: 0 !important;
-        width: 100% !important;
-        height: auto !important;
+        width: 210mm !important;
         overflow: visible !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
@@ -536,39 +535,34 @@
         box-shadow: none !important;
         outline: none !important;
         border-radius: 0 !important;
-        width: 198mm !important;
-        height: 268mm !important;
-        min-height: 0 !important;
-        max-height: 268mm !important;
-        padding: 6mm 7mm !important;
+        width: 210mm !important;
+        height: 296mm !important;
+        min-height: 296mm !important;
+        max-height: 296mm !important;
+        padding: 9mm 10mm !important;
         overflow: hidden !important;
-        margin: 0 auto !important;
+        margin: 0 !important;
         display: flex !important;
         flex-direction: column !important;
         justify-content: space-between !important;
-        font-size: calc(var(--paper-font-size) * 0.92) !important;
+        font-size: var(--paper-font-size) !important;
         line-height: 1.55 !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
       .sheet.landscape {
-        width: 282mm !important;
-        height: 186mm !important;
-        max-height: 186mm !important;
-      }
-      .sheet > div:first-of-type {
-        flex: 0 1 auto !important;
-        min-height: 0 !important;
+        width: 297mm !important;
+        height: 209mm !important;
+        min-height: 209mm !important;
+        max-height: 209mm !important;
       }
       .exam-header { margin-bottom: 4px !important; padding-bottom: 2px !important; }
       .header-grid { padding-bottom: 5px !important; }
-      .exam-note { margin-top: 5px !important; }
-      .q-item { margin-bottom: 5px !important; }
-      .exam-footer {
-        margin-top: 6px !important;
-        padding-top: 5px !important;
-        flex-shrink: 0 !important;
-      }
+      .exam-note { margin-top: 4px !important; }
+      .q-item { margin-bottom: 4px !important; }
+      .q-head { margin-bottom: 2px !important; }
+      .q-para { margin-bottom: 2px !important; }
+      .exam-footer { margin-top: 6px !important; padding-top: 5px !important; }
       .sheet-scaler + .sheet-scaler {
         break-before: page !important;
         page-break-before: always !important;
@@ -1463,7 +1457,7 @@
         document.head.appendChild(styleEl);
       }
       const isLand = state.orientation === "landscape";
-      styleEl.textContent = `@media print { @page { size: A4 ${isLand ? "landscape" : "portrait"}; margin: 4mm; } }`;
+      styleEl.textContent = `@media print { @page { size: A4 ${isLand ? "landscape" : "portrait"}; margin: 0; } }`;
     }
 
     function renderPreview() {
@@ -1476,24 +1470,25 @@
       const footerHeight = (probe.sheet.querySelector(".exam-footer")?.getBoundingClientRect().height || 0) + 18;
       const cs = getComputedStyle(probe.sheet);
       const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
-      const availableFirstPage = Math.max(240, sheetHeight - padY - headerHeight - footerHeight + 40);
-      const availableNextPage = Math.max(320, sheetHeight - padY - footerHeight + 40);
+      const availableFirstPage = Math.max(220, sheetHeight - padY - headerHeight - footerHeight - 12);
+      const availableNextPage = Math.max(300, sheetHeight - padY - footerHeight - 12);
 
       const pagesQuestions = [[]]; let currentHeight = 0;
       state.questions.forEach((q) => {
         const itemEl = buildQuestionElement(q); measureBox.appendChild(itemEl);
-        const itemHeight = itemEl.getBoundingClientRect().height + 8; measureBox.removeChild(itemEl);
+        const itemHeight = itemEl.getBoundingClientRect().height + 6; measureBox.removeChild(itemEl);
         const pageIdx = pagesQuestions.length - 1;
         const limit = pageIdx === 0 ? availableFirstPage : availableNextPage;
         if (pagesQuestions[pageIdx].length > 0 && currentHeight + itemHeight > limit) { pagesQuestions.push([q]); currentHeight = itemHeight; }
         else { pagesQuestions[pageIdx].push(q); currentHeight += itemHeight; }
         if (q.pageBreakAfter) { pagesQuestions.push([]); currentHeight = 0; }
       });
-      if (pagesQuestions.length > 1 && pagesQuestions[pagesQuestions.length - 1].length === 0) pagesQuestions.pop();
 
-      const totalPages = pagesQuestions.length;
+      const nonEmptyPages = pagesQuestions.filter((qs) => qs.length > 0);
+      const finalPages = nonEmptyPages.length ? nonEmptyPages : [[]];
+      const totalPages = finalPages.length;
       renderPagesNav(totalPages);
-      pagesQuestions.forEach((qs, idx) => {
+      finalPages.forEach((qs, idx) => {
         const { sheet, qArea } = createSheetElement(idx + 1, totalPages, idx === 0, idx === totalPages - 1);
         qs.forEach((q) => qArea.appendChild(buildQuestionElement(q)));
         const scaler = document.createElement("div"); scaler.className = "sheet-scaler"; scaler.appendChild(sheet); container.appendChild(scaler);
