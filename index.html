@@ -378,14 +378,14 @@
     .sheet-scaler { display: flex; justify-content: center; transform-origin: top center; }
 
     .sheet {
-      width: 210mm; height: 297mm; overflow: hidden;
+      width: 210mm; min-height: 297mm; overflow: hidden;
       background: #ffffff; color: var(--paper-text-color);
       font-family: var(--paper-font); font-size: var(--paper-font-size); line-height: var(--paper-line-height);
       padding: var(--paper-padding); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
       display: flex; flex-direction: column; justify-content: space-between;
       position: relative; border-radius: 4px; flex-shrink: 0;
     }
-    .sheet.landscape { width: 297mm; height: 210mm; }
+    .sheet.landscape { width: 297mm; min-height: 210mm; }
     .sheet.framed {
       border: var(--frame-width) var(--frame-style) var(--frame-color);
       outline: 1px solid rgba(51, 65, 85, 0.35);
@@ -464,7 +464,7 @@
     .student-info-bar span:last-child { text-align: left; }
     .exam-note { margin-top: 8px; text-align: center; font-weight: 800; }
 
-    .questions-area { flex: 1; overflow: hidden; }
+    .questions-area { flex: 1; }
     .q-item { margin-bottom: 8px; break-inside: avoid; page-break-inside: avoid; }
     .q-head { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; }
     .q-para { margin-bottom: 3px; white-space: pre-wrap; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
@@ -532,6 +532,10 @@
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
+      .sheet-scaler:not(:last-child) {
+        break-after: page !important;
+        page-break-after: always !important;
+      }
       .sheet-scaler:last-child {
         break-after: avoid !important;
         page-break-after: avoid !important;
@@ -540,36 +544,32 @@
         box-shadow: none !important;
         outline: none !important;
         border-radius: 0 !important;
-        width: 202mm !important;
-        height: 276mm !important;
-        max-height: 276mm !important;
-        padding: 6mm 8mm !important;
-        overflow: hidden !important;
-        margin: 0 auto !important;
+        width: 100% !important;
+        min-height: 274mm !important;
+        height: auto !important;
+        padding: 7mm 8mm !important;
+        overflow: visible !important;
+        margin: 0 !important;
         display: flex !important;
         flex-direction: column !important;
         justify-content: space-between !important;
         font-size: var(--paper-font-size) !important;
-        line-height: 1.52 !important;
+        line-height: 1.56 !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
       .sheet.landscape {
-        width: 286mm !important;
-        height: 192mm !important;
-        max-height: 192mm !important;
+        width: 100% !important;
+        min-height: 192mm !important;
+        height: auto !important;
       }
-      .exam-header { margin-bottom: 3px !important; padding-bottom: 2px !important; }
-      .header-grid { padding-bottom: 4px !important; }
-      .exam-note { margin-top: 3px !important; }
-      .q-item { margin-bottom: 3px !important; }
+      .exam-header { margin-bottom: 4px !important; padding-bottom: 2px !important; }
+      .header-grid { padding-bottom: 5px !important; }
+      .exam-note { margin-top: 4px !important; }
+      .q-item { margin-bottom: 4px !important; }
       .q-head { margin-bottom: 2px !important; }
       .q-para { margin-bottom: 2px !important; }
-      .exam-footer { margin-top: 4px !important; padding-top: 4px !important; }
-      .sheet-scaler + .sheet-scaler {
-        break-before: page !important;
-        page-break-before: always !important;
-      }
+      .exam-footer { margin-top: 8px !important; padding-top: 5px !important; }
     }
   </style>
 </head>
@@ -1385,7 +1385,7 @@
         const wm = document.createElement("img"); wm.src = state.logoDataUrl; wm.alt = "شعار المدرسة"; wm.className = "watermark-img"; sheet.appendChild(wm);
       }
 
-      const topWrap = document.createElement("div"); topWrap.style.display = "flex"; topWrap.style.flexDirection = "column"; topWrap.style.flex = "1"; topWrap.style.overflow = "hidden";
+      const topWrap = document.createElement("div"); topWrap.style.display = "flex"; topWrap.style.flexDirection = "column"; topWrap.style.flex = "1";
       if (includeHeader) {
         const studentBar = state.showStudentBar ? `<div class="student-info-bar"><span>الاسم: .................................</span><span>الشعبة: ............</span></div>` : "";
         const header = document.createElement("header"); header.className = "exam-header";
@@ -1470,11 +1470,11 @@
       const probe = createSheetElement(1, 1, true, true); probe.sheet.style.height = "auto"; probe.sheet.style.overflow = "visible"; measureBox.appendChild(probe.sheet);
       const sheetHeight = probe.sheet.getBoundingClientRect().height || 1122;
       const headerHeight = (probe.sheet.querySelector(".exam-header")?.getBoundingClientRect().height || 0) + 16;
-      const footerHeight = (probe.sheet.querySelector(".exam-footer")?.getBoundingClientRect().height || 0) + 18;
+      const footerHeight = (probe.sheet.querySelector(".exam-footer")?.getBoundingClientRect().height || 0) + 22;
       const cs = getComputedStyle(probe.sheet);
       const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
-      const availableFirstPage = Math.max(220, sheetHeight - padY - headerHeight - footerHeight - 36);
-      const availableNextPage = Math.max(300, sheetHeight - padY - footerHeight - 36);
+      const availableFirstPage = Math.max(220, sheetHeight - padY - headerHeight - footerHeight - 24);
+      const availableNextPage = Math.max(300, sheetHeight - padY - footerHeight - 24);
 
       const pagesQuestions = [[]]; let currentHeight = 0;
       state.questions.forEach((q) => {
