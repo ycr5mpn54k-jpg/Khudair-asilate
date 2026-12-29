@@ -502,11 +502,12 @@
     }
 
     @media print {
-      @page { size: A4; margin: 0; }
+      @page { size: A4; margin: 2mm; }
       html, body {
         background: #fff !important;
         margin: 0 !important;
         padding: 0 !important;
+        width: 100% !important;
         height: auto !important;
         overflow: visible !important;
         -webkit-print-color-adjust: exact;
@@ -525,35 +526,34 @@
       .sheet-scaler {
         transform: none !important;
         height: auto !important;
-        width: auto !important;
+        width: 100% !important;
         margin: 0 !important;
         display: block !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
       }
       .sheet {
         box-shadow: none !important;
         outline: none !important;
         border-radius: 0 !important;
-        width: 210mm !important;
-        height: 296mm !important;
-        max-height: 296mm !important;
+        width: 204mm !important;
+        height: 289mm !important;
+        max-height: 289mm !important;
         min-height: 0 !important;
+        padding: min(var(--paper-padding), 10mm) !important;
         overflow: hidden !important;
         margin: 0 auto !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
       .sheet.landscape {
-        width: 297mm !important;
-        height: 209mm !important;
-        max-height: 209mm !important;
+        width: 289mm !important;
+        height: 202mm !important;
+        max-height: 202mm !important;
       }
-      .sheet-scaler:not(:last-child) .sheet {
-        page-break-after: always !important;
-        break-after: page !important;
-      }
-      .sheet-scaler:last-child .sheet {
-        page-break-after: auto !important;
-        break-after: auto !important;
+      .sheet-scaler + .sheet-scaler .sheet {
+        page-break-before: always !important;
+        break-before: page !important;
       }
     }
   </style>
@@ -1137,7 +1137,7 @@
         syncLogoUI(); saveState(); bindInputs(); renderInlineFieldStyles(); renderTeachersEditor(); renderEditor(); renderPreview();
       };
 
-      document.getElementById("printBtn").onclick = () => window.print();
+      document.getElementById("printBtn").onclick = () => { syncPrintOrientationStyle(); window.print(); };
       document.getElementById("exportDocxBtn").onclick = exportToDocx;
       document.getElementById("exportPdfBtn").onclick = exportToPdf;
     }
@@ -1423,7 +1423,19 @@
       });
     }
 
+    function syncPrintOrientationStyle() {
+      let styleEl = document.getElementById("printPageOrient");
+      if (!styleEl) {
+        styleEl = document.createElement("style");
+        styleEl.id = "printPageOrient";
+        document.head.appendChild(styleEl);
+      }
+      const isLand = state.orientation === "landscape";
+      styleEl.textContent = `@media print { @page { size: A4 ${isLand ? "landscape" : "portrait"}; margin: 2mm; } }`;
+    }
+
     function renderPreview() {
+      syncPrintOrientationStyle();
       const container = document.getElementById("pagesContainer"); const measureBox = document.getElementById("measureBox");
       container.innerHTML = ""; measureBox.innerHTML = "";
       const probe = createSheetElement(1, 1, true, true); probe.sheet.style.height = "auto"; probe.sheet.style.overflow = "visible"; measureBox.appendChild(probe.sheet);
@@ -1558,6 +1570,7 @@
     }
 
     function exportToPdf() {
+      syncPrintOrientationStyle();
       const prev = document.title; document.title = `أسئلتي - ${state.subject || "امتحان"}`;
       window.print(); setTimeout(() => { document.title = prev; }, 1000);
     }
