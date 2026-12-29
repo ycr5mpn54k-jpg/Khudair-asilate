@@ -473,7 +473,7 @@
     .q-para-img-wrap { margin: 4px 0 6px; }
     .q-para-img-wrap img { max-width: 100%; border-radius: 6px; border: 1px solid #cbd5e1; }
 
-    .exam-footer { border-top: 1.5px solid var(--frame-color); padding-top: 8px; margin-top: 10px; color: var(--paper-accent); }
+    .exam-footer { border-top: 1.5px solid var(--frame-color); padding-top: 8px; margin-top: 10px; color: var(--paper-accent); break-inside: avoid; page-break-inside: avoid; }
     .footer-top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
     .footer-wish { font-weight: 800; text-align: right; }
     .footer-committee-title { font-weight: 800; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
@@ -503,13 +503,58 @@
 
     @media print {
       @page { size: A4; margin: 0; }
-      body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      html, body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
       .topbar, .panel, .pages-nav-bar, .safe-margin-guide, #measureBox { display: none !important; }
-      .layout, .preview-wrap { display: block; margin: 0; padding: 0; max-width: none; overflow: visible; }
-      .sheet-scaler { transform: none !important; height: auto !important; margin: 0 !important; display: block; }
-      .sheet { box-shadow: none; width: 210mm; height: 297mm; border-radius: 0; page-break-after: always; break-after: page; }
-      .sheet.landscape { width: 297mm; height: 210mm; }
-      .sheet:last-child { page-break-after: auto; break-after: auto; }
+      .layout, .preview-wrap, #pagesContainer {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        overflow: visible !important;
+      }
+      .sheet-scaler {
+        transform: none !important;
+        height: auto !important;
+        width: auto !important;
+        margin: 0 !important;
+        display: block !important;
+      }
+      .sheet {
+        box-shadow: none !important;
+        outline: none !important;
+        border-radius: 0 !important;
+        width: 210mm !important;
+        height: 296mm !important;
+        max-height: 296mm !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+        margin: 0 auto !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .sheet.landscape {
+        width: 297mm !important;
+        height: 209mm !important;
+        max-height: 209mm !important;
+      }
+      .sheet-scaler:not(:last-child) .sheet {
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      .sheet-scaler:last-child .sheet {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
     }
   </style>
 </head>
