@@ -32,6 +32,7 @@
       --page-size: A4 portrait;
       --watermark-size: 48%;
       --watermark-opacity: 0.12;
+      --watermark-rotate: 0deg;
     }
 
     * { box-sizing: border-box; }
@@ -51,11 +52,11 @@
       background: rgba(9, 14, 26, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-ui);
-      padding: 14px 18px;
+      padding: 12px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
@@ -63,7 +64,7 @@
 
     .brand {
       font-weight: 800;
-      font-size: 24px;
+      font-size: 23px;
       letter-spacing: 0.3px;
       color: var(--accent);
       display: inline-flex;
@@ -75,19 +76,19 @@
       border: 1px solid rgba(234, 179, 8, 0.35);
     }
 
-    .brand-sub { margin-top: 4px; font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
-    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .brand-sub { margin-top: 3px; font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
     button, select, input[type="text"], input[type="number"], textarea { font-family: inherit; }
 
     .btn {
       border: 1px solid var(--border-ui);
       background: var(--panel-bg);
       color: var(--text-main);
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: 9px;
       cursor: pointer;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12.5px;
       transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
@@ -98,11 +99,11 @@
     .btn-sm { padding: 4px 8px; font-size: 11.5px; border-radius: 6px; }
 
     .layout {
-      max-width: 1280px;
-      margin: 20px auto;
-      padding: 0 14px 40px;
+      max-width: 1300px;
+      margin: 18px auto;
+      padding: 0 12px 40px;
       display: grid;
-      grid-template-columns: 430px 1fr;
+      grid-template-columns: 440px 1fr;
       gap: 18px;
       align-items: start;
     }
@@ -113,18 +114,64 @@
       background: var(--panel-bg);
       border: 1px solid var(--border-ui);
       border-radius: 16px;
-      padding: 15px;
+      padding: 13px;
       box-shadow: 0 14px 35px rgba(0, 0, 0, 0.28);
     }
 
-    .panel h3 {
-      margin: 14px 0 8px;
-      font-size: 14px;
-      color: var(--accent);
-      border-bottom: 1px solid var(--border-ui);
-      padding-bottom: 5px;
+    /* Accordion sections */
+    details.acc-section {
+      border: 1px solid var(--border-ui);
+      border-radius: 11px;
+      background: rgba(11, 17, 32, 0.35);
+      margin-bottom: 10px;
+      overflow: hidden;
     }
-    .panel h3:first-child { margin-top: 0; }
+    details.acc-section > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(22, 32, 51, 0.75);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    details.acc-section > summary::-webkit-details-marker { display: none; }
+    details.acc-section > summary::after { content: "▾"; font-size: 14px; transition: transform 0.2s; }
+    details.acc-section[open] > summary::after { transform: rotate(180deg); }
+    .acc-body { padding: 10px; }
+
+    .score-summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-ui);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .score-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .score-ok { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .score-warn { background: rgba(234, 179, 8, 0.18); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.4); }
+
+    .templates-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
@@ -132,14 +179,14 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      margin-bottom: 9px;
-      background: rgba(11, 17, 32, 0.35);
+      margin-bottom: 8px;
+      background: rgba(11, 17, 32, 0.4);
       border: 1px solid rgba(38, 53, 77, 0.65);
       border-radius: 9px;
       padding: 7px;
     }
 
-    .field label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .field label { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
 
     .panel input, .panel select, .panel textarea {
       width: 100%;
@@ -182,7 +229,8 @@
     .committee-row-top { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
 
     .symbols-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-    .sym-btn { background: var(--card-bg); color: var(--accent); border: 1px solid var(--border-ui); border-radius: 6px; padding: 4px 8px; font-size: 13px; cursor: pointer; }
+    .sym-btn { background: var(--card-bg); color: var(--accent); border: 1px solid var(--border-ui); border-radius: 6px; padding: 4px 8px; font-size: 12.5px; cursor: pointer; }
+    .sym-btn:hover { border-color: var(--accent); }
 
     .q-editor { background: var(--card-bg); border: 1px solid var(--border-ui); border-radius: 10px; padding: 10px; margin-bottom: 12px; }
     .q-editor-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
@@ -198,7 +246,20 @@
     .shape-tools { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
     .questions-footer-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
 
-    .preview-wrap { display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%; overflow-x: auto; }
+    .preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .sheet-scaler {
+      display: flex;
+      justify-content: center;
+      transform-origin: top center;
+    }
 
     .sheet {
       width: 210mm;
@@ -227,7 +288,7 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%) rotate(var(--watermark-rotate));
       width: var(--watermark-size);
       max-width: 85%;
       max-height: 75%;
@@ -286,6 +347,7 @@
       body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .topbar, .panel, #measureBox { display: none !important; }
       .layout, .preview-wrap { display: block; margin: 0; padding: 0; max-width: none; overflow: visible; }
+      .sheet-scaler { transform: none !important; height: auto !important; margin: 0 !important; display: block; }
       .sheet { box-shadow: none; width: 210mm; height: 297mm; border-radius: 0; page-break-after: always; break-after: page; }
       .sheet.landscape { width: 297mm; height: 210mm; }
       .sheet:last-child { page-break-after: auto; break-after: auto; }
@@ -303,6 +365,9 @@
       <button class="btn" id="logoBtn" type="button">الشعار</button>
       <input type="file" id="logoInput" accept="image/*" hidden />
       <button class="btn" id="addQuestionBtn" type="button">+ إضافة سؤال</button>
+      <button class="btn" id="exportJsonBtn" type="button">حفظ نسخة JSON</button>
+      <button class="btn" id="importJsonBtn" type="button">استيراد JSON</button>
+      <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
       <button class="btn" id="resetTemplateBtn" type="button">تفريغ المحتوى</button>
       <button class="btn" id="exportDocxBtn" type="button">تصدير DOCX</button>
       <button class="btn" id="exportPdfBtn" type="button">تصدير PDF</button>
@@ -312,90 +377,126 @@
 
   <main class="layout">
     <aside class="panel">
-      <h3>بيانات الرأس (تحت كل فقرة: نوع الخط، تكبير/تصغير، لون)</h3>
-      <div class="grid-2">
-        <div class="field"><label>الجهة الإدارية (يمين)</label><input type="text" id="adminInput" /><div id="style_admin"></div></div>
-        <div class="field"><label>اسم المدرسة (يمين)</label><input type="text" id="schoolInput" /><div id="style_school"></div></div>
-        <div class="field"><label>الصف (يسار)</label><input type="text" id="gradeInput" /><div id="style_grade"></div></div>
-        <div class="field"><label>المادة (يسار)</label><input type="text" id="subjectInput" /><div id="style_subject"></div></div>
-        <div class="field"><label>الزمن (يسار)</label><input type="text" id="durationInput" /><div id="style_duration"></div></div>
-        <div class="field"><label>العام الدراسي</label><input type="text" id="yearInput" /><div id="style_year"></div></div>
-      </div>
-      <div class="field"><label>عنوان الامتحان</label><input type="text" id="examTitleInput" /><div id="style_examTitle"></div></div>
-      <div class="field"><label>الملاحظة</label><input type="text" id="noteInput" /><div id="style_note"></div></div>
-
-      <h3>الخط، اللون، الإطار، الشعار، والورقة</h3>
-      <div class="watermark-controls">
-        <button class="btn btn-sm" id="removeLogoBtn" type="button" style="display:none;">إزالة الشعار</button>
-        <span id="logoStatus" style="font-size:12px;color:var(--text-muted);">لا يوجد شعار مرفوع</span>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label>حجم الشعار (%): <span id="logoSizeVal">48%</span></label>
-          <input type="range" id="logoSizeRange" min="20" max="85" step="1" value="48" />
-        </div>
-        <div class="field">
-          <label>شفافية الشعار: <span id="logoOpacityVal">12%</span></label>
-          <input type="range" id="logoOpacityRange" min="3" max="40" step="1" value="12" />
-        </div>
-        <div class="field">
-          <label>نوع الخط الافتراضي</label>
-          <select id="fontFamilySelect">
-            <option value="'Cairo', sans-serif">Cairo</option>
-            <option value="'Almarai', sans-serif">Almarai</option>
-            <option value="'Amiri', serif">Amiri</option>
-            <option value="'Aref Ruqaa', serif">Aref Ruqaa</option>
-          </select>
-        </div>
-        <div class="field"><label>حجم الخط الافتراضي (px)</label><input type="number" id="fontSizeInput" min="12" max="28" /></div>
-        <div class="field"><label>لون النص الافتراضي</label><input type="color" id="textColorInput" /></div>
-        <div class="field"><label>لون الإطار</label><input type="color" id="frameColorInput" /></div>
-        <div class="field">
-          <label>نمط الإطار</label>
-          <select id="frameStyleSelect">
-            <option value="solid">متصل (مثل النموذج)</option>
-            <option value="double">وزاري مزدوج</option>
-            <option value="dashed">متقطع</option>
-            <option value="none">بدون إطار</option>
-          </select>
-        </div>
-        <div class="field"><label>سمك الإطار (px)</label><input type="number" id="frameWidthInput" min="1" max="8" /></div>
-        <div class="field"><label>هوامش الورقة (mm)</label><input type="number" id="paddingInput" min="8" max="30" /></div>
-        <div class="field">
-          <label>اتجاه A4</label>
-          <select id="orientationSelect">
-            <option value="portrait">عمودي (Portrait)</option>
-            <option value="landscape">أفقي (Landscape)</option>
-          </select>
-        </div>
+      <div class="templates-row">
+        <button class="btn btn-sm" type="button" id="tplMidBtn">قالب نصف السنة</button>
+        <button class="btn btn-sm" type="button" id="tplMonthBtn">قالب امتحان شهري</button>
+        <button class="btn btn-sm" type="button" id="tplMinBtn">قالب وزاري</button>
       </div>
 
-      <h3>التذييل (تحت كل فقرة: نوع الخط، تكبير/تصغير، لون)</h3>
-      <div class="field"><label>عبارة التذييل</label><input type="text" id="footerWishInput" /><div id="style_footerWish"></div></div>
-      <div class="field"><label>عنوان التذييل (اختياري)</label><input type="text" id="committeeTitleInput" placeholder="اللجنة الامتحانية" /><div id="style_committeeTitle"></div></div>
-      <div class="committee-head">
-        <span style="font-size:12px;color:var(--text-muted);">أعضاء اللجنة (حتى 4 مدرسين - اختياري)</span>
-        <button class="btn btn-sm" id="addTeacherBtn" type="button">+ إضافة مدرس</button>
-      </div>
-      <div id="teachersEditor"></div>
-
-      <div class="field"><label><input type="checkbox" id="showPageNumCheck" /> إظهار رقم الصفحة</label></div>
-
-      <h3>رموز ومعادلات سريعة</h3>
-      <div class="symbols-bar" id="symbolsBar"></div>
-      <div class="field">
-        <label>صيغة معادلة سريعة</label>
-        <div style="display:flex; gap:6px;">
-          <input type="text" id="formulaInput" placeholder="مثال: E = m·c²" />
-          <button class="btn" id="insertFormulaBtn" type="button">إدراج</button>
+      <details class="acc-section">
+        <summary>بيانات الرأس (تحت كل فقرة: الخط، الحجم، اللون)</summary>
+        <div class="acc-body">
+          <div class="grid-2">
+            <div class="field"><label>الجهة الإدارية (يمين)</label><input type="text" id="adminInput" /><div id="style_admin"></div></div>
+            <div class="field"><label>اسم المدرسة (يمين)</label><input type="text" id="schoolInput" /><div id="style_school"></div></div>
+            <div class="field"><label>الصف (يسار)</label><input type="text" id="gradeInput" /><div id="style_grade"></div></div>
+            <div class="field"><label>المادة (يسار)</label><input type="text" id="subjectInput" /><div id="style_subject"></div></div>
+            <div class="field"><label>الزمن (يسار)</label><input type="text" id="durationInput" /><div id="style_duration"></div></div>
+            <div class="field"><label>العام الدراسي</label><input type="text" id="yearInput" /><div id="style_year"></div></div>
+          </div>
+          <div class="field"><label>عنوان الامتحان</label><input type="text" id="examTitleInput" /><div id="style_examTitle"></div></div>
+          <div class="field"><label>الملاحظة</label><input type="text" id="noteInput" /><div id="style_note"></div></div>
         </div>
-      </div>
+      </details>
 
-      <h3>الأسئلة والفقرات (حجم ولون مستقل لكل سؤال وفقرة)</h3>
-      <div id="questionsEditor"></div>
-      <div class="questions-footer-bar">
-        <button class="btn btn-gold" id="addQuestionBottomBtn" type="button" style="flex:1;">+ إضافة سؤال</button>
-      </div>
+      <details class="acc-section">
+        <summary>الخط، اللون، الإطار، الشعار، والورقة</summary>
+        <div class="acc-body">
+          <div class="watermark-controls">
+            <button class="btn btn-sm" id="removeLogoBtn" type="button" style="display:none;">إزالة الشعار</button>
+            <span id="logoStatus" style="font-size:12px;color:var(--text-muted);">لا يوجد شعار مرفوع</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>تكرار الشعار</label>
+              <select id="logoScopeSelect">
+                <option value="all">في كل الصفحات</option>
+                <option value="first">الصفحة الأولى فقط</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>تدوير الشعار: <span id="logoRotateVal">0°</span></label>
+              <input type="range" id="logoRotateRange" min="-45" max="45" step="1" value="0" />
+            </div>
+            <div class="field">
+              <label>حجم الشعار (%): <span id="logoSizeVal">48%</span></label>
+              <input type="range" id="logoSizeRange" min="20" max="85" step="1" value="48" />
+            </div>
+            <div class="field">
+              <label>شفافية الشعار: <span id="logoOpacityVal">12%</span></label>
+              <input type="range" id="logoOpacityRange" min="3" max="40" step="1" value="12" />
+            </div>
+            <div class="field">
+              <label>نوع الخط الافتراضي</label>
+              <select id="fontFamilySelect">
+                <option value="'Cairo', sans-serif">Cairo</option>
+                <option value="'Almarai', sans-serif">Almarai</option>
+                <option value="'Amiri', serif">Amiri</option>
+                <option value="'Aref Ruqaa', serif">Aref Ruqaa</option>
+              </select>
+            </div>
+            <div class="field"><label>حجم الخط الافتراضي (px)</label><input type="number" id="fontSizeInput" min="12" max="28" /></div>
+            <div class="field"><label>لون النص الافتراضي</label><input type="color" id="textColorInput" /></div>
+            <div class="field"><label>لون الإطار</label><input type="color" id="frameColorInput" /></div>
+            <div class="field">
+              <label>نمط الإطار</label>
+              <select id="frameStyleSelect">
+                <option value="solid">متصل (مثل النموذج)</option>
+                <option value="double">وزاري مزدوج</option>
+                <option value="dashed">متقطع</option>
+                <option value="none">بدون إطار</option>
+              </select>
+            </div>
+            <div class="field"><label>سمك الإطار (px)</label><input type="number" id="frameWidthInput" min="1" max="8" /></div>
+            <div class="field"><label>هوامش الورقة (mm)</label><input type="number" id="paddingInput" min="8" max="30" /></div>
+            <div class="field">
+              <label>اتجاه A4</label>
+              <select id="orientationSelect">
+                <option value="portrait">عمودي (Portrait)</option>
+                <option value="landscape">أفقي (Landscape)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc-section">
+        <summary>التذييل واللجنة الامتحانية ورقم الصفحة</summary>
+        <div class="acc-body">
+          <div class="field"><label>عبارة التذييل</label><input type="text" id="footerWishInput" /><div id="style_footerWish"></div></div>
+          <div class="field"><label>عنوان التذييل (اختياري)</label><input type="text" id="committeeTitleInput" placeholder="اللجنة الامتحانية" /><div id="style_committeeTitle"></div></div>
+          <div class="committee-head">
+            <span style="font-size:12px;color:var(--text-muted);">أعضاء اللجنة (حتى 4 مدرسين - اختياري)</span>
+            <button class="btn btn-sm" id="addTeacherBtn" type="button">+ إضافة مدرس</button>
+          </div>
+          <div id="teachersEditor"></div>
+          <div class="field"><label><input type="checkbox" id="showPageNumCheck" /> إظهار رقم الصفحة</label></div>
+        </div>
+      </details>
+
+      <details class="acc-section" open>
+        <summary>رموز ومعادلات سريعة والأسئلة</summary>
+        <div class="acc-body">
+          <div class="symbols-bar" id="symbolsBar"></div>
+          <div class="field">
+            <label>صيغة معادلة سريعة (تُدرج في موضع المؤشر)</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="formulaInput" placeholder="مثال: E = m·c²" />
+              <button class="btn" id="insertFormulaBtn" type="button">إدراج</button>
+            </div>
+          </div>
+
+          <div class="score-summary-bar">
+            <span>مجموع درجات الأسئلة: <span id="totalScoreVal">0</span></span>
+            <span id="targetScoreStatus" class="score-badge score-warn">المطلوب: 100</span>
+          </div>
+
+          <div id="questionsEditor"></div>
+          <div class="questions-footer-bar">
+            <button class="btn btn-gold" id="addQuestionBottomBtn" type="button" style="flex:1;">+ إضافة سؤال</button>
+          </div>
+        </div>
+      </details>
     </aside>
 
     <section class="preview-wrap" id="pagesContainer"></section>
@@ -404,7 +505,7 @@
   <div id="measureBox"></div>
 
   <script>
-    const STORAGE_KEY = "asilati_khudair_template_v7";
+    const STORAGE_KEY = "asilati_khudair_template_v8";
     const MAX_TEACHERS = 4;
     const SYMBOLS = ["Ω", "μ", "Δ", "λ", "θ", "α", "β", "π", "±", "→", "√", "²", "³", "·", "≈", "≠"];
     const FONT_OPTIONS = [
@@ -459,10 +560,16 @@
       logoDataUrl: "",
       logoSize: 48,
       logoOpacity: 12,
+      logoScope: "all",
+      logoRotate: 0,
+      targetScore: 100,
       activeQuestionId: null,
       activeParagraphIndex: 0,
       questions: []
     };
+
+    let lastActiveTextarea = null;
+    let lastCaretPos = null;
 
     function sanitizeFont(f) {
       return String(f || DEFAULT_FONT).replace(/"/g, "'");
@@ -531,7 +638,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("asilati_khudair_template_v6") || localStorage.getItem("asilati_khudair_template_v5");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("asilati_khudair_template_v7") || localStorage.getItem("asilati_khudair_template_v6");
         const base = structuredClone(DEFAULT_STATE);
         if (!raw) return base;
         const parsed = JSON.parse(raw);
@@ -542,6 +649,8 @@
         merged.questions = normalizeQuestions(parsed.questions);
         merged.logoSize = Math.min(85, Math.max(20, Number(parsed.logoSize) || 48));
         merged.logoOpacity = Math.min(40, Math.max(3, Number(parsed.logoOpacity) || 12));
+        merged.logoRotate = Math.min(45, Math.max(-45, Number(parsed.logoRotate) || 0));
+        merged.logoScope = parsed.logoScope === "first" ? "first" : "all";
         return merged;
       } catch {
         return structuredClone(DEFAULT_STATE);
@@ -557,14 +666,53 @@
       }
     }
 
+    function compressLogoFile(file, callback) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 550;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            const ratio = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          const c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = c.toDataURL("image/png", 0.85);
+          callback(dataUrl);
+        };
+        img.onerror = () => callback(String(e.target?.result || ""));
+        img.src = String(e.target?.result || "");
+      };
+      reader.readAsDataURL(file);
+    }
+
     function syncLogoUI() {
       const hasLogo = Boolean(state.logoDataUrl);
       document.getElementById("removeLogoBtn").style.display = hasLogo ? "inline-block" : "none";
-      document.getElementById("logoStatus").textContent = hasLogo ? "تم رفع الشعار (علامة مائية)" : "لا يوجد شعار مرفوع";
+      document.getElementById("logoStatus").textContent = hasLogo ? "تم رفع الشعار (مضغوط تلقائياً)" : "لا يوجد شعار مرفوع";
       document.getElementById("logoSizeRange").value = state.logoSize;
       document.getElementById("logoOpacityRange").value = state.logoOpacity;
+      document.getElementById("logoRotateRange").value = state.logoRotate;
+      document.getElementById("logoScopeSelect").value = state.logoScope;
       document.getElementById("logoSizeVal").textContent = `${state.logoSize}%`;
       document.getElementById("logoOpacityVal").textContent = `${state.logoOpacity}%`;
+      document.getElementById("logoRotateVal").textContent = `${state.logoRotate}°`;
+    }
+
+    function updateScoreSummary() {
+      const total = state.questions.reduce((sum, q) => sum + (Number(q.score) || 0), 0);
+      const target = Number(state.targetScore) || 100;
+      document.getElementById("totalScoreVal").textContent = total;
+      const badge = document.getElementById("targetScoreStatus");
+      badge.textContent = total === target ? `مكتمل (${target})` : `المطلوب: ${target}`;
+      badge.className = "score-badge " + (total === target ? "score-ok" : "score-warn");
     }
 
     function buildStyleBar(styleObj, onChange) {
@@ -636,32 +784,91 @@
       saveState(); renderEditor(); renderPreview();
     }
 
+    function applyTemplate(type) {
+      if (type === "mid") {
+        state.examTitle = "اسئلة امتحانات نصف السنة الدور الأول";
+        state.duration = "ساعة ونصف";
+        state.note = "ملاحظة الاجابة عن خمسة اسئلة فقط ( لكل سؤال 20 درجة )";
+        state.targetScore = 100;
+      } else if (type === "month") {
+        state.examTitle = "اسئلة الامتحان الشهري الأول";
+        state.duration = "درس واحد (45 دقيقة)";
+        state.note = "ملاحظة: الاجابة عن جميع الاسئلة";
+        state.targetScore = 100;
+      } else if (type === "min") {
+        state.examTitle = "اسئلة الامتحانات الوزارية (الدور الأول)";
+        state.duration = "ثلاث ساعات";
+        state.note = "ملاحظة: الاجابة عن خمسة اسئلة فقط (لكل سؤال 20 درجة)";
+        state.targetScore = 120;
+      }
+      saveState(); bindInputs(); renderPreview(); updateScoreSummary();
+    }
+
     function bindInputs() {
       const logoInput = document.getElementById("logoInput");
-      document.getElementById("logoBtn").addEventListener("click", () => logoInput.click());
-      logoInput.addEventListener("change", () => {
+      document.getElementById("logoBtn").onclick = () => logoInput.click();
+      logoInput.onchange = () => {
         const file = logoInput.files?.[0];
+        if (!file) return;
+        compressLogoFile(file, (dataUrl) => {
+          state.logoDataUrl = dataUrl;
+          syncLogoUI(); saveState(); renderPreview();
+        });
+        logoInput.value = "";
+      };
+
+      document.getElementById("removeLogoBtn").onclick = () => {
+        state.logoDataUrl = ""; syncLogoUI(); saveState(); renderPreview();
+      };
+
+      document.getElementById("logoSizeRange").oninput = (e) => {
+        state.logoSize = Number(e.target.value) || 48; syncLogoUI(); saveState(); renderPreview();
+      };
+      document.getElementById("logoOpacityRange").oninput = (e) => {
+        state.logoOpacity = Number(e.target.value) || 12; syncLogoUI(); saveState(); renderPreview();
+      };
+      document.getElementById("logoRotateRange").oninput = (e) => {
+        state.logoRotate = Number(e.target.value) || 0; syncLogoUI(); saveState(); renderPreview();
+      };
+      document.getElementById("logoScopeSelect").onchange = (e) => {
+        state.logoScope = e.target.value; saveState(); renderPreview();
+      };
+
+      document.getElementById("tplMidBtn").onclick = () => applyTemplate("mid");
+      document.getElementById("tplMonthBtn").onclick = () => applyTemplate("month");
+      document.getElementById("tplMinBtn").onclick = () => applyTemplate("min");
+
+      document.getElementById("exportJsonBtn").onclick = () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `Asilati_Backup_${(state.subject || "Exam").replace(/\s+/g, "_")}.json`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      };
+
+      const importJsonInput = document.getElementById("importJsonInput");
+      document.getElementById("importJsonBtn").onclick = () => importJsonInput.click();
+      importJsonInput.onchange = () => {
+        const file = importJsonInput.files?.[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
-          state.logoDataUrl = String(reader.result || "");
-          syncLogoUI(); saveState(); renderPreview();
+          try {
+            const parsed = JSON.parse(String(reader.result || "{}"));
+            state = { ...structuredClone(DEFAULT_STATE), ...parsed };
+            state.fieldStyles = normalizeFieldStyles(parsed);
+            state.teachers = normalizeTeachers(parsed);
+            state.questions = normalizeQuestions(parsed.questions);
+            saveState(); bindInputs(); syncLogoUI(); renderInlineFieldStyles(); renderTeachersEditor(); renderEditor(); renderPreview();
+          } catch {
+            alert("ملف النسخة الاحتياطية غير صالح.");
+          }
         };
-        reader.readAsDataURL(file);
-        logoInput.value = "";
-      });
-
-      document.getElementById("removeLogoBtn").addEventListener("click", () => {
-        state.logoDataUrl = ""; syncLogoUI(); saveState(); renderPreview();
-      });
-
-      document.getElementById("logoSizeRange").addEventListener("input", (e) => {
-        state.logoSize = Number(e.target.value) || 48; syncLogoUI(); saveState(); renderPreview();
-      });
-
-      document.getElementById("logoOpacityRange").addEventListener("input", (e) => {
-        state.logoOpacity = Number(e.target.value) || 12; syncLogoUI(); saveState(); renderPreview();
-      });
+        reader.readAsText(file);
+        importJsonInput.value = "";
+      };
 
       const map = [
         ["gradeInput", "grade"], ["subjectInput", "subject"], ["durationInput", "duration"],
@@ -674,49 +881,49 @@
       for (const [id, key] of map) {
         const el = document.getElementById(id);
         el.value = state[key] ?? "";
-        el.addEventListener("input", () => { state[key] = el.value; saveState(); renderPreview(); });
+        el.oninput = () => { state[key] = el.value; saveState(); renderPreview(); };
       }
 
-      document.getElementById("addTeacherBtn").addEventListener("click", () => {
+      document.getElementById("addTeacherBtn").onclick = () => {
         if (state.teachers.length >= MAX_TEACHERS) return;
         state.teachers.push({ name: "", style: structuredClone(DEFAULT_TEACHER_STYLE) });
         saveState(); renderTeachersEditor(); renderPreview();
-      });
+      };
 
       const numMap = [["fontSizeInput", "fontSize"], ["frameWidthInput", "frameWidth"], ["paddingInput", "padding"]];
       for (const [id, key] of numMap) {
         const el = document.getElementById(id); el.value = state[key];
-        el.addEventListener("input", () => { state[key] = Number(el.value) || DEFAULT_STATE[key]; saveState(); renderPreview(); });
+        el.oninput = () => { state[key] = Number(el.value) || DEFAULT_STATE[key]; saveState(); renderPreview(); };
       }
 
       const colorMap = [["textColorInput", "textColor"], ["frameColorInput", "frameColor"]];
       for (const [id, key] of colorMap) {
         const el = document.getElementById(id); el.value = state[key];
-        el.addEventListener("input", () => { state[key] = el.value; saveState(); renderPreview(); });
+        el.oninput = () => { state[key] = el.value; saveState(); renderPreview(); };
       }
 
       const pageCheck = document.getElementById("showPageNumCheck");
       pageCheck.checked = Boolean(state.showPageNum);
-      pageCheck.addEventListener("change", () => { state.showPageNum = pageCheck.checked; saveState(); renderPreview(); });
+      pageCheck.onchange = () => { state.showPageNum = pageCheck.checked; saveState(); renderPreview(); };
 
       const symBar = document.getElementById("symbolsBar"); symBar.innerHTML = "";
       SYMBOLS.forEach((sym) => {
         const b = document.createElement("button"); b.type = "button"; b.className = "sym-btn"; b.textContent = sym;
-        b.addEventListener("click", () => insertIntoActiveParagraph(sym));
+        b.onclick = () => insertIntoActiveParagraph(sym);
         symBar.appendChild(b);
       });
 
-      document.getElementById("insertFormulaBtn").addEventListener("click", () => {
+      document.getElementById("insertFormulaBtn").onclick = () => {
         const f = document.getElementById("formulaInput").value.trim();
         if (!f) return;
         insertIntoActiveParagraph(` [${f}] `);
         document.getElementById("formulaInput").value = "";
-      });
+      };
 
-      document.getElementById("addQuestionBtn").addEventListener("click", addNewQuestion);
-      document.getElementById("addQuestionBottomBtn").addEventListener("click", addNewQuestion);
+      document.getElementById("addQuestionBtn").onclick = addNewQuestion;
+      document.getElementById("addQuestionBottomBtn").onclick = addNewQuestion;
 
-      document.getElementById("resetTemplateBtn").addEventListener("click", () => {
+      document.getElementById("resetTemplateBtn").onclick = () => {
         const keptLogo = state.logoDataUrl;
         state = {
           ...structuredClone(DEFAULT_STATE),
@@ -726,11 +933,11 @@
           questions: [], activeQuestionId: null, activeParagraphIndex: 0
         };
         syncLogoUI(); saveState(); bindInputs(); renderInlineFieldStyles(); renderTeachersEditor(); renderEditor(); renderPreview();
-      });
+      };
 
-      document.getElementById("printBtn").addEventListener("click", () => window.print());
-      document.getElementById("exportDocxBtn").addEventListener("click", exportToDocx);
-      document.getElementById("exportPdfBtn").addEventListener("click", exportToPdf);
+      document.getElementById("printBtn").onclick = () => window.print();
+      document.getElementById("exportDocxBtn").onclick = exportToDocx;
+      document.getElementById("exportPdfBtn").onclick = exportToPdf;
     }
 
     function insertIntoActiveParagraph(text) {
@@ -738,12 +945,19 @@
       const q = state.questions.find((item) => item.id === state.activeQuestionId) || state.questions[0];
       if (!q.paragraphs.length) q.paragraphs.push({ text: "", fontSize: q.fontSize, color: q.color });
       const pIdx = Math.min(Math.max(0, state.activeParagraphIndex), q.paragraphs.length - 1);
-      q.paragraphs[pIdx].text = (q.paragraphs[pIdx].text || "") + text;
+      const cur = q.paragraphs[pIdx].text || "";
+      if (lastActiveTextarea && lastCaretPos !== null && lastCaretPos <= cur.length) {
+        q.paragraphs[pIdx].text = cur.slice(0, lastCaretPos) + text + cur.slice(lastCaretPos);
+        lastCaretPos += text.length;
+      } else {
+        q.paragraphs[pIdx].text = cur + text;
+      }
       saveState(); renderEditor(); renderPreview();
     }
 
     function renderEditor() {
       const container = document.getElementById("questionsEditor"); container.innerHTML = "";
+      updateScoreSummary();
       if (!state.questions.length) {
         container.innerHTML = '<div style="color:var(--text-muted);font-size:12.5px;">المحتوى فارغ حالياً. اضغط «+ إضافة سؤال» بالأسفل للبدء.</div>';
         return;
@@ -763,7 +977,7 @@
         titleInp.addEventListener("input", () => { q.title = titleInp.value; saveState(); renderPreview(); });
 
         const scoreInp = document.createElement("input"); scoreInp.type = "number"; scoreInp.value = q.score; scoreInp.style.width = "68px";
-        scoreInp.addEventListener("input", () => { q.score = Number(scoreInp.value) || 0; saveState(); renderPreview(); });
+        scoreInp.addEventListener("input", () => { q.score = Number(scoreInp.value) || 0; saveState(); updateScoreSummary(); renderPreview(); });
 
         const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "btn btn-danger btn-sm"; delBtn.textContent = "حذف";
         delBtn.addEventListener("click", () => {
@@ -774,15 +988,32 @@
         head.append(titleInp, scoreInp, delBtn);
 
         const qStyleRow = document.createElement("div"); qStyleRow.className = "q-style-row";
-        const qSizeLbl = document.createElement("span"); qSizeLbl.textContent = "حجم السؤال:";
+        const qSizeLbl = document.createElement("span"); qSizeLbl.textContent = "حجم:";
         const qSizeInp = document.createElement("input"); qSizeInp.type = "number"; qSizeInp.min = 10; qSizeInp.max = 36; qSizeInp.value = q.fontSize;
         qSizeInp.addEventListener("input", () => { q.fontSize = Number(qSizeInp.value) || state.fontSize; saveState(); renderPreview(); });
-        const qColorLbl = document.createElement("span"); qColorLbl.textContent = "لون السؤال:";
+        const qColorLbl = document.createElement("span"); qColorLbl.textContent = "لون:";
         const qColorInp = document.createElement("input"); qColorInp.type = "color"; qColorInp.value = q.color;
         qColorInp.addEventListener("input", () => { q.color = qColorInp.value; saveState(); renderPreview(); });
         const addParaBtn = document.createElement("button"); addParaBtn.type = "button"; addParaBtn.className = "btn btn-sm"; addParaBtn.textContent = "+ فقرة";
         addParaBtn.addEventListener("click", () => { q.paragraphs.push({ text: "", fontSize: q.fontSize, color: q.color }); state.activeQuestionId = q.id; state.activeParagraphIndex = q.paragraphs.length - 1; saveState(); renderEditor(); renderPreview(); });
-        qStyleRow.append(qSizeLbl, qSizeInp, qColorLbl, qColorInp, addParaBtn);
+
+        const branchBtn = document.createElement("button"); branchBtn.type = "button"; branchBtn.className = "btn btn-sm"; branchBtn.textContent = "+ أ / ب / ج";
+        branchBtn.addEventListener("click", () => {
+          q.paragraphs.push(
+            { text: "أ - ", fontSize: q.fontSize, color: q.color },
+            { text: "ب - ", fontSize: q.fontSize, color: q.color },
+            { text: "ج - ", fontSize: q.fontSize, color: q.color }
+          );
+          saveState(); renderEditor(); renderPreview();
+        });
+
+        const blankBtn = document.createElement("button"); blankBtn.type = "button"; blankBtn.className = "btn btn-sm"; blankBtn.textContent = "+ فراغ";
+        blankBtn.addEventListener("click", () => {
+          q.paragraphs.push({ text: "1- .................. و ..................", fontSize: q.fontSize, color: q.color });
+          saveState(); renderEditor(); renderPreview();
+        });
+
+        qStyleRow.append(qSizeLbl, qSizeInp, qColorLbl, qColorInp, addParaBtn, branchBtn, blankBtn);
 
         const parasWrap = document.createElement("div");
         q.paragraphs.forEach((p, pIdx) => {
@@ -798,13 +1029,28 @@
           delParaBtn.addEventListener("click", () => { q.paragraphs.splice(pIdx, 1); if (!q.paragraphs.length) q.paragraphs.push({ text: "", fontSize: q.fontSize, color: q.color }); state.activeParagraphIndex = 0; saveState(); renderEditor(); renderPreview(); });
           pCtrl.append(pLabel, pSizeInp, pColorInp, delParaBtn);
           const pArea = document.createElement("textarea"); pArea.rows = 2; pArea.value = p.text; pArea.placeholder = "اكتب نص الفقرة...";
-          pArea.addEventListener("focus", () => { state.activeQuestionId = q.id; state.activeParagraphIndex = pIdx; });
-          pArea.addEventListener("input", () => { p.text = pArea.value; saveState(); renderPreview(); });
+          const trackCaret = () => {
+            state.activeQuestionId = q.id;
+            state.activeParagraphIndex = pIdx;
+            lastActiveTextarea = pArea;
+            lastCaretPos = pArea.selectionStart;
+          };
+          pArea.addEventListener("focus", trackCaret);
+          pArea.addEventListener("click", trackCaret);
+          pArea.addEventListener("keyup", trackCaret);
+          pArea.addEventListener("input", () => { p.text = pArea.value; trackCaret(); saveState(); renderPreview(); });
           pCard.append(pCtrl, pArea); parasWrap.appendChild(pCard);
         });
 
         const shapesBar = document.createElement("div"); shapesBar.className = "shape-tools";
-        [["+ دائرة", "circle"], ["+ مستطيل", "rect"], ["+ سهم", "arrow"], ["+ دائرة كهربائية", "circuit"], ["مسح الأشكال", "clear"]].forEach(([label, type]) => {
+        [
+          ["+ دائرة", "circle"],
+          ["+ مستطيل", "rect"],
+          ["+ سهم", "arrow"],
+          ["+ دارة كهربائية 2D", "circuit"],
+          ["+ أميتر/فولتميتر", "meters"],
+          ["مسح الأشكال", "clear"]
+        ].forEach(([label, type]) => {
           const btn = document.createElement("button"); btn.type = "button"; btn.className = "sym-btn"; btn.textContent = label;
           btn.addEventListener("click", () => { if (type === "clear") q.shapes = []; else q.shapes.push({ type }); saveState(); renderPreview(); });
           shapesBar.appendChild(btn);
@@ -816,13 +1062,27 @@
 
     function drawShapes(canvas, shapes, color) {
       const ctx = canvas.getContext("2d"); ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2;
+      ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2; ctx.font = "13px Cairo, sans-serif";
       shapes.forEach((s, idx) => {
-        const x = 35 + (idx % 3) * 160; const y = 25 + Math.floor(idx / 3) * 65;
-        if (s.type === "circle") { ctx.beginPath(); ctx.arc(x + 30, y + 25, 22, 0, Math.PI * 2); ctx.stroke(); }
-        else if (s.type === "rect") { ctx.strokeRect(x, y + 5, 90, 42); }
-        else if (s.type === "arrow") { ctx.beginPath(); ctx.moveTo(x, y + 25); ctx.lineTo(x + 95, y + 25); ctx.lineTo(x + 82, y + 16); ctx.moveTo(x + 95, y + 25); ctx.lineTo(x + 82, y + 34); ctx.stroke(); }
-        else if (s.type === "circuit") { ctx.strokeRect(30, 18, 220, 62); ctx.font = "13px Cairo, sans-serif"; ctx.fillText("بطارية", 115, 14); ctx.fillText("مقاومة R", 112, 96); }
+        const x = 28 + (idx % 3) * 175; const y = 20 + Math.floor(idx / 3) * 95;
+        if (s.type === "circle") { ctx.beginPath(); ctx.arc(x + 30, y + 32, 24, 0, Math.PI * 2); ctx.stroke(); }
+        else if (s.type === "rect") { ctx.strokeRect(x, y + 10, 96, 44); }
+        else if (s.type === "arrow") { ctx.beginPath(); ctx.moveTo(x, y + 32); ctx.lineTo(x + 95, y + 32); ctx.lineTo(x + 82, y + 23); ctx.moveTo(x + 95, y + 32); ctx.lineTo(x + 82, y + 41); ctx.stroke(); }
+        else if (s.type === "circuit") {
+          ctx.strokeRect(30, 22, 230, 68);
+          ctx.clearRect(128, 12, 34, 20);
+          ctx.beginPath(); ctx.moveTo(136, 12); ctx.lineTo(136, 32); ctx.moveTo(148, 17); ctx.lineTo(148, 27); ctx.stroke();
+          ctx.fillText("بطارية", 122, 11);
+          ctx.clearRect(108, 82, 74, 16);
+          ctx.strokeRect(108, 82, 74, 16);
+          ctx.fillText("مقاومة R", 120, 112);
+          ctx.beginPath(); ctx.arc(260, 56, 12, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill(); ctx.fillStyle = color; ctx.stroke();
+          ctx.fillText("S", 256, 60);
+        } else if (s.type === "meters") {
+          ctx.beginPath(); ctx.arc(360, 56, 20, 0, Math.PI * 2); ctx.stroke(); ctx.fillText("A", 355, 61);
+          ctx.beginPath(); ctx.arc(430, 56, 20, 0, Math.PI * 2); ctx.stroke(); ctx.fillText("V", 425, 61);
+          ctx.fillText("أميتر", 345, 92); ctx.fillText("فولتميتر", 408, 92);
+        }
       });
     }
 
@@ -852,7 +1112,7 @@
       });
 
       if (q.shapes && q.shapes.length > 0) {
-        const canvas = document.createElement("canvas"); canvas.width = 560; canvas.height = 110; canvas.className = "q-canvas";
+        const canvas = document.createElement("canvas"); canvas.width = 560; canvas.height = 125; canvas.className = "q-canvas";
         drawShapes(canvas, q.shapes, state.frameColor); item.appendChild(canvas);
       }
       return item;
@@ -869,13 +1129,14 @@
       sheet.style.setProperty("--page-size", `A4 ${state.orientation}`);
       sheet.style.setProperty("--watermark-size", `${state.logoSize}%`);
       sheet.style.setProperty("--watermark-opacity", `${state.logoOpacity / 100}`);
+      sheet.style.setProperty("--watermark-rotate", `${state.logoRotate}deg`);
 
       sheet.classList.toggle("landscape", state.orientation === "landscape");
       sheet.classList.toggle("framed", state.frameStyle !== "none");
       sheet.classList.toggle("no-frame", state.frameStyle === "none");
       sheet.style.setProperty("--frame-style", state.frameStyle);
 
-      if (state.logoDataUrl) {
+      if (state.logoDataUrl && (state.logoScope === "all" || pageIndex === 1)) {
         const wm = document.createElement("img");
         wm.src = state.logoDataUrl;
         wm.alt = "شعار المدرسة";
@@ -916,6 +1177,22 @@
       return { sheet, qArea };
     }
 
+    function applyResponsiveScale() {
+      const wrap = document.getElementById("pagesContainer");
+      const availableW = wrap.clientWidth || window.innerWidth - 24;
+      const scalers = wrap.querySelectorAll(".sheet-scaler");
+      scalers.forEach((scaler) => {
+        const sheet = scaler.querySelector(".sheet");
+        if (!sheet) return;
+        const sheetW = sheet.offsetWidth || 794;
+        const sheetH = sheet.offsetHeight || 1123;
+        const scale = availableW < sheetW ? Math.max(0.35, availableW / sheetW) : 1;
+        scaler.style.transform = `scale(${scale})`;
+        scaler.style.height = `${Math.round(sheetH * scale)}px`;
+        scaler.style.width = `${sheetW}px`;
+      });
+    }
+
     function renderPreview() {
       const container = document.getElementById("pagesContainer"); const measureBox = document.getElementById("measureBox");
       container.innerHTML = ""; measureBox.innerHTML = "";
@@ -948,22 +1225,92 @@
       pagesQuestions.forEach((qs, idx) => {
         const isFirst = idx === 0; const isLast = idx === totalPages - 1;
         const { sheet, qArea } = createSheetElement(idx + 1, totalPages, isFirst, isLast);
-        qs.forEach((q) => qArea.appendChild(buildQuestionElement(q))); container.appendChild(sheet);
+        qs.forEach((q) => qArea.appendChild(buildQuestionElement(q)));
+        const scaler = document.createElement("div"); scaler.className = "sheet-scaler";
+        scaler.appendChild(sheet);
+        container.appendChild(scaler);
       });
+
+      applyResponsiveScale();
+    }
+
+    function dataUrlToUint8Array(dataUrl) {
+      const base64 = dataUrl.split(",")[1];
+      const bin = atob(base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
     }
 
     async function exportToDocx() {
       try {
         const docxLib = window.docx;
         if (!docxLib) { alert("تعذر تحميل مكتبة DOCX. تأكد من الاتصال بالإنترنت أو استخدم تصدير PDF."); return; }
-        const { Document, Packer, Paragraph, TextRun, AlignmentType } = docxLib;
-        const titleStyle = state.fieldStyles.examTitle; const yearStyle = state.fieldStyles.year; const noteStyle = state.fieldStyles.note; const wishStyle = state.fieldStyles.footerWish;
-        const children = [
-          new Paragraph({ alignment: AlignmentType.CENTER, bidirectional: true, children: [new TextRun({ text: state.examTitle, bold: true, size: Math.round((Number(titleStyle.fontSize) || 17) * 1.5), color: String(titleStyle.color || "#0f172a").replace("#", "") })] }),
-          new Paragraph({ alignment: AlignmentType.CENTER, bidirectional: true, children: [new TextRun({ text: `${state.year} — ${state.admin} ${state.school}`, size: Math.round((Number(yearStyle.fontSize) || 15) * 1.5), color: String(yearStyle.color || "#0f172a").replace("#", "") })] }),
-          new Paragraph({ bidirectional: true, children: [new TextRun({ text: `${state.admin} ${state.school}  |  الصف: ${state.grade}  |  المادة: ${state.subject}  |  الزمن: ${state.duration}` })] }),
-          new Paragraph({ alignment: AlignmentType.CENTER, bidirectional: true, children: [new TextRun({ text: state.note, bold: true, size: Math.round((Number(noteStyle.fontSize) || 15) * 1.5), color: String(noteStyle.color || "#0f172a").replace("#", "") })] })
-        ];
+        const { Document, Packer, Paragraph, TextRun, AlignmentType, Table, TableRow, TableCell, WidthType, BorderStyle, ImageRun } = docxLib;
+
+        const noBorder = { top: { style: BorderStyle.NONE }, bottom: { style: BorderStyle.NONE }, left: { style: BorderStyle.NONE }, right: { style: BorderStyle.NONE } };
+        const headerTable = new Table({
+          width: { size: 100, type: WidthType.PERCENTAGE },
+          rows: [
+            new TableRow({
+              children: [
+                new TableCell({
+                  borders: noBorder,
+                  width: { size: 30, type: WidthType.PERCENTAGE },
+                  children: [
+                    new Paragraph({ alignment: AlignmentType.CENTER, bidirectional: true, children: [new TextRun({ text: state.admin, bold: true, size: 22 })] }),
+                    new Paragraph({ alignment: AlignmentType.CENTER, bidirectional: true, children: [new TextRun({ text: state.school, bold: true, size: 22 })] })
+                  ]
+                }),
+                new TableCell({
+                  borders: noBorder,
+                  width: { size: 40, type: WidthType.PERCENTAGE },
+                  children: [
+                    new Paragraph({ alignment: AlignmentType.CENTER, bidirectional: true, children: [new TextRun({ text: state.examTitle, bold: true, size: 26 })] }),
+                    new Paragraph({ alignment: AlignmentType.CENTER, bidirectional: true, children: [new TextRun({ text: state.year, bold: true, size: 22 })] })
+                  ]
+                }),
+                new TableCell({
+                  borders: noBorder,
+                  width: { size: 30, type: WidthType.PERCENTAGE },
+                  children: [
+                    new Paragraph({ alignment: AlignmentType.RIGHT, bidirectional: true, children: [new TextRun({ text: `الصف : ${state.grade}`, bold: true, size: 22 })] }),
+                    new Paragraph({ alignment: AlignmentType.RIGHT, bidirectional: true, children: [new TextRun({ text: `المادة : ${state.subject}`, bold: true, size: 22 })] }),
+                    new Paragraph({ alignment: AlignmentType.RIGHT, bidirectional: true, children: [new TextRun({ text: `الزمن : ${state.duration}`, bold: true, size: 22 })] })
+                  ]
+                })
+              ]
+            })
+          ]
+        });
+
+        const children = [headerTable];
+
+        if (state.logoDataUrl && state.logoDataUrl.startsWith("data:image/")) {
+          try {
+            children.push(
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                spacing: { before: 80, after: 80 },
+                children: [
+                  new ImageRun({
+                    data: dataUrlToUint8Array(state.logoDataUrl),
+                    transformation: { width: 70, height: 70 }
+                  })
+                ]
+              })
+            );
+          } catch {}
+        }
+
+        children.push(
+          new Paragraph({
+            alignment: AlignmentType.CENTER,
+            bidirectional: true,
+            spacing: { before: 80, after: 140 },
+            children: [new TextRun({ text: state.note, bold: true, size: Math.round((Number(state.fieldStyles.note.fontSize) || 16) * 1.5) })]
+          })
+        );
 
         for (const q of state.questions) {
           const qSizeHalfPt = Math.round((Number(q.fontSize) || state.fontSize) * 1.5); const qColorHex = String(q.color || state.textColor).replace("#", "");
@@ -976,9 +1323,9 @@
 
         const activeTeachers = (state.teachers || []).slice(0, MAX_TEACHERS).map((t) => ({ name: String(t?.name || "").trim(), style: t?.style || DEFAULT_TEACHER_STYLE })).filter((t) => t.name);
         const committeeTitle = String(state.committeeTitle || "").trim();
-        children.push(new Paragraph({ alignment: AlignmentType.CENTER, bidirectional: true, spacing: { before: 280 }, children: [new TextRun({ text: committeeTitle ? `${state.footerWish}        |        ${committeeTitle}` : state.footerWish, bold: true, size: Math.round((Number(wishStyle.fontSize) || 15) * 1.5), color: String(wishStyle.color || "#0f172a").replace("#", "") })] }));
+        children.push(new Paragraph({ alignment: AlignmentType.CENTER, bidirectional: true, spacing: { before: 280 }, children: [new TextRun({ text: committeeTitle ? `${state.footerWish}        |        ${committeeTitle}` : state.footerWish, bold: true, size: 22 })] }));
         if (activeTeachers.length) {
-          children.push(new Paragraph({ alignment: AlignmentType.CENTER, bidirectional: true, children: activeTeachers.map((t, i) => new TextRun({ text: `${i > 0 ? "   |   " : ""}مدرس المادة: ${t.name}`, size: Math.round((Number(t.style?.fontSize) || 14) * 1.5), color: String(t.style?.color || "#0f172a").replace("#", "") })) }));
+          children.push(new Paragraph({ alignment: AlignmentType.CENTER, bidirectional: true, children: activeTeachers.map((t, i) => new TextRun({ text: `${i > 0 ? "   |   " : ""}مدرس المادة: ${t.name}`, size: 20 })) }));
         }
 
         const doc = new Document({ sections: [{ children }] });
@@ -1003,10 +1350,10 @@
     let resizeTimer = null;
     window.addEventListener("resize", () => {
       const currentWidth = window.innerWidth;
-      if (Math.abs(currentWidth - lastWidth) < 25) return;
+      if (Math.abs(currentWidth - lastWidth) < 20) return;
       lastWidth = currentWidth;
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(renderPreview, 180);
+      resizeTimer = setTimeout(() => { renderPreview(); }, 180);
     });
   </script>
 </body>
