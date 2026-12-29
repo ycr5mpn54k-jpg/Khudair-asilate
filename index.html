@@ -49,14 +49,14 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(9, 14, 26, 0.95);
+      background: rgba(9, 14, 26, 0.96);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-ui);
       padding: 11px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
@@ -78,23 +78,27 @@
 
     .brand-sub { margin-top: 3px; font-size: 12px; color: var(--text-muted); font-weight: 600; }
 
-    .actions {
+    .actions-dock {
+      width: 100%;
+      max-width: 1120px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 15px;
+      background: linear-gradient(180deg, rgba(22, 32, 51, 0.88) 0%, rgba(15, 23, 42, 0.94) 100%);
+      border: 1px solid rgba(234, 179, 8, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 22px rgba(0, 0, 0, 0.25);
     }
 
-    .action-group {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 6px;
-      border-radius: 11px;
-      background: rgba(17, 24, 39, 0.72);
-      border: 1px solid rgba(38, 53, 77, 0.85);
+    .dock-sep {
+      width: 1px;
+      height: 24px;
+      background: rgba(148, 163, 184, 0.22);
+      margin: 0 2px;
+      flex-shrink: 0;
     }
 
     button, select, input[type="text"], input[type="number"], textarea { font-family: inherit; }
@@ -103,16 +107,18 @@
       border: 1px solid var(--border-ui);
       background: var(--panel-bg);
       color: var(--text-main);
-      padding: 7px 12px;
-      border-radius: 9px;
+      padding: 7px 13px;
+      border-radius: 10px;
       cursor: pointer;
       font-weight: 700;
       font-size: 12.5px;
+      white-space: nowrap;
       transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
     .btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
     .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-logo { border-color: rgba(234, 179, 8, 0.55); color: #fde68a; background: rgba(234, 179, 8, 0.08); }
     .btn-gold { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
     .btn-danger { background: #3f1d24; color: #fecdd3; border-color: #7f1d1d; }
     .btn-sm { padding: 4px 8px; font-size: 11.5px; border-radius: 6px; }
@@ -483,9 +489,13 @@
     .page-num { display: block; text-align: center; margin-top: 6px; font-size: 0.8em; color: #475569; }
     #measureBox { position: fixed; left: -99999px; top: 0; visibility: hidden; pointer-events: none; }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .topbar { position: relative; padding: 10px 12px; gap: 8px; }
       .brand { font-size: 20px; }
+      .dock-sep { display: none; }
+      .actions-dock { gap: 6px; padding: 8px; border-radius: 13px; }
+      .actions-dock .btn { flex: 1 1 calc(33.33% - 6px); text-align: center; padding: 7px 8px; font-size: 12px; }
+      .actions-dock #printBtn { flex: 1 1 100%; }
       .panel input, .panel select, .panel textarea { font-size: 16px; scroll-margin-top: 110px; }
       .inline-style-bar { flex-wrap: wrap; }
       .para-controls { grid-template-columns: auto 1fr 1fr 34px auto; }
@@ -509,23 +519,19 @@
       <div class="brand">أسئلتي</div>
       <div class="brand-sub">تطوير : خضير عباس</div>
     </div>
-    <div class="actions">
-      <div class="action-group">
-        <button class="btn" id="logoBtn" type="button">الشعار</button>
-        <input type="file" id="logoInput" accept="image/*" hidden />
-      </div>
-      <div class="action-group">
-        <button class="btn" id="toggleSheetOnlyBtn" type="button">معاينة الورقة فقط</button>
-        <button class="btn" id="exportJsonBtn" type="button">حفظ JSON</button>
-        <button class="btn" id="importJsonBtn" type="button">استيراد JSON</button>
-        <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
-        <button class="btn" id="resetTemplateBtn" type="button">تفريغ المحتوى</button>
-      </div>
-      <div class="action-group">
-        <button class="btn" id="exportDocxBtn" type="button">تصدير DOCX</button>
-        <button class="btn" id="exportPdfBtn" type="button">تصدير PDF</button>
-        <button class="btn btn-gold" id="printBtn" type="button">طباعة A4</button>
-      </div>
+    <div class="actions-dock" role="toolbar" aria-label="أدوات التحكم">
+      <button class="btn btn-logo" id="logoBtn" type="button">الشعار</button>
+      <input type="file" id="logoInput" accept="image/*" hidden />
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button class="btn" id="toggleSheetOnlyBtn" type="button">معاينة الورقة فقط</button>
+      <button class="btn" id="exportJsonBtn" type="button">حفظ JSON</button>
+      <button class="btn" id="importJsonBtn" type="button">استيراد JSON</button>
+      <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+      <button class="btn" id="resetTemplateBtn" type="button">تفريغ المحتوى</button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button class="btn" id="exportDocxBtn" type="button">تصدير DOCX</button>
+      <button class="btn" id="exportPdfBtn" type="button">تصدير PDF</button>
+      <button class="btn btn-gold" id="printBtn" type="button">طباعة A4</button>
     </div>
   </header>
 
