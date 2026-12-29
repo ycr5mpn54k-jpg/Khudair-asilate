@@ -536,28 +536,39 @@
         box-shadow: none !important;
         outline: none !important;
         border-radius: 0 !important;
-        width: 100% !important;
-        max-width: 200mm !important;
-        height: 277mm !important;
-        min-height: 277mm !important;
-        max-height: 277mm !important;
-        padding: 8mm !important;
+        width: 198mm !important;
+        height: 268mm !important;
+        min-height: 0 !important;
+        max-height: 268mm !important;
+        padding: 6mm 7mm !important;
         overflow: hidden !important;
         margin: 0 auto !important;
         display: flex !important;
         flex-direction: column !important;
         justify-content: space-between !important;
+        font-size: calc(var(--paper-font-size) * 0.92) !important;
+        line-height: 1.55 !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
       .sheet.landscape {
-        max-width: 287mm !important;
-        height: 194mm !important;
-        min-height: 194mm !important;
-        max-height: 194mm !important;
+        width: 282mm !important;
+        height: 186mm !important;
+        max-height: 186mm !important;
+      }
+      .sheet > div:first-of-type {
+        flex: 0 1 auto !important;
+        min-height: 0 !important;
       }
       .exam-header { margin-bottom: 4px !important; padding-bottom: 2px !important; }
-      .exam-footer { margin-top: 4px !important; padding-top: 4px !important; }
+      .header-grid { padding-bottom: 5px !important; }
+      .exam-note { margin-top: 5px !important; }
+      .q-item { margin-bottom: 5px !important; }
+      .exam-footer {
+        margin-top: 6px !important;
+        padding-top: 5px !important;
+        flex-shrink: 0 !important;
+      }
       .sheet-scaler + .sheet-scaler {
         break-before: page !important;
         page-break-before: always !important;
@@ -1431,22 +1442,16 @@
     }
 
     function applyPrintFit() {
-      const isLand = state.orientation === "landscape";
-      const targetH = isLand ? 730 : 1040;
       document.querySelectorAll("#pagesContainer .sheet").forEach((sheet) => {
-        const contentH = sheet.scrollHeight;
-        if (contentH > targetH) {
-          const ratio = Math.max(0.78, targetH / contentH);
-          sheet.style.zoom = String(ratio);
-        } else {
-          sheet.style.zoom = "1";
-        }
+        sheet.style.zoom = "";
+        sheet.style.transform = "";
       });
     }
 
     function clearPrintFit() {
       document.querySelectorAll("#pagesContainer .sheet").forEach((sheet) => {
         sheet.style.zoom = "";
+        sheet.style.transform = "";
       });
     }
 
